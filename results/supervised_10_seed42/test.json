@@ -1,0 +1,54 @@
+{
+  "miou": 0.5017199714286373,
+  "dice": 0.639256684271822,
+  "per_class_iou": [
+    0.5466253601283433,
+    0.7375847357407066,
+    0.22094981841686215
+  ],
+  "per_class_dice": [
+    0.7068620161290808,
+    0.8489769972873124,
+    0.36193103939907295
+  ],
+  "boundary_f1": 0.19062303749877144,
+  "boundary_precision": 0.16240269467336346,
+  "boundary_recall": 0.23071361121841727,
+  "boundary_counts": [
+    757497,
+    4664313,
+    731017,
+    3168504
+  ],
+  "confusion_matrix": [
+    [
+      50416377,
+      16918950,
+      4777637
+    ],
+    [
+      10890316,
+      123529892,
+      4366694
+    ],
+    [
+      9228769,
+      11773064,
+      8549885
+    ]
+  ],
+  "pixels": 240451584,
+  "boundary_tolerance_pixels": 2,
+  "images": 3669,
+  "inference_wall_seconds": 32.63617389998399,
+  "split": "test",
+  "epoch": 20,
+  "seed": 42,
+  "budget": 10,
+  "method": "supervised",
+  "checkpoint": "checkpoints\\supervised_10_seed42\\best.pt",
+  "checkpoint_sha256": "ddab61e1f2fa52a962b2b0cdd9cfb529ad69790d2ef6b02fe4c3a72a55806e3d",
+  "split_sha256": "9c9bb82955cda978ff3578e651ff5b77baf49f2c5a0812bf148aa50b1250978d",
+  "development_smoke": false,
+  "peak_allocated_bytes": 570962944
+}

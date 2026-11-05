@@ -1,0 +1,20 @@
+{
+  "official_trainval": 3680,
+  "training": 2944,
+  "validation": 736,
+  "official_test": 3669,
+  "audited_pairs": 7349,
+  "label_counts": {
+    "5": 147,
+    "10": 294,
+    "20": 588
+  },
+  "original_pixel_counts_1_2_3": [
+    380050806,
+    758472669,
+    149081782
+  ],
+  "split_file": "data\\splits\\pets_split2026_labels42.json",
+  "split_sha256": "9c9bb82955cda978ff3578e651ff5b77baf49f2c5a0812bf148aa50b1250978d",
+  "status": "passed"
+}

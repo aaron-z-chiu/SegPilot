@@ -1,0 +1,342 @@
+{
+  "status": "passed",
+  "train_validation_pairs": 3680,
+  "minimum_native_width_height": [
+    114,
+    108
+  ],
+  "maximum_native_width_height": [
+    3264,
+    2606
+  ],
+  "raw_label_values": [
+    1,
+    2,
+    3
+  ],
+  "mapping": {
+    "1": "foreground=0",
+    "2": "background=1",
+    "3": "not classified -> boundary/uncertain=2"
+  },
+  "split_sha256": "9c9bb82955cda978ff3578e651ff5b77baf49f2c5a0812bf148aa50b1250978d",
+  "checkpoint_sha256": "ddab61e1f2fa52a962b2b0cdd9cfb529ad69790d2ef6b02fe4c3a72a55806e3d",
+  "spatial_checks": "forced flip/no-flip; exact labeled and weak/strong geometry; normalization roundtrip",
+  "test_data_accessed": false,
+  "samples": [
+    {
+      "id": "Abyssinian_197",
+      "original_size": [
+        190,
+        300
+      ],
+      "raw_labels": [
+        1,
+        2,
+        3
+      ],
+      "miou": 0.16875390803523035,
+      "dice": 0.2708560461496989,
+      "per_class_iou": [
+        0.3261887217719215,
+        0.14614584236538627,
+        0.03392715996838329
+      ],
+      "per_class_dice": [
+        0.49191901034432045,
+        0.25502137156258275,
+        0.06562775654219347
+      ],
+      "boundary_f1": 0.08926093329394914,
+      "boundary_precision": 0.08053097345132744,
+      "boundary_recall": 0.10011376564277588,
+      "boundary_counts": [
+        91,
+        1130,
+        88,
+        879
+      ],
+      "confusion_matrix": [
+        [
+          15051,
+          26008,
+          730
+        ],
+        [
+          1288,
+          6742,
+          3068
+        ],
+        [
+          3065,
+          9026,
+          558
+        ]
+      ],
+      "pixels": 65536,
+      "boundary_tolerance_pixels": 2
+    },
+    {
+      "id": "Russian_Blue_139",
+      "original_size": [
+        500,
+        333
+      ],
+      "raw_labels": [
+        1,
+        2,
+        3
+      ],
+      "miou": 0.19147557628742717,
+      "dice": 0.30436746048410546,
+      "per_class_iou": [
+        0.3620633365981064,
+        0.1352262153258054,
+        0.07713717693836979
+      ],
+      "per_class_dice": [
+        0.5316395014381592,
+        0.2382365972529907,
+        0.14322628276116647
+      ],
+      "boundary_f1": 0.11052481007025015,
+      "boundary_precision": 0.07911802853437094,
+      "boundary_recall": 0.1832797427652733,
+      "boundary_counts": [
+        122,
+        1542,
+        114,
+        622
+      ],
+      "confusion_matrix": [
+        [
+          19962,
+          29387,
+          4599
+        ],
+        [
+          750,
+          5377,
+          52
+        ],
+        [
+          436,
+          4197,
+          776
+        ]
+      ],
+      "pixels": 65536,
+      "boundary_tolerance_pixels": 2
+    },
+    {
+      "id": "pomeranian_164",
+      "original_size": [
+        300,
+        224
+      ],
+      "raw_labels": [
+        1,
+        2,
+        3
+      ],
+      "miou": 0.5081837589420909,
+      "dice": 0.6390509333038766,
+      "per_class_iou": [
+        0.6717115378817571,
+        0.6671991201424531,
+        0.18564061880206267
+      ],
+      "per_class_dice": [
+        0.8036213457411315,
+        0.800383244066785,
+        0.31314821010371363
+      ],
+      "boundary_f1": 0.1814592166044422,
+      "boundary_precision": 0.15007012622720897,
+      "boundary_recall": 0.22945205479452055,
+      "boundary_counts": [
+        214,
+        1426,
+        201,
+        876
+      ],
+      "confusion_matrix": [
+        [
+          22280,
+          7693,
+          2778
+        ],
+        [
+          0,
+          25479,
+          516
+        ],
+        [
+          418,
+          4500,
+          1872
+        ]
+      ],
+      "pixels": 65536,
+      "boundary_tolerance_pixels": 2
+    },
+    {
+      "id": "chihuahua_102",
+      "original_size": [
+        333,
+        500
+      ],
+      "raw_labels": [
+        1,
+        2,
+        3
+      ],
+      "miou": 0.5083171445442508,
+      "dice": 0.6348557148813184,
+      "per_class_iou": [
+        0.46804918174733745,
+        0.84340878204227,
+        0.213493469843145
+      ],
+      "per_class_dice": [
+        0.6376478221121237,
+        0.915053449086726,
+        0.35186587344510545
+      ],
+      "boundary_f1": 0.15390324324897423,
+      "boundary_precision": 0.1412639405204461,
+      "boundary_recall": 0.16902654867256636,
+      "boundary_counts": [
+        190,
+        1345,
+        191,
+        1130
+      ],
+      "confusion_matrix": [
+        [
+          10811,
+          624,
+          1177
+        ],
+        [
+          2869,
+          35995,
+          0
+        ],
+        [
+          7617,
+          3190,
+          3253
+        ]
+      ],
+      "pixels": 65536,
+      "boundary_tolerance_pixels": 2
+    },
+    {
+      "id": "keeshond_175",
+      "original_size": [
+        500,
+        375
+      ],
+      "raw_labels": [
+        1,
+        2,
+        3
+      ],
+      "miou": 0.7628032778871532,
+      "dice": 0.8444705859186801,
+      "per_class_iou": [
+        0.9124538184539119,
+        0.9332504449157707,
+        0.4427055702917772
+      ],
+      "per_class_dice": [
+        0.954223113415171,
+        0.9654728877679697,
+        0.6137157565728995
+      ],
+      "boundary_f1": 0.541533618601182,
+      "boundary_precision": 0.521239954075775,
+      "boundary_recall": 0.5634715025906736,
+      "boundary_counts": [
+        454,
+        871,
+        435,
+        772
+      ],
+      "confusion_matrix": [
+        [
+          19511,
+          199,
+          1026
+        ],
+        [
+          5,
+          38281,
+          437
+        ],
+        [
+          642,
+          2097,
+          3338
+        ]
+      ],
+      "pixels": 65536,
+      "boundary_tolerance_pixels": 2
+    },
+    {
+      "id": "Russian_Blue_183",
+      "original_size": [
+        500,
+        332
+      ],
+      "raw_labels": [
+        1,
+        2,
+        3
+      ],
+      "miou": 0.7941947510440821,
+      "dice": 0.8764349275946758,
+      "per_class_iou": [
+        0.8493435080237908,
+        0.9513101822468039,
+        0.5819305628616518
+      ],
+      "per_class_dice": [
+        0.9185351497314845,
+        0.9750476278983319,
+        0.7357220051542107
+      ],
+      "boundary_f1": 0.4388452131531362,
+      "boundary_precision": 0.364476386036961,
+      "boundary_recall": 0.5513428120063191,
+      "boundary_counts": [
+        355,
+        974,
+        349,
+        633
+      ],
+      "confusion_matrix": [
+        [
+          15137,
+          0,
+          569
+        ],
+        [
+          827,
+          41968,
+          936
+        ],
+        [
+          1289,
+          385,
+          4425
+        ]
+      ],
+      "pixels": 65536,
+      "boundary_tolerance_pixels": 2
+    }
+  ],
+  "defects_found": [],
+  "remaining_uncertainty": "Annotation quality and resizing information loss are not proven correct by array alignment; no human ground-truth reannotation was performed."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "epochs_completed": 2,
+  "best_validation_miou": 0.30159372568546877,
+  "training_wall_seconds": 41.07210549991578,
+  "optimizer_steps": 6,
+  "peak_allocated_bytes_this_session": 924794368,
+  "peak_reserved_bytes_this_session": 1029701632,
+  "development_smoke": true,
+  "seed": 42,
+  "budget": 10
+}

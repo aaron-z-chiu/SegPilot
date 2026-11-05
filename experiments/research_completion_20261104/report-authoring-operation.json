@@ -1,0 +1,7 @@
+{
+  "pdf_skill_marker_executed": true,
+  "operation_kind": "edit",
+  "output_format": "pdf",
+  "expected_output_count": 1,
+  "note": "mark_artifact_operation_started.mjs ran successfully once before the first PDF authoring/compilation operation; do not repeat it during this continuous task."
+}

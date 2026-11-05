@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "config": {
+    "amp": true,
+    "base_channels": 16,
+    "batch_size": 8,
+    "boundary_weight": 1.0,
+    "budget": 10,
+    "checkpoint_dir": "checkpoints/confidence_10_seed43_60ep",
+    "checkpoint_epochs": [
+      20,
+      40,
+      60
+    ],
+    "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+    "confidence_gamma": 2.0,
+    "confidence_threshold": 0.8,
+    "data_root": "data",
+    "depth": 4,
+    "device": "cuda",
+    "dice_weight": 0.5,
+    "ema_decay": 0.99,
+    "epochs": 60,
+    "gradient_clip": 5.0,
+    "image_size": 256,
+    "learning_rate": 0.001,
+    "method": "confidence",
+    "num_workers": 2,
+    "patience": 60,
+    "ramp_epochs": 5,
+    "run_dir": "experiments/confidence_10_seed43_60ep",
+    "seed": 43,
+    "split_file": "data/splits/pets_split2026_labels42.json",
+    "study": "principal_repeats",
+    "unsupervised_weight": 1.0,
+    "variant": "default",
+    "warmup_epochs": 1,
+    "weight_decay": 0.0001
+  },
+  "split_sha256": "9c9bb82955cda978ff3578e651ff5b77baf49f2c5a0812bf148aa50b1250978d",
+  "checkpoint_sha256": {
+    "last": "4dcfac810a1bf8ff4dc6bcf43e90c86a40ecdb80e96351dd91f126972b20bd46",
+    "best": "f6bb79dea4f4e433785cc25e55c4452ea3179b35124333dc2ecec0137ef19b1d"
+  },
+  "checks": [
+    "weights_only_load",
+    "config_compatibility",
+    "split_integrity",
+    "finite_student_teacher",
+    "history_completion",
+    "best_selection"
+  ]
+}

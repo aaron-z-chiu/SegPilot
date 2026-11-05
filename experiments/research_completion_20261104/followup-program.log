@@ -1,0 +1,36 @@
+Selected threshold for annotation-efficiency study; registered six bounded jobs
+Scientific question: H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets
+Running experiments/supervised_5_seed42_60ep; PID 34872; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\supervised_5_seed42_60ep.log
+Completed and checkpoint-validated: experiments/supervised_5_seed42_60ep
+Scientific question: H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets
+Running experiments/threshold_5_seed42_60ep; PID 12920; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\threshold_5_seed42_60ep.log
+Completed and checkpoint-validated: experiments/threshold_5_seed42_60ep
+Scientific question: H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets
+Running experiments/supervised_20_seed42_60ep; PID 34424; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\supervised_20_seed42_60ep.log
+Completed and checkpoint-validated: experiments/supervised_20_seed42_60ep
+Scientific question: H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets
+Running experiments/threshold_20_seed42_60ep; PID 6724; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\threshold_20_seed42_60ep.log
+Completed and checkpoint-validated: experiments/threshold_20_seed42_60ep
+Scientific question: H3: early pseudo-label availability
+Running experiments/confidence_tau06_10_seed42_60ep; PID 3128; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\confidence_tau06_10_seed42_60ep.log
+Completed and checkpoint-validated: experiments/confidence_tau06_10_seed42_60ep
+Scientific question: H4: uncertainty-band CE reweighting
+Running experiments/confidence_band2_10_seed42_60ep; PID 29096; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\confidence_band2_10_seed42_60ep.log
+Completed and checkpoint-validated: experiments/confidence_band2_10_seed42_60ep
+Registered seeds43,44 for supervision and confidence variant default
+Scientific question: H6: independent training randomness for the final principal comparison
+Running experiments/supervised_10_seed43_60ep; PID 21848; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\supervised_10_seed43_60ep.log
+Completed and checkpoint-validated: experiments/supervised_10_seed43_60ep
+Scientific question: H6: independent training randomness for the final principal comparison
+Running experiments/confidence_10_seed43_60ep; PID 37912; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\confidence_10_seed43_60ep.log
+Completed and checkpoint-validated: experiments/confidence_10_seed43_60ep
+Scientific question: H6: independent training randomness for the final principal comparison
+Running experiments/supervised_10_seed44_60ep; PID 15492; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\supervised_10_seed44_60ep.log
+Completed and checkpoint-validated: experiments/supervised_10_seed44_60ep
+Scientific question: H6: independent training randomness for the final principal comparison
+Running experiments/confidence_10_seed44_60ep; PID 36888; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\confidence_10_seed44_60ep.log
+Completed and checkpoint-validated: experiments/confidence_10_seed44_60ep
+Aggregated 14 completed 60-epoch runs; no pending measurements fabricated
+Validation model diagnostics completed
+Print-sized report-local qualitative PDFs generated from cached validation predictions
+Bounded follow-up completed; final test has NOT been accessed

@@ -1,0 +1,171 @@
+{
+  "post_training_only": true,
+  "used_for_optimization_or_threshold_selection": false,
+  "threshold": 0.8,
+  "view": "clean validation differs from weakly augmented training views; not unlabeled-target accuracy",
+  "pixels": 48234496,
+  "selected_pixels": 36650966,
+  "selected_coverage": 0.7598496727321459,
+  "all_pixel_accuracy": 0.8245980843253757,
+  "selected_pixel_accuracy": 0.9110521670833996,
+  "mean_confidence": 0.8782133690443724,
+  "ece_10_bins": 0.05361528471899666,
+  "confusion_matrix": [
+    [
+      11547047,
+      1625608,
+      1443501
+    ],
+    [
+      1352098,
+      24975318,
+      1755674
+    ],
+    [
+      1099902,
+      1183640,
+      3251708
+    ]
+  ],
+  "selected_confusion_matrix": [
+    [
+      9034023,
+      833700,
+      323457
+    ],
+    [
+      570204,
+      22661917,
+      459477
+    ],
+    [
+      463121,
+      610065,
+      1695002
+    ]
+  ],
+  "classes": [
+    {
+      "class": "foreground",
+      "predicted_pixels": 13999047,
+      "selected_predicted_pixels": 10067348,
+      "coverage_of_predicted_class": 0.7191452389580519,
+      "selected_accuracy_of_predicted_class": 0.8973587681681412,
+      "truth_pixels": 14616156,
+      "selected_fraction_of_truth_class": 0.6972544628013001
+    },
+    {
+      "class": "background",
+      "predicted_pixels": 27784566,
+      "selected_predicted_pixels": 24105682,
+      "coverage_of_predicted_class": 0.8675925332071049,
+      "selected_accuracy_of_predicted_class": 0.9401068594533023,
+      "truth_pixels": 28083090,
+      "selected_fraction_of_truth_class": 0.8436250426858298
+    },
+    {
+      "class": "boundary_uncertain",
+      "predicted_pixels": 6450883,
+      "selected_predicted_pixels": 2477936,
+      "coverage_of_predicted_class": 0.38412353781645087,
+      "selected_accuracy_of_predicted_class": 0.6840378443995325,
+      "truth_pixels": 5535250,
+      "selected_fraction_of_truth_class": 0.5001017117564699
+    }
+  ],
+  "confidence_bins": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.3,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.3,
+      "upper": 0.4,
+      "count": 148557,
+      "mean_confidence": 0.3782958064655073,
+      "accuracy": 0.3542747901478894
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 1447298,
+      "mean_confidence": 0.46574635301721273,
+      "accuracy": 0.4242982440382008
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6,
+      "count": 2991303,
+      "mean_confidence": 0.5500813197999861,
+      "accuracy": 0.4910171253129489
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 3181823,
+      "mean_confidence": 0.6509672952793958,
+      "accuracy": 0.5617924064286417
+    },
+    {
+      "lower": 0.7,
+      "upper": 0.8,
+      "count": 3814549,
+      "mean_confidence": 0.7521176602477635,
+      "accuracy": 0.6449281422259879
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 5708046,
+      "mean_confidence": 0.8547170811312939,
+      "accuracy": 0.7505831242425166
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 30942920,
+      "mean_confidence": 0.9748734211759611,
+      "accuracy": 0.9406539201859424
+    }
+  ],
+  "regions": {
+    "uncertain_class": {
+      "pixels": 5535250,
+      "errors": 2283542,
+      "error_rate": 0.4125454134862924,
+      "selected_coverage": 0.5001017117564699,
+      "selected_accuracy": 0.612314626029735
+    },
+    "near_foreground_contour_2px": {
+      "pixels": 2661150,
+      "errors": 1286379,
+      "error_rate": 0.48339214249478607,
+      "selected_coverage": 0.4363155026962028,
+      "selected_accuracy": 0.5691675401192489
+    },
+    "far_from_foreground_contour": {
+      "pixels": 45573346,
+      "errors": 7174044,
+      "error_rate": 0.1574175396294141,
+      "selected_coverage": 0.7787417013444657,
+      "selected_accuracy": 0.922237404960543
+    }
+  }
+}

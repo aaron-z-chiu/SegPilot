@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "single_seed": true,
+  "checks": [
+    "complete_fixed_budget",
+    "common_config",
+    "critical_source_hashes",
+    "labeled_order_every_epoch",
+    "learning_rate_trajectory",
+    "identical_first_labeled_only_epoch",
+    "student_architecture",
+    "training_validation_membership",
+    "checkpoint_selection",
+    "measured_forward_counts",
+    "warmup_ramp"
+  ],
+  "methods": {
+    "supervised": {
+      "checkpoint_sha256": "df71f92208a8880ba7e2aae97126f29d21591b0a9aa425e35cbc07a2662c634c",
+      "best_epoch": 56,
+      "compute_totals": {
+        "student_labeled_forward_batches": 2220,
+        "student_strong_forward_batches": 0,
+        "teacher_weak_forward_batches": 0,
+        "teacher_ema_updates": 0,
+        "labeled_images": 17640,
+        "unlabeled_images": 0
+      },
+      "source_hashes": {
+        "src/datasets/pets.py": "9ce3a880b3a94aadd5b473fc399cacfdd7ca3f2f53340df237436d1864770145",
+        "src/models/unet.py": "6d65c7f30d3517c9bbd1b1379c78c19dee3abc810142596a9b2cde301d55af01",
+        "src/losses/segmentation.py": "59d2611abd40132e692470c280c0ea11af9e4fcfb4439b0725e90c9c23cf949d",
+        "src/methods/pseudo.py": "ef02eaf52256099eae8717f6fc70a69853b90043a2216fd07533843310af1523",
+        "src/training/train.py": "ea0da0af2668368d691acb6ab47011ceca6988d7e1fc87750227dac128e0c87a",
+        "src/training/engine.py": "05b4e8c316761826ef7fdbc14e0c44e01139bbfd768bda1eb680e83aa26d6dc5",
+        "src/evaluation/metrics.py": "ddebec624bc61a96810790213e871c05fa5cd8f4b7ad4113ad744c75611b4778",
+        "src/utils/runtime.py": "eae6369a8179a9c2a681678c4e0136559ae7901b4703bec9ca5038a60342df91"
+      }
+    }
+  }
+}

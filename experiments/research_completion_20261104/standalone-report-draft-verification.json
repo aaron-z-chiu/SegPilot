@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "entrypoint": "Report/main.tex",
+  "local_tex_sources_checked": 12,
+  "standalone_directory": "C:\\Users\\Aaron\\Desktop\\SegPilot\\.tools\\report-standalone-20261104T080018Z",
+  "standalone_pdf": "C:\\Users\\Aaron\\Desktop\\SegPilot\\.tools\\report-standalone-20261104T080018Z\\main.pdf",
+  "dependency_trace": "C:\\Users\\Aaron\\Desktop\\SegPilot\\.tools\\report-standalone-20261104T080018Z\\dependencies.mk",
+  "original_report_assets_accessed": false,
+  "compiler": "C:\\Users\\Aaron\\Desktop\\SegPilot\\.tools\\tectonic\\bin\\tectonic.exe",
+  "note": "Compiler/standard TeX package cache are tools; all project-specific assets were copied with Report/."
+}

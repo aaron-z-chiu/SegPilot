@@ -1,0 +1,45 @@
+{
+  "epoch": 2,
+  "miou": 0.2993005465773997,
+  "dice": 0.38758647963785986,
+  "per_class_iou": [
+    0.0,
+    0.6870639469236492,
+    0.2108376928085498
+  ],
+  "per_class_dice": [
+    0.0,
+    0.8145084816452941,
+    0.3482509572682854
+  ],
+  "boundary_f1": 0.0,
+  "boundary_precision": 0.0,
+  "boundary_recall": 0.0,
+  "boundary_counts": [
+    0,
+    7,
+    0,
+    6804
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      57095,
+      66047
+    ],
+    [
+      5,
+      289032,
+      40601
+    ],
+    [
+      2,
+      33944,
+      37562
+    ]
+  ],
+  "pixels": 524288,
+  "boundary_tolerance_pixels": 2,
+  "images": 8,
+  "inference_wall_seconds": 7.808139300090261
+}

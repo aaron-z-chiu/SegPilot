@@ -1,0 +1,108 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.4176274140675862,
+    "learning_rate": 0.001,
+    "train_images": 12,
+    "optimizer_steps": 3,
+    "last_gradient_norm": 2.3278677463531494,
+    "epoch_seconds": 12.442367999930866,
+    "validation": {
+      "miou": 0.2723087649365045,
+      "dice": 0.3629525170499705,
+      "per_class_iou": [
+        0.0,
+        0.6286821208308364,
+        0.18824417397867724
+      ],
+      "per_class_dice": [
+        0.0,
+        0.7720132895056624,
+        0.31684426164424895
+      ],
+      "boundary_f1": 0.0,
+      "boundary_precision": 0.0,
+      "boundary_recall": 0.0,
+      "boundary_counts": [
+        0,
+        0,
+        0,
+        6804
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          81001,
+          42141
+        ],
+        [
+          0,
+          284302,
+          45336
+        ],
+        [
+          0,
+          41580,
+          29928
+        ]
+      ],
+      "pixels": 524288,
+      "boundary_tolerance_pixels": 2,
+      "images": 8,
+      "inference_wall_seconds": 7.927338400040753
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.3114756345748901,
+    "learning_rate": 0.0005,
+    "train_images": 12,
+    "optimizer_steps": 3,
+    "last_gradient_norm": 2.2941057682037354,
+    "epoch_seconds": 12.344269900000654,
+    "validation": {
+      "miou": 0.2842711077962005,
+      "dice": 0.37519921988676375,
+      "per_class_iou": [
+        1.6241280462551667e-05,
+        0.6492619489951021,
+        0.20353513311303698
+      ],
+      "per_class_dice": [
+        3.248203337528929e-05,
+        0.7873363590188914,
+        0.33822881860802445
+      ],
+      "boundary_f1": 0.0,
+      "boundary_precision": 0.0,
+      "boundary_recall": 0.0,
+      "boundary_counts": [
+        0,
+        3,
+        0,
+        6804
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          75574,
+          47566
+        ],
+        [
+          1,
+          288321,
+          41316
+        ],
+        [
+          0,
+          38863,
+          32645
+        ]
+      ],
+      "pixels": 524288,
+      "boundary_tolerance_pixels": 2,
+      "images": 8,
+      "inference_wall_seconds": 7.892686300096102
+    }
+  }
+]

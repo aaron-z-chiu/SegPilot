@@ -1,0 +1,248 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.4863619804382324,
+    "learning_rate": 0.001,
+    "supervised_loss": 1.4863619804382324,
+    "labeled_order_sha256": "44a826856253f8c40cc5cf859ca45ad13b46acb813780f93c35ce4bdebf7d528",
+    "training_seconds": 4.394550899975002,
+    "peak_allocated_bytes": 516831744,
+    "peak_reserved_bytes": 1033895936,
+    "train_images": 4,
+    "optimizer_steps": 1,
+    "last_gradient_norm": 2.7760531902313232,
+    "epoch_seconds": 12.24820179992821,
+    "validation": {
+      "miou": 0.24591746093524738,
+      "dice": 0.34505075706981553,
+      "per_class_iou": [
+        0.007733177243972174,
+        0.5414853554373177,
+        0.18853385012445237
+      ],
+      "per_class_dice": [
+        0.015347668249092433,
+        0.7025501131455107,
+        0.31725448981484344
+      ],
+      "boundary_f1": 0.025251941504438907,
+      "boundary_precision": 0.031093279839518557,
+      "boundary_recall": 0.021258259120942258,
+      "boundary_counts": [
+        31,
+        997,
+        74,
+        3481
+      ],
+      "confusion_matrix": [
+        [
+          687,
+          45007,
+          42810
+        ],
+        [
+          308,
+          107265,
+          27453
+        ],
+        [
+          26,
+          18061,
+          20527
+        ]
+      ],
+      "pixels": 262144,
+      "boundary_tolerance_pixels": 2,
+      "images": 4,
+      "loss": 1.4094858169555664,
+      "loss_objective": {
+        "name": "CE + weighted macro soft Dice loss",
+        "dice_weight": 0.5,
+        "boundary_weight": 1.0,
+        "aggregation": "image-weighted mean of batch objectives",
+        "batch_size": 4
+      },
+      "inference_wall_seconds": 7.853063000016846
+    },
+    "pseudo_labels": {
+      "mean_confidence": null,
+      "coverage": null,
+      "effective_weight": null,
+      "loss": null,
+      "unlabeled_images": 0,
+      "unsupervised_weight": 0.0
+    },
+    "compute": {
+      "student_labeled_forward_batches": 1,
+      "student_strong_forward_batches": 0,
+      "teacher_weak_forward_batches": 0,
+      "teacher_ema_updates": 1,
+      "labeled_images": 4,
+      "unlabeled_images": 0
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.4492707252502441,
+    "learning_rate": 0.00075,
+    "supervised_loss": 1.4492523670196533,
+    "labeled_order_sha256": "d40f757af306295fff03036fc877a51e5641d5ae046d9e6409de74020895a42d",
+    "training_seconds": 12.010842300020158,
+    "peak_allocated_bytes": 921385984,
+    "peak_reserved_bytes": 1033895936,
+    "train_images": 4,
+    "optimizer_steps": 1,
+    "last_gradient_norm": 3.2499325275421143,
+    "epoch_seconds": 20.30335369997192,
+    "validation": {
+      "miou": 0.26919055392005803,
+      "dice": 0.3690272078705022,
+      "per_class_iou": [
+        0.0015664442841687703,
+        0.5779266997361016,
+        0.22807851773990373
+      ],
+      "per_class_dice": [
+        0.003127988748241913,
+        0.7325140005968036,
+        0.37143963426646104
+      ],
+      "boundary_f1": 0.003678764986040401,
+      "boundary_precision": 0.0215633423180593,
+      "boundary_recall": 0.002010916403332376,
+      "boundary_counts": [
+        8,
+        371,
+        7,
+        3481
+      ],
+      "confusion_matrix": [
+        [
+          139,
+          36405,
+          51960
+        ],
+        [
+          173,
+          105556,
+          29297
+        ],
+        [
+          59,
+          11215,
+          27340
+        ]
+      ],
+      "pixels": 262144,
+      "boundary_tolerance_pixels": 2,
+      "images": 4,
+      "loss": 1.3645682334899902,
+      "loss_objective": {
+        "name": "CE + weighted macro soft Dice loss",
+        "dice_weight": 0.5,
+        "boundary_weight": 1.0,
+        "aggregation": "image-weighted mean of batch objectives",
+        "batch_size": 4
+      },
+      "inference_wall_seconds": 7.75907799997367
+    },
+    "pseudo_labels": {
+      "mean_confidence": 0.4351211190223694,
+      "coverage": 0.000213623046875,
+      "effective_weight": 0.00014884374104440212,
+      "loss": 9.152016718871891e-05,
+      "unlabeled_images": 4,
+      "unsupervised_weight": 0.2
+    },
+    "compute": {
+      "student_labeled_forward_batches": 1,
+      "student_strong_forward_batches": 1,
+      "teacher_weak_forward_batches": 1,
+      "teacher_ema_updates": 1,
+      "labeled_images": 4,
+      "unlabeled_images": 4
+    }
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.4142374992370605,
+    "learning_rate": 0.0002500000000000001,
+    "supervised_loss": 1.4142204523086548,
+    "labeled_order_sha256": "af5e7518ccf98a8abd116761fa8559cf7d6ba4af58119276cba3027176a19373",
+    "training_seconds": 11.761062999954447,
+    "peak_allocated_bytes": 922697216,
+    "peak_reserved_bytes": 1033895936,
+    "train_images": 4,
+    "optimizer_steps": 1,
+    "last_gradient_norm": 3.387676954269409,
+    "epoch_seconds": 20.11411219998263,
+    "validation": {
+      "miou": 0.2584014581663528,
+      "dice": 0.36212830145068775,
+      "per_class_iou": [
+        0.0067153024117082745,
+        0.5404945061061819,
+        0.22799456598116832
+      ],
+      "per_class_dice": [
+        0.013341015867387642,
+        0.7017155906285681,
+        0.37132829785610744
+      ],
+      "boundary_f1": 0.040748494945133724,
+      "boundary_precision": 0.0486646884272997,
+      "boundary_recall": 0.03504740017236426,
+      "boundary_counts": [
+        82,
+        1685,
+        122,
+        3481
+      ],
+      "confusion_matrix": [
+        [
+          602,
+          35728,
+          52174
+        ],
+        [
+          630,
+          97102,
+          37294
+        ],
+        [
+          512,
+          8900,
+          29202
+        ]
+      ],
+      "pixels": 262144,
+      "boundary_tolerance_pixels": 2,
+      "images": 4,
+      "loss": 1.3749711513519287,
+      "loss_objective": {
+        "name": "CE + weighted macro soft Dice loss",
+        "dice_weight": 0.5,
+        "boundary_weight": 1.0,
+        "aggregation": "image-weighted mean of batch objectives",
+        "batch_size": 4
+      },
+      "inference_wall_seconds": 7.817907699965872
+    },
+    "pseudo_labels": {
+      "mean_confidence": 0.4346100687980652,
+      "coverage": 9.918212890625e-05,
+      "effective_weight": 6.655332981608808e-05,
+      "loss": 4.267410622560419e-05,
+      "unlabeled_images": 4,
+      "unsupervised_weight": 0.4
+    },
+    "compute": {
+      "student_labeled_forward_batches": 1,
+      "student_strong_forward_batches": 1,
+      "teacher_weak_forward_batches": 1,
+      "teacher_ema_updates": 1,
+      "labeled_images": 4,
+      "unlabeled_images": 4
+    }
+  }
+]

@@ -1,0 +1,2228 @@
+{
+  "status": "completed",
+  "phase": "all",
+  "split": "val",
+  "test_data_accessed": false,
+  "source_sha256": {
+    "scripts/diagnose_models.py": "9886d0b2689b91a76f8d127b4b8120fe8b465b319cf7f0edff3efa7024ae0da0",
+    "scripts/audit_continuation_data.py": "6c5008b29d1b3cb8b2fbb34ab2194da9aeecda8dc791619c391ef33e33d6854e",
+    "src/evaluation/diagnostics.py": "40cc84b6f3d18867a31d7007730d4006323f4b59fbbf08c0b709e1e41bd00f3c",
+    "src/evaluation/metrics.py": "ddebec624bc61a96810790213e871c05fa5cd8f4b7ad4113ad744c75611b4778",
+    "src/datasets/pets.py": "9ce3a880b3a94aadd5b473fc399cacfdd7ca3f2f53340df237436d1864770145",
+    "src/models/unet.py": "6d65c7f30d3517c9bbd1b1379c78c19dee3abc810142596a9b2cde301d55af01",
+    "src/training/engine.py": "05b4e8c316761826ef7fdbc14e0c44e01139bbfd768bda1eb680e83aa26d6dc5"
+  },
+  "checkpoints": {
+    "supervised": {
+      "path": "checkpoints\\supervised_10_seed42_60ep\\best.pt",
+      "epoch": 56,
+      "sha256": "df71f92208a8880ba7e2aae97126f29d21591b0a9aa425e35cbc07a2662c634c"
+    },
+    "confidence": {
+      "path": "checkpoints\\confidence_10_seed42_60ep\\best.pt",
+      "epoch": 58,
+      "sha256": "f2ebb20c60483fc80586b3b30d7fb21e581a2e4a7dc17aff313d998b2a6893b3"
+    },
+    "naive": {
+      "path": "checkpoints\\naive_10_seed42_60ep\\best.pt",
+      "epoch": 59,
+      "sha256": "145e7a949d1c7708730e9eb693292c98e6ebb251c02505dfe343c13221f455df"
+    },
+    "threshold": {
+      "path": "checkpoints\\threshold_10_seed42_60ep\\best.pt",
+      "epoch": 55,
+      "sha256": "61ba0a3c4ab1d05d2bea53dd799ee13283e3ed89911d51527f024e00ea164ee1"
+    }
+  },
+  "fixed_example_metrics": {
+    "supervised": {
+      "Abyssinian_197": {
+        "miou": 0.19189872660636365,
+        "dice": 0.3051309933684787,
+        "per_class_iou": [
+          0.3341142782767148,
+          0.19699921621319003,
+          0.044582685329186106
+        ],
+        "per_class_dice": [
+          0.5008780487804878,
+          0.32915512983611467,
+          0.08535980148883375
+        ],
+        "boundary_f1": 0.0651631713914357,
+        "boundary_precision": 0.044801352493660185,
+        "boundary_recall": 0.11945392491467577,
+        "boundary_counts": [
+          106,
+          2366,
+          105,
+          879
+        ],
+        "confusion_matrix": [
+          [
+            15402,
+            24065,
+            2322
+          ],
+          [
+            1840,
+            8797,
+            461
+          ],
+          [
+            2469,
+            9492,
+            688
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_139": {
+        "miou": 0.27127553218808625,
+        "dice": 0.40462794222426907,
+        "per_class_iou": [
+          0.48914999280264865,
+          0.18838701100142918,
+          0.136289592760181
+        ],
+        "per_class_dice": [
+          0.6569519459648868,
+          0.31704656691371835,
+          0.23988531379420197
+        ],
+        "boundary_f1": 0.1882678075424566,
+        "boundary_precision": 0.133377135348226,
+        "boundary_recall": 0.319935691318328,
+        "boundary_counts": [
+          203,
+          1522,
+          199,
+          622
+        ],
+        "confusion_matrix": [
+          [
+            27185,
+            21220,
+            5543
+          ],
+          [
+            413,
+            5668,
+            98
+          ],
+          [
+            1215,
+            2688,
+            1506
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_183": {
+        "miou": 0.8640058398922288,
+        "dice": 0.9222994075640668,
+        "per_class_iou": [
+          0.9214860447573547,
+          0.9750620067643743,
+          0.6954694681549574
+        ],
+        "per_class_dice": [
+          0.9591389406876697,
+          0.9873735643993881,
+          0.8203857176051429
+        ],
+        "boundary_f1": 0.5846229919294549,
+        "boundary_precision": 0.5683139534883721,
+        "boundary_recall": 0.6018957345971564,
+        "boundary_counts": [
+          391,
+          688,
+          381,
+          633
+        ],
+        "confusion_matrix": [
+          [
+            14659,
+            18,
+            1029
+          ],
+          [
+            0,
+            43244,
+            487
+          ],
+          [
+            202,
+            601,
+            5296
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "chihuahua_102": {
+        "miou": 0.5966253857178239,
+        "dice": 0.7286088177685754,
+        "per_class_iou": [
+          0.5772676699654506,
+          0.8444602430516984,
+          0.3681482441363224
+        ],
+        "per_class_dice": [
+          0.7319844069055133,
+          0.9156719384252178,
+          0.5381701079749953
+        ],
+        "boundary_f1": 0.26746889738563356,
+        "boundary_precision": 0.2541176470588235,
+        "boundary_recall": 0.28230088495575223,
+        "boundary_counts": [
+          324,
+          1275,
+          319,
+          1130
+        ],
+        "confusion_matrix": [
+          [
+            9858,
+            1862,
+            892
+          ],
+          [
+            372,
+            38010,
+            482
+          ],
+          [
+            4093,
+            4285,
+            5682
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "keeshond_175": {
+        "miou": 0.7448659949837292,
+        "dice": 0.83658086268969,
+        "per_class_iou": [
+          0.8845529169044379,
+          0.8925634654302329,
+          0.45748160261651677
+        ],
+        "per_class_dice": [
+          0.9387403335507314,
+          0.9432322685435842,
+          0.6277699859747545
+        ],
+        "boundary_f1": 0.5336225596529285,
+        "boundary_precision": 0.458955223880597,
+        "boundary_recall": 0.6373056994818653,
+        "boundary_counts": [
+          492,
+          1072,
+          492,
+          772
+        ],
+        "confusion_matrix": [
+          [
+            20151,
+            0,
+            585
+          ],
+          [
+            758,
+            34843,
+            3122
+          ],
+          [
+            1287,
+            314,
+            4476
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "pomeranian_164": {
+        "miou": 0.6388037229087448,
+        "dice": 0.7430496314397951,
+        "per_class_iou": [
+          0.8524673246198986,
+          0.7964279205394569,
+          0.267515923566879
+        ],
+        "per_class_dice": [
+          0.9203588244611154,
+          0.8866795170944507,
+          0.4221105527638191
+        ],
+        "boundary_f1": 0.2680014770442703,
+        "boundary_precision": 0.23316912972085385,
+        "boundary_recall": 0.3150684931506849,
+        "boundary_counts": [
+          284,
+          1218,
+          276,
+          876
+        ],
+        "confusion_matrix": [
+          [
+            31959,
+            329,
+            463
+          ],
+          [
+            1664,
+            21850,
+            2481
+          ],
+          [
+            3075,
+            1111,
+            2604
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      }
+    },
+    "confidence": {
+      "Abyssinian_197": {
+        "miou": 0.27239462130826014,
+        "dice": 0.3822325890273124,
+        "per_class_iou": [
+          0.5553916748607014,
+          0.23535021071088005,
+          0.02644197835319907
+        ],
+        "per_class_dice": [
+          0.7141502476029923,
+          0.38102589641434265,
+          0.05152162306460224
+        ],
+        "boundary_f1": 0.08039399834076069,
+        "boundary_precision": 0.054739162380602495,
+        "boundary_recall": 0.15130830489192265,
+        "boundary_counts": [
+          149,
+          2722,
+          133,
+          879
+        ],
+        "confusion_matrix": [
+          [
+            27112,
+            13049,
+            1628
+          ],
+          [
+            3126,
+            7651,
+            321
+          ],
+          [
+            3901,
+            8362,
+            386
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_139": {
+        "miou": 0.2415550436878157,
+        "dice": 0.36672965487026504,
+        "per_class_iou": [
+          0.44902115479881843,
+          0.17656454189051837,
+          0.09907943437411028
+        ],
+        "per_class_dice": [
+          0.6197579011345219,
+          0.3001357521905467,
+          0.18029531128572662
+        ],
+        "boundary_f1": 0.14597299272968364,
+        "boundary_precision": 0.10189873417721519,
+        "boundary_recall": 0.2572347266881029,
+        "boundary_counts": [
+          161,
+          1580,
+          160,
+          622
+        ],
+        "confusion_matrix": [
+          [
+            24473,
+            24380,
+            5095
+          ],
+          [
+            66,
+            6080,
+            33
+          ],
+          [
+            489,
+            3876,
+            1044
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_183": {
+        "miou": 0.8247865383485781,
+        "dice": 0.9006954687432845,
+        "per_class_iou": [
+          0.8597800471327572,
+          0.9239392972702001,
+          0.6906402706427766
+        ],
+        "per_class_dice": [
+          0.9246040126715945,
+          0.9604661629201506,
+          0.8170162306381087
+        ],
+        "boundary_f1": 0.5961659651861019,
+        "boundary_precision": 0.4731277533039648,
+        "boundary_recall": 0.8056872037914692,
+        "boundary_counts": [
+          537,
+          1135,
+          510,
+          633
+        ],
+        "confusion_matrix": [
+          [
+            15323,
+            0,
+            383
+          ],
+          [
+            1684,
+            40548,
+            1499
+          ],
+          [
+            432,
+            155,
+            5512
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "chihuahua_102": {
+        "miou": 0.5973821097615049,
+        "dice": 0.7229029594569142,
+        "per_class_iou": [
+          0.6122382905244982,
+          0.8604449515116942,
+          0.3194630872483222
+        ],
+        "per_class_dice": [
+          0.7594885869201419,
+          0.9249883484190644,
+          0.4842319430315361
+        ],
+        "boundary_f1": 0.2568191716719505,
+        "boundary_precision": 0.23872875092387288,
+        "boundary_recall": 0.2778761061946903,
+        "boundary_counts": [
+          323,
+          1353,
+          314,
+          1130
+        ],
+        "confusion_matrix": [
+          [
+            11346,
+            853,
+            413
+          ],
+          [
+            728,
+            37709,
+            427
+          ],
+          [
+            5192,
+            4108,
+            4760
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "keeshond_175": {
+        "miou": 0.7669744839222599,
+        "dice": 0.8518219500848417,
+        "per_class_iou": [
+          0.9087564385577631,
+          0.9106492173466769,
+          0.48151779586233945
+        ],
+        "per_class_dice": [
+          0.9521973785659213,
+          0.9532353810201725,
+          0.6500330906684315
+        ],
+        "boundary_f1": 0.5733776648150873,
+        "boundary_precision": 0.5388026607538803,
+        "boundary_recall": 0.6126943005181347,
+        "boundary_counts": [
+          486,
+          902,
+          473,
+          772
+        ],
+        "confusion_matrix": [
+          [
+            19760,
+            0,
+            976
+          ],
+          [
+            89,
+            35488,
+            3146
+          ],
+          [
+            919,
+            247,
+            4911
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "pomeranian_164": {
+        "miou": 0.6323119370727609,
+        "dice": 0.7391630179855149,
+        "per_class_iou": [
+          0.8412471547297655,
+          0.788077518237418,
+          0.26761113825109917
+        ],
+        "per_class_dice": [
+          0.9137797199781502,
+          0.8814802604467156,
+          0.42222907353167877
+        ],
+        "boundary_f1": 0.27625632508014986,
+        "boundary_precision": 0.23820943245403678,
+        "boundary_recall": 0.3287671232876712,
+        "boundary_counts": [
+          298,
+          1251,
+          288,
+          876
+        ],
+        "confusion_matrix": [
+          [
+            31784,
+            242,
+            725
+          ],
+          [
+            1885,
+            21390,
+            2720
+          ],
+          [
+            3146,
+            905,
+            2739
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      }
+    },
+    "naive": {
+      "Abyssinian_197": {
+        "miou": 0.15578543703064696,
+        "dice": 0.2578411339649745,
+        "per_class_iou": [
+          0.23270770142990718,
+          0.20859878759797676,
+          0.02604982206405694
+        ],
+        "per_class_dice": [
+          0.37755536232956544,
+          0.3451911250259572,
+          0.05077691453940067
+        ],
+        "boundary_f1": 0.0548030515335513,
+        "boundary_precision": 0.055,
+        "boundary_recall": 0.05460750853242321,
+        "boundary_counts": [
+          55,
+          1000,
+          48,
+          879
+        ],
+        "confusion_matrix": [
+          [
+            10204,
+            30187,
+            1398
+          ],
+          [
+            290,
+            10805,
+            3
+          ],
+          [
+            1770,
+            10513,
+            366
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_139": {
+        "miou": 0.2662793670400373,
+        "dice": 0.3925826733936247,
+        "per_class_iou": [
+          0.5071507556210837,
+          0.18634641241901967,
+          0.10534093308000844
+        ],
+        "per_class_dice": [
+          0.6729927364327815,
+          0.31415176961516666,
+          0.1906035141329259
+        ],
+        "boundary_f1": 0.13837255542737448,
+        "boundary_precision": 0.09030732860520095,
+        "boundary_recall": 0.2958199356913183,
+        "boundary_counts": [
+          191,
+          2115,
+          184,
+          622
+        ],
+        "confusion_matrix": [
+          [
+            27518,
+            22392,
+            4038
+          ],
+          [
+            54,
+            6098,
+            27
+          ],
+          [
+            258,
+            4153,
+            998
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_183": {
+        "miou": 0.7483171288660636,
+        "dice": 0.8539295393057057,
+        "per_class_iou": [
+          0.7109898747052569,
+          0.8543563364894392,
+          0.6796051754034947
+        ],
+        "per_class_dice": [
+          0.8310860107547221,
+          0.9214586427405398,
+          0.8092439644218552
+        ],
+        "boundary_f1": 0.44237918909435675,
+        "boundary_precision": 0.3136392206159648,
+        "boundary_recall": 0.7503949447077409,
+        "boundary_counts": [
+          499,
+          1591,
+          475,
+          633
+        ],
+        "confusion_matrix": [
+          [
+            15378,
+            0,
+            328
+          ],
+          [
+            5124,
+            37537,
+            1070
+          ],
+          [
+            799,
+            205,
+            5095
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "chihuahua_102": {
+        "miou": 0.41091529967544144,
+        "dice": 0.5666172757881954,
+        "per_class_iou": [
+          0.3416595065668344,
+          0.6229824310812742,
+          0.26810396137821574
+        ],
+        "per_class_dice": [
+          0.5093088147843191,
+          0.7677007700770077,
+          0.42284224250325947
+        ],
+        "boundary_f1": 0.1446798876893888,
+        "boundary_precision": 0.10834088848594742,
+        "boundary_recall": 0.2176991150442478,
+        "boundary_counts": [
+          239,
+          2206,
+          246,
+          1130
+        ],
+        "confusion_matrix": [
+          [
+            11134,
+            931,
+            547
+          ],
+          [
+            12181,
+            26169,
+            514
+          ],
+          [
+            7795,
+            2211,
+            4054
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "keeshond_175": {
+        "miou": 0.754128490973434,
+        "dice": 0.8423424005359151,
+        "per_class_iou": [
+          0.9016736401673641,
+          0.898535457348407,
+          0.46217637540453077
+        ],
+        "per_class_dice": [
+          0.9482948294829483,
+          0.94655641417764,
+          0.6321759579471573
+        ],
+        "boundary_f1": 0.5487551329256851,
+        "boundary_precision": 0.49190283400809715,
+        "boundary_recall": 0.6204663212435233,
+        "boundary_counts": [
+          486,
+          988,
+          479,
+          772
+        ],
+        "confusion_matrix": [
+          [
+            20257,
+            0,
+            479
+          ],
+          [
+            420,
+            34971,
+            3332
+          ],
+          [
+            1310,
+            197,
+            4570
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "pomeranian_164": {
+        "miou": 0.5881664385213515,
+        "dice": 0.6959940013051912,
+        "per_class_iou": [
+          0.8034844856172856,
+          0.7619247300555614,
+          0.1990900998912076
+        ],
+        "per_class_dice": [
+          0.8910356501816802,
+          0.864877729517463,
+          0.33206862421643024
+        ],
+        "boundary_f1": 0.20333357042938094,
+        "boundary_precision": 0.15590459569517162,
+        "boundary_recall": 0.2922374429223744,
+        "boundary_counts": [
+          268,
+          1719,
+          256,
+          876
+        ],
+        "confusion_matrix": [
+          [
+            30530,
+            957,
+            1264
+          ],
+          [
+            2134,
+            21804,
+            2057
+          ],
+          [
+            3112,
+            1665,
+            2013
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      }
+    },
+    "threshold": {
+      "Abyssinian_197": {
+        "miou": 0.2358037025914335,
+        "dice": 0.34498797864568137,
+        "per_class_iou": [
+          0.4890432258733285,
+          0.18206425153793576,
+          0.036303630363036306
+        ],
+        "per_class_dice": [
+          0.656855647137447,
+          0.3080445945320812,
+          0.07006369426751592
+        ],
+        "boundary_f1": 0.08870982995706368,
+        "boundary_precision": 0.06255585344057193,
+        "boundary_recall": 0.15244596131968147,
+        "boundary_counts": [
+          140,
+          2238,
+          134,
+          879
+        ],
+        "confusion_matrix": [
+          [
+            23589,
+            16283,
+            1917
+          ],
+          [
+            3552,
+            6659,
+            887
+          ],
+          [
+            2894,
+            9194,
+            561
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_139": {
+        "miou": 0.23891735471328002,
+        "dice": 0.36522426241299616,
+        "per_class_iou": [
+          0.4386175115207373,
+          0.16919600513306923,
+          0.10893854748603352
+        ],
+        "per_class_dice": [
+          0.60977641104491,
+          0.2894228245567989,
+          0.1964735516372796
+        ],
+        "boundary_f1": 0.12993855779813332,
+        "boundary_precision": 0.08828828828828829,
+        "boundary_recall": 0.2459807073954984,
+        "boundary_counts": [
+          147,
+          1665,
+          153,
+          622
+        ],
+        "confusion_matrix": [
+          [
+            23795,
+            25636,
+            4517
+          ],
+          [
+            16,
+            6065,
+            98
+          ],
+          [
+            286,
+            4031,
+            1092
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "Russian_Blue_183": {
+        "miou": 0.8781976327792919,
+        "dice": 0.9313594786884569,
+        "per_class_iou": [
+          0.9360982333040972,
+          0.9739049181822326,
+          0.7245897468515456
+        ],
+        "per_class_dice": [
+          0.96699456381051,
+          0.9867799702116359,
+          0.8403039020432249
+        ],
+        "boundary_f1": 0.7022887907669476,
+        "boundary_precision": 0.7129485179407177,
+        "boundary_recall": 0.6919431279620853,
+        "boundary_counts": [
+          457,
+          641,
+          438,
+          633
+        ],
+        "confusion_matrix": [
+          [
+            14942,
+            0,
+            764
+          ],
+          [
+            0,
+            42733,
+            998
+          ],
+          [
+            256,
+            147,
+            5696
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "chihuahua_102": {
+        "miou": 0.6108132110935699,
+        "dice": 0.7313996940238722,
+        "per_class_iou": [
+          0.6033452207544326,
+          0.9017122793516426,
+          0.32738213317463466
+        ],
+        "per_class_dice": [
+          0.7526080010024748,
+          0.948316198135994,
+          0.49327488293314736
+        ],
+        "boundary_f1": 0.23367042366463223,
+        "boundary_precision": 0.21968503937007874,
+        "boundary_recall": 0.24955752212389382,
+        "boundary_counts": [
+          279,
+          1270,
+          282,
+          1130
+        ],
+        "confusion_matrix": [
+          [
+            12012,
+            151,
+            449
+          ],
+          [
+            755,
+            37495,
+            614
+          ],
+          [
+            6542,
+            2567,
+            4951
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "keeshond_175": {
+        "miou": 0.7575696260504025,
+        "dice": 0.8434172849956042,
+        "per_class_iou": [
+          0.9016519923754198,
+          0.9151805132666376,
+          0.4558763725091501
+        ],
+        "per_class_dice": [
+          0.9482828572110451,
+          0.955712014535544,
+          0.6262569832402235
+        ],
+        "boundary_f1": 0.5027370656778418,
+        "boundary_precision": 0.478310502283105,
+        "boundary_recall": 0.5297927461139896,
+        "boundary_counts": [
+          419,
+          876,
+          409,
+          772
+        ],
+        "confusion_matrix": [
+          [
+            19867,
+            0,
+            869
+          ],
+          [
+            65,
+            35768,
+            2890
+          ],
+          [
+            1233,
+            360,
+            4484
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      },
+      "pomeranian_164": {
+        "miou": 0.6296803768484752,
+        "dice": 0.7368436881755723,
+        "per_class_iou": [
+          0.8591571735840038,
+          0.7640035706315554,
+          0.26588038632986627
+        ],
+        "per_class_dice": [
+          0.9242437226840347,
+          0.866215446897337,
+          0.4200718949453452
+        ],
+        "boundary_f1": 0.25552050473186116,
+        "boundary_precision": 0.23684210526315788,
+        "boundary_recall": 0.2773972602739726,
+        "boundary_counts": [
+          243,
+          1026,
+          243,
+          876
+        ],
+        "confusion_matrix": [
+          [
+            32355,
+            107,
+            289
+          ],
+          [
+            1765,
+            20541,
+            3689
+          ],
+          [
+            3143,
+            784,
+            2863
+          ]
+        ],
+        "pixels": 65536,
+        "boundary_tolerance_pixels": 2
+      }
+    }
+  },
+  "student_diagnostics": {
+    "supervised": {
+      "pixels": 48234496,
+      "selected_pixels": 48234496,
+      "selected_coverage": 1.0,
+      "all_pixel_accuracy": 0.8199099250461744,
+      "selected_pixel_accuracy": 0.8199099250461744,
+      "mean_confidence": 0.868711592040156,
+      "ece_10_bins": 0.04880166699398157,
+      "confusion_matrix": [
+        [
+          11894615,
+          1820859,
+          900682
+        ],
+        [
+          1776133,
+          25104479,
+          1202478
+        ],
+        [
+          1453803,
+          1532599,
+          2548848
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          11894615,
+          1820859,
+          900682
+        ],
+        [
+          1776133,
+          25104479,
+          1202478
+        ],
+        [
+          1453803,
+          1532599,
+          2548848
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15124551,
+          "selected_predicted_pixels": 15124551,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.7864441727889971,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28457937,
+          "selected_predicted_pixels": 28457937,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.8821608888936678,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 4652008,
+          "selected_predicted_pixels": 4652008,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.5479027551113411,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 1.0
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 232207,
+          "mean_confidence": 0.37815703777325027,
+          "accuracy": 0.36566081125891986
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1789054,
+          "mean_confidence": 0.46226788606593644,
+          "accuracy": 0.43512046031030926
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 3051867,
+          "mean_confidence": 0.5499383410154134,
+          "accuracy": 0.5003773100203908
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 3201083,
+          "mean_confidence": 0.6508492173455511,
+          "accuracy": 0.5713725635980073
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3858030,
+          "mean_confidence": 0.7523690476716378,
+          "accuracy": 0.658011990575501
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 6146881,
+          "mean_confidence": 0.8555085617633117,
+          "accuracy": 0.7659364155577438
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 29955374,
+          "mean_confidence": 0.9702399365365909,
+          "accuracy": 0.9374522581490721
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 2986402,
+          "error_rate": 0.5395243213946976,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.46047567860530236
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1275013,
+          "error_rate": 0.4791210566860192,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.5208789433139808
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 7411541,
+          "error_rate": 0.1626288532775276,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.8373711467224724
+        }
+      }
+    },
+    "confidence": {
+      "pixels": 48234496,
+      "selected_pixels": 48234496,
+      "selected_coverage": 1.0,
+      "all_pixel_accuracy": 0.8213240789330524,
+      "selected_pixel_accuracy": 0.8213240789330524,
+      "mean_confidence": 0.890649668924066,
+      "ece_10_bins": 0.06932558999101365,
+      "confusion_matrix": [
+        [
+          11950527,
+          1820268,
+          845361
+        ],
+        [
+          1754337,
+          25229800,
+          1098953
+        ],
+        [
+          1470639,
+          1628785,
+          2435826
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          11950527,
+          1820268,
+          845361
+        ],
+        [
+          1754337,
+          25229800,
+          1098953
+        ],
+        [
+          1470639,
+          1628785,
+          2435826
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15175503,
+          "selected_predicted_pixels": 15175503,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.7874880325218874,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28678853,
+          "selected_predicted_pixels": 28678853,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.879735322748089,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 4380140,
+          "selected_predicted_pixels": 4380140,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.5561068824284155,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 1.0
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 146564,
+          "mean_confidence": 0.37823950472333306,
+          "accuracy": 0.3597609235555798
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1342599,
+          "mean_confidence": 0.46429421347557737,
+          "accuracy": 0.4243955194365555
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 2580394,
+          "mean_confidence": 0.5501288109684997,
+          "accuracy": 0.48676984987563915
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2749763,
+          "mean_confidence": 0.6509221122462032,
+          "accuracy": 0.5458037656336201
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3317761,
+          "mean_confidence": 0.7522649559912292,
+          "accuracy": 0.6172641730371777
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 5135836,
+          "mean_confidence": 0.855154523075487,
+          "accuracy": 0.7130992889959882
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 32961579,
+          "mean_confidence": 0.9764107875601402,
+          "accuracy": 0.9261221071963815
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 3099424,
+          "error_rate": 0.5599429113409512,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.4400570886590488
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1299933,
+          "error_rate": 0.4884854292317231,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.5115145707682769
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 7318410,
+          "error_rate": 0.16058531230074702,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.839414687699253
+        }
+      }
+    },
+    "naive": {
+      "pixels": 48234496,
+      "selected_pixels": 48234496,
+      "selected_coverage": 1.0,
+      "all_pixel_accuracy": 0.806669338889744,
+      "selected_pixel_accuracy": 0.806669338889744,
+      "mean_confidence": 0.8856747212371362,
+      "ece_10_bins": 0.07900538234739216,
+      "confusion_matrix": [
+        [
+          11769818,
+          2154984,
+          691354
+        ],
+        [
+          2093488,
+          24945328,
+          1044274
+        ],
+        [
+          1685351,
+          1655756,
+          2194143
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          11769818,
+          2154984,
+          691354
+        ],
+        [
+          2093488,
+          24945328,
+          1044274
+        ],
+        [
+          1685351,
+          1655756,
+          2194143
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15548657,
+          "selected_predicted_pixels": 15548657,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.7569668557226518,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28756068,
+          "selected_predicted_pixels": 28756068,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.8674804914218452,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 3929771,
+          "selected_predicted_pixels": 3929771,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.5583386411065683,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 1.0
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 121183,
+          "mean_confidence": 0.37819640973542856,
+          "accuracy": 0.3585651452761526
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1151903,
+          "mean_confidence": 0.4661981724747211,
+          "accuracy": 0.421297626623075
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 2573152,
+          "mean_confidence": 0.5503644034839967,
+          "accuracy": 0.48241145490044895
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2840600,
+          "mean_confidence": 0.6513126310266123,
+          "accuracy": 0.5394754629303669
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3635066,
+          "mean_confidence": 0.7528289268384758,
+          "accuracy": 0.6039279616931302
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 6073973,
+          "mean_confidence": 0.8559275366312368,
+          "accuracy": 0.7007240565606729
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 31838619,
+          "mean_confidence": 0.9716336704602395,
+          "accuracy": 0.9157210618965603
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 3341107,
+          "error_rate": 0.6036054378754347,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.3963945621245653
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1315572,
+          "error_rate": 0.49436221182571444,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.5056377881742855
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 8009635,
+          "error_rate": 0.17575262084113816,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.8242473791588618
+        }
+      }
+    },
+    "threshold": {
+      "pixels": 48234496,
+      "selected_pixels": 48234496,
+      "selected_coverage": 1.0,
+      "all_pixel_accuracy": 0.8214938536934231,
+      "selected_pixel_accuracy": 0.8214938536934231,
+      "mean_confidence": 0.8955267024754944,
+      "ece_10_bins": 0.07403284878207128,
+      "confusion_matrix": [
+        [
+          11978545,
+          1825257,
+          812354
+        ],
+        [
+          1773954,
+          25179964,
+          1129172
+        ],
+        [
+          1501070,
+          1568347,
+          2465833
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          11978545,
+          1825257,
+          812354
+        ],
+        [
+          1773954,
+          25179964,
+          1129172
+        ],
+        [
+          1501070,
+          1568347,
+          2465833
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15253569,
+          "selected_predicted_pixels": 15253569,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.7852945759775958,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28573568,
+          "selected_predicted_pixels": 28573568,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.8812327532914336,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 4407359,
+          "selected_predicted_pixels": 4407359,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.5594808591721255,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 1.0
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 141844,
+          "mean_confidence": 0.37829595382678144,
+          "accuracy": 0.35891542821691436
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1241009,
+          "mean_confidence": 0.4641187565465662,
+          "accuracy": 0.42197598889290894
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 2374477,
+          "mean_confidence": 0.5501047620035955,
+          "accuracy": 0.4807871375464997
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2537995,
+          "mean_confidence": 0.6510667570972196,
+          "accuracy": 0.5365195754916775
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3134373,
+          "mean_confidence": 0.7524834494897255,
+          "accuracy": 0.6037938050129962
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 5049431,
+          "mean_confidence": 0.8557231246646507,
+          "accuracy": 0.700611019340595
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 33755367,
+          "mean_confidence": 0.975476007236323,
+          "accuracy": 0.9218164329245776
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 3069417,
+          "error_rate": 0.5545218373153877,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.44547816268461227
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1284255,
+          "error_rate": 0.4825939913195423,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.5174060086804577
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 7325899,
+          "error_rate": 0.16074964080978385,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.8392503591902162
+        }
+      }
+    }
+  },
+  "teacher_diagnostics": {
+    "confidence": {
+      "pixels": 48234496,
+      "selected_pixels": 38066749,
+      "selected_coverage": 0.7892017571822457,
+      "all_pixel_accuracy": 0.8210047846255095,
+      "selected_pixel_accuracy": 0.8972695566936909,
+      "mean_confidence": 0.8903612801895643,
+      "ece_10_bins": 0.06935649556405485,
+      "confusion_matrix": [
+        [
+          11874920,
+          1891322,
+          849914
+        ],
+        [
+          1700729,
+          25292760,
+          1089601
+        ],
+        [
+          1450207,
+          1651971,
+          2433072
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          9767628,
+          1056968,
+          153358
+        ],
+        [
+          819385,
+          23331717,
+          259682
+        ],
+        [
+          699301,
+          921920,
+          1056790
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15025856,
+          "selected_predicted_pixels": 11286314,
+          "coverage_of_predicted_class": 0.7511261920785078,
+          "selected_accuracy_of_predicted_class": 0.8654400364902128,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 0.7510835270231105
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28836053,
+          "selected_predicted_pixels": 25310605,
+          "coverage_of_predicted_class": 0.8777416590266358,
+          "selected_accuracy_of_predicted_class": 0.9218158554487338,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 0.8692342616143737
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 4372587,
+          "selected_predicted_pixels": 1469830,
+          "coverage_of_predicted_class": 0.3361465420813811,
+          "selected_accuracy_of_predicted_class": 0.7189879101664819,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 0.4838103066708821
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 147501,
+          "mean_confidence": 0.3782278009707588,
+          "accuracy": 0.3583568924956441
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1348964,
+          "mean_confidence": 0.4642666779702714,
+          "accuracy": 0.4254064600686156
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 2586999,
+          "mean_confidence": 0.5501239421028773,
+          "accuracy": 0.4860438678174982
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2756604,
+          "mean_confidence": 0.6509107219812625,
+          "accuracy": 0.545659079069754
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3327679,
+          "mean_confidence": 0.7523255670515817,
+          "accuracy": 0.6179502289734076
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 5138739,
+          "mean_confidence": 0.8550965590687443,
+          "accuracy": 0.7132679826704567
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 32928010,
+          "mean_confidence": 0.97634112655336,
+          "accuracy": 0.9259848074633116
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 3102178,
+          "error_rate": 0.5604404498441805,
+          "selected_coverage": 0.4838103066708821,
+          "selected_accuracy": 0.3946174978370141
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1307925,
+          "error_rate": 0.49148864212840315,
+          "selected_coverage": 0.4789418108712399,
+          "selected_accuracy": 0.5526897631765599
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 7325819,
+          "error_rate": 0.1607478853977498,
+          "selected_coverage": 0.8073186682408616,
+          "selected_accuracy": 0.909206304062221
+        }
+      }
+    },
+    "naive": {
+      "pixels": 48234496,
+      "selected_pixels": 48234496,
+      "selected_coverage": 1.0,
+      "all_pixel_accuracy": 0.8067861639935038,
+      "selected_pixel_accuracy": 0.8067861639935038,
+      "mean_confidence": 0.885587845150227,
+      "ece_10_bins": 0.07880168115672326,
+      "confusion_matrix": [
+        [
+          11728195,
+          2201324,
+          686637
+        ],
+        [
+          2050107,
+          25003696,
+          1029287
+        ],
+        [
+          1672794,
+          1679423,
+          2183033
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          11728195,
+          2201324,
+          686637
+        ],
+        [
+          2050107,
+          25003696,
+          1029287
+        ],
+        [
+          1672794,
+          1679423,
+          2183033
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15451096,
+          "selected_predicted_pixels": 15451096,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.7590526264285719,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28884443,
+          "selected_predicted_pixels": 28884443,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.8656457734012735,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 1.0
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 3898957,
+          "selected_predicted_pixels": 3898957,
+          "coverage_of_predicted_class": 1.0,
+          "selected_accuracy_of_predicted_class": 0.5599017891195004,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 1.0
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 120431,
+          "mean_confidence": 0.3781935408053303,
+          "accuracy": 0.3582798448904352
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1148791,
+          "mean_confidence": 0.4662490711231918,
+          "accuracy": 0.42077888841399347
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 2574346,
+          "mean_confidence": 0.5503522508638599,
+          "accuracy": 0.48279213439063745
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2843589,
+          "mean_confidence": 0.6513662702299754,
+          "accuracy": 0.5390800147278668
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3640226,
+          "mean_confidence": 0.752844822033703,
+          "accuracy": 0.6049572196891072
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 6086529,
+          "mean_confidence": 0.8559256303657824,
+          "accuracy": 0.701278019048295
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 31820584,
+          "mean_confidence": 0.9715584688443619,
+          "accuracy": 0.9158242664559519
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 3352217,
+          "error_rate": 0.6056125739578159,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.3943874260421842
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1322685,
+          "error_rate": 0.4970351163970464,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.5029648836029537
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 7996887,
+          "error_rate": 0.17547289593351342,
+          "selected_coverage": 1.0,
+          "selected_accuracy": 0.8245271040664865
+        }
+      }
+    },
+    "threshold": {
+      "pixels": 48234496,
+      "selected_pixels": 38724268,
+      "selected_coverage": 0.8028334742007048,
+      "all_pixel_accuracy": 0.8212953443112581,
+      "selected_pixel_accuracy": 0.8930628462751058,
+      "mean_confidence": 0.8946270068277353,
+      "ece_10_bins": 0.07333166251647733,
+      "confusion_matrix": [
+        [
+          11908184,
+          1905484,
+          802488
+        ],
+        [
+          1724911,
+          25273040,
+          1085139
+        ],
+        [
+          1483832,
+          1617875,
+          2433543
+        ]
+      ],
+      "selected_confusion_matrix": [
+        [
+          9919133,
+          1111929,
+          163477
+        ],
+        [
+          863009,
+          23530919,
+          286845
+        ],
+        [
+          748540,
+          967263,
+          1133153
+        ]
+      ],
+      "classes": [
+        {
+          "class": "foreground",
+          "predicted_pixels": 15116927,
+          "selected_predicted_pixels": 11530682,
+          "coverage_of_predicted_class": 0.7627662685676792,
+          "selected_accuracy_of_predicted_class": 0.8602381888599477,
+          "truth_pixels": 14616156,
+          "selected_fraction_of_truth_class": 0.7659017186187668
+        },
+        {
+          "class": "background",
+          "predicted_pixels": 28796399,
+          "selected_predicted_pixels": 25610111,
+          "coverage_of_predicted_class": 0.8893511650536583,
+          "selected_accuracy_of_predicted_class": 0.9188136279456188,
+          "truth_pixels": 28083090,
+          "selected_fraction_of_truth_class": 0.8788481965481719
+        },
+        {
+          "class": "boundary_uncertain",
+          "predicted_pixels": 4321170,
+          "selected_predicted_pixels": 1583475,
+          "coverage_of_predicted_class": 0.3664458931261672,
+          "selected_accuracy_of_predicted_class": 0.7156115505454775,
+          "truth_pixels": 5535250,
+          "selected_fraction_of_truth_class": 0.5146932839528476
+        }
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 145923,
+          "mean_confidence": 0.3782284816254025,
+          "accuracy": 0.36104657936034756
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1257835,
+          "mean_confidence": 0.46396144071835355,
+          "accuracy": 0.4225593976952462
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 2396426,
+          "mean_confidence": 0.5501190634745825,
+          "accuracy": 0.4817645109842741
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2555346,
+          "mean_confidence": 0.6510157274268952,
+          "accuracy": 0.5391175989474615
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 3154698,
+          "mean_confidence": 0.752568078131076,
+          "accuracy": 0.607101535551105
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 5100921,
+          "mean_confidence": 0.8556718004333281,
+          "accuracy": 0.7016430954331581
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 33623347,
+          "mean_confidence": 0.9752858417131558,
+          "accuracy": 0.9221026984612805
+        }
+      ],
+      "regions": {
+        "uncertain_class": {
+          "pixels": 5535250,
+          "errors": 3101707,
+          "error_rate": 0.5603553588365476,
+          "selected_coverage": 0.5146932839528476,
+          "selected_accuracy": 0.3977432434898959
+        },
+        "near_foreground_contour_2px": {
+          "pixels": 2661150,
+          "errors": 1297987,
+          "error_rate": 0.4877541664318058,
+          "selected_coverage": 0.5108035999473912,
+          "selected_accuracy": 0.5546561712614717
+        },
+        "far_from_foreground_contour": {
+          "pixels": 45573346,
+          "errors": 7321742,
+          "error_rate": 0.1606584252119649,
+          "selected_coverage": 0.8198858824190789,
+          "selected_accuracy": 0.9053739758147096
+        }
+      }
+    }
+  }
+}

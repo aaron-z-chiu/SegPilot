@@ -1,0 +1,230 @@
+{
+  "status": "passed",
+  "report_pdf_sha256": "71cbac275974927e7928c77d9288d17d0eed0c49b7e96e83a384620942ecbc4d",
+  "pages": 19,
+  "fonts": {
+    "/IHAIZV+NimbusRomNo9L-Medi": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/BZIVMZ+NimbusRomNo9L-Regu": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/IXFAWU+NimbusMonL-Regu": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/TQTHRL+NimbusRomNo9L-ReguItal": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/YEUUOC+CMR10": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/AKHCZK+CMMI10": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/VDVGTR+CMSY10": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/CAFSZL+CMMI7": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/DDIEWW+CMEX10": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/FKPJSN+CMMI5": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/PVTTLK+CMR7": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/JAGKKY+CMBX10": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/NOMARO+CMSY7": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/BXVGUH+DejaVuSans-Bold": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/GGSHZD+DejaVuSans-Oblique": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/EKHFYD+DejaVuSans": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/EWOYXL+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/KPXLOM+CMSY9": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/UTACNV+CMR9": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/FZDNHS+CMMI9": {
+      "embedded": true,
+      "subtype": "/Type1"
+    },
+    "/BYOHIM+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CTWWHN+DejaVuSans-Oblique": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/ZINHFC+DejaVuSans": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/EJBKOX+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/GWGVSD+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/BYNMPB+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/GGGFFG+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/JXSMDE+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/BOENNX+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CSSZMU+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CCJLOW+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CHOTLJ+DejaVuSans": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CFCPKX+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/BALPQW+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/GURWVJ+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/HBAZOA+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/ESNLXW+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CXZFDQ+DejaVuSans-Oblique": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/EWEUZA+DejaVuSans": {
+      "embedded": true,
+      "subtype": "/Type0"
+    },
+    "/CCBZGQ+DejaVuSerif": {
+      "embedded": true,
+      "subtype": "/Type0"
+    }
+  },
+  "all_fonts_embedded": true,
+  "times_compatible_main_font": true,
+  "replacement_glyphs": 0,
+  "vector_charts": {
+    "framework": {
+      "sha256": "d07d72ff564ae6382c30ee9905d079ab72a9bef93ec708037637335128d09302",
+      "image_xobjects": 0
+    },
+    "supervised_convergence": {
+      "sha256": "66fce7a59e5247975492362d057e23de56bc6ed0fbcb938db645930d867d4251",
+      "image_xobjects": 0
+    },
+    "core_validation_curves": {
+      "sha256": "fc037e53991e6e6c2bddd970505e81e70065eb1c5dc7e624ca7228ec9c9c1194",
+      "image_xobjects": 0
+    },
+    "pseudo_coverage_confidence": {
+      "sha256": "a8acbdca73c8240e4b18301f65a86efa27b4bda41b39abcb90b70173ddcac213",
+      "image_xobjects": 0
+    },
+    "core_teacher": {
+      "sha256": "6b1b62cdc3821e0873a9468b2d912e2f183e09774d20aab524c5fd4338e65b7f",
+      "image_xobjects": 0
+    },
+    "label_efficiency_test": {
+      "sha256": "8982c1812d67a921aada7508b250dc3ec6ac5376335c4b52abecbeaabb4170d2",
+      "image_xobjects": 0
+    },
+    "confidence_ablations": {
+      "sha256": "4590f10eec7be0073aa56040cda548228709cec8cd4e4ed1ba672287cd44b7d5",
+      "image_xobjects": 0
+    },
+    "principal_test_seeds": {
+      "sha256": "8a7ab59a4891a88d85b450cf6507b87552c17133553d35edea0ff04094d55acf",
+      "image_xobjects": 0
+    },
+    "ablation_teacher": {
+      "sha256": "59e832d66ab6e5bd5da50074a423057130010e0f236c9f92297c598d6449e552",
+      "image_xobjects": 0
+    }
+  },
+  "qualitative_images_expected": 70,
+  "page_text_characters": [
+    3926,
+    4097,
+    2489,
+    5533,
+    5480,
+    3298,
+    2148,
+    1347,
+    1270,
+    466,
+    5257,
+    5099,
+    2177,
+    2407,
+    1764,
+    470,
+    439,
+    872,
+    428
+  ]
+}

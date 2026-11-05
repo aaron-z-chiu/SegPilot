@@ -1,0 +1,82 @@
+
+Session 2026-11-04T07:28:32.830546+00:00 | fresh
+Epoch 1/60 loss=1.2047 val_mIoU=0.3750 val_Dice=0.4758 seconds=21.2
+Epoch 2/60 loss=1.0622 val_mIoU=0.3975 val_Dice=0.4949 seconds=32.0
+Epoch 3/60 loss=1.0141 val_mIoU=0.3937 val_Dice=0.4915 seconds=32.4
+Epoch 4/60 loss=1.0247 val_mIoU=0.3820 val_Dice=0.4816 seconds=32.4
+Epoch 5/60 loss=1.0181 val_mIoU=0.3948 val_Dice=0.4927 seconds=32.6
+Epoch 6/60 loss=1.0188 val_mIoU=0.3914 val_Dice=0.4894 seconds=32.5
+Epoch 7/60 loss=1.0039 val_mIoU=0.3931 val_Dice=0.4910 seconds=32.2
+Epoch 8/60 loss=0.9877 val_mIoU=0.4369 val_Dice=0.5585 seconds=32.6
+Epoch 9/60 loss=0.9704 val_mIoU=0.4526 val_Dice=0.5843 seconds=32.3
+Epoch 10/60 loss=0.9551 val_mIoU=0.4643 val_Dice=0.5990 seconds=32.4
+Epoch 11/60 loss=0.9518 val_mIoU=0.4727 val_Dice=0.6105 seconds=32.6
+Epoch 12/60 loss=0.9398 val_mIoU=0.4720 val_Dice=0.6080 seconds=32.1
+Epoch 13/60 loss=0.9391 val_mIoU=0.4667 val_Dice=0.6060 seconds=32.5
+Epoch 14/60 loss=0.9445 val_mIoU=0.4836 val_Dice=0.6235 seconds=32.3
+Epoch 15/60 loss=0.9266 val_mIoU=0.4792 val_Dice=0.6149 seconds=32.2
+Epoch 16/60 loss=0.9218 val_mIoU=0.4829 val_Dice=0.6188 seconds=32.8
+Epoch 17/60 loss=0.9129 val_mIoU=0.4851 val_Dice=0.6221 seconds=32.6
+Epoch 18/60 loss=0.8915 val_mIoU=0.4726 val_Dice=0.6144 seconds=32.6
+Epoch 19/60 loss=0.8848 val_mIoU=0.4925 val_Dice=0.6313 seconds=32.9
+Epoch 20/60 loss=0.8808 val_mIoU=0.4882 val_Dice=0.6290 seconds=32.0
+Epoch 21/60 loss=0.8710 val_mIoU=0.4984 val_Dice=0.6347 seconds=32.6
+Epoch 22/60 loss=0.8489 val_mIoU=0.5043 val_Dice=0.6414 seconds=32.2
+Epoch 23/60 loss=0.8443 val_mIoU=0.5103 val_Dice=0.6482 seconds=32.7
+Epoch 24/60 loss=0.8380 val_mIoU=0.5124 val_Dice=0.6476 seconds=32.7
+Epoch 25/60 loss=0.8237 val_mIoU=0.5135 val_Dice=0.6502 seconds=32.1
+Epoch 26/60 loss=0.8019 val_mIoU=0.5349 val_Dice=0.6731 seconds=32.2
+Epoch 27/60 loss=0.7977 val_mIoU=0.5273 val_Dice=0.6663 seconds=32.7
+Epoch 28/60 loss=0.7670 val_mIoU=0.5431 val_Dice=0.6807 seconds=32.4
+Epoch 29/60 loss=0.7526 val_mIoU=0.5471 val_Dice=0.6839 seconds=32.6
+Epoch 30/60 loss=0.7412 val_mIoU=0.5393 val_Dice=0.6725 seconds=32.2
+Epoch 31/60 loss=0.7425 val_mIoU=0.5417 val_Dice=0.6799 seconds=32.6
+Epoch 32/60 loss=0.7564 val_mIoU=0.5420 val_Dice=0.6799 seconds=32.5
+Epoch 33/60 loss=0.7244 val_mIoU=0.5607 val_Dice=0.6946 seconds=32.0
+Epoch 34/60 loss=0.7144 val_mIoU=0.5641 val_Dice=0.69Epoch 34/60 loss=Epoch 35/60 loss=0.6901 val_mIoU=0.5589 val_Dice=0.69Traceback (most rEpoch 36/60 loss=0.6937 val_mIoU=0.5622 val_Dice=0.6961 seconds=33.3
+Epoch 37/60 loss=0.6640 val_mIoU=0.5682 val_Dice=0.7027 seconds=32.3
+Epoch 38/60 loss=0.6611 val_mIoU=0.5732 val_Dice=0.7079 seconds=32.3
+Epoch 39/60 loss=0.6561 val_mIoU=0.5583 val_Dice=0.6935 seconds=32.6
+Epoch 40/60 loss=0.6556 val_mIoU=0.5780 val_Dice=0.7107 seconds=32.4
+Epoch 41/60 loss=0.6394 val_mIoU=0.5783 val_Dice=0.7113 seconds=32.6
+Epoch 42/60 loss=0.6117 val_mIoU=0.5852 val_Dice=0.7169 seconds=32.7
+Epoch 43/60 loss=0.6120 val_mIoU=0.5849 val_Dice=0.7170 seconds=32.3
+Epoch 44/60 loss=0.5989 val_mIoU=0.5853 val_Dice=0.7177 seconds=32.8
+Epoch 45/60 loss=0.6021 val_mIoU=0.5901 val_Dice=0.7207 seconds=32.8
+Epoch 46/60 loss=0.5874 val_mIoU=0.5871 val_Dice=0.7182 seconds=32.2
+Epoch 47/60 loss=0.5836 val_mIoU=0.5912 val_Dice=0.7211 seconds=32.8
+Epoch 48/60 loss=0.5779 val_mIoU=0.5930 val_Dice=0.7232 seconds=32.4
+Epoch 49/60 loss=0.5754 val_mIoU=0.5934 val_Dice=0.7232 seconds=32.7
+Epoch 50/60 loss=0.5591 val_mIoU=0.5938 val_Dice=0.7239 seconds=32.9
+Epoch 51/60 loss=0.5537 val_mIoU=0.5919 val_Dice=0.7218 seconds=32.5
+Epoch 52/60 loss=0.5526 val_mIoU=0.5960 val_Dice=0.7255 seconds=32.6
+Epoch 53/60 loss=0.5514 val_mIoU=0.5960 val_Dice=0.7258 seconds=32.5
+Epoch 54/60 loss=0.5451 val_mIoU=0.5977 val_Dice=0.7268 seconds=32.4
+Epoch 55/60 loss=0.5356 val_mIoU=0.5985 val_Dice=0.7277 seconds=32.9
+Epoch 56/60 loss=0.5393 val_mIoU=0.5976 val_Dice=0.7269 seconds=32.9
+Epoch 57/60 loss=0.5397 val_mIoU=0.5979 val_Dice=0.7270 seconds=32.6
+Epoch 58/60 loss=0.5344 val_mIoU=0.5985 val_Dice=0.7275 seconds=32.2
+Epoch 59/60 loss=0.5375 val_mIoU=0.5985 val_Dice=0.7274 seconds=32.5
+Epoch 60/60 loss=0.5380 val_mIoU=0.5984 val_Dice=0.7274 seconds=33.0
+{
+  "status": "completed",
+  "epochs_completed": 60,
+  "best_validation_miou": 0.5985412753724685,
+  "training_wall_seconds": 1951.7255633999594,
+  "optimizer_steps": 2220,
+  "peak_allocated_bytes_this_session": 1798782464,
+  "peak_reserved_bytes_this_session": 2021654528,
+  "peak_allocated_bytes_all_epochs": 1798782464,
+  "training_only_seconds": 1133.2314579006052,
+  "compute_totals": {
+    "student_labeled_forward_batches": 2220,
+    "student_strong_forward_batches": 2183,
+    "teacher_weak_forward_batches": 2183,
+    "teacher_ema_updates": 2220,
+    "labeled_images": 17640,
+    "unlabeled_images": 17464
+  },
+  "development_smoke": false,
+  "seed": 42,
+  "budget": 10
+}

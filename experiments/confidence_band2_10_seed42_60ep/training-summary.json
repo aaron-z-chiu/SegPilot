@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "epochs_completed": 60,
+  "best_validation_miou": 0.620142777759614,
+  "training_wall_seconds": 1959.587390700006,
+  "optimizer_steps": 2220,
+  "peak_allocated_bytes_this_session": 1798782464,
+  "peak_reserved_bytes_this_session": 2021654528,
+  "peak_allocated_bytes_all_epochs": 1798782464,
+  "training_only_seconds": 1138.3726228002924,
+  "compute_totals": {
+    "student_labeled_forward_batches": 2220,
+    "student_strong_forward_batches": 2183,
+    "teacher_weak_forward_batches": 2183,
+    "teacher_ema_updates": 2220,
+    "labeled_images": 17640,
+    "unlabeled_images": 17464
+  },
+  "development_smoke": false,
+  "seed": 42,
+  "budget": 10
+}

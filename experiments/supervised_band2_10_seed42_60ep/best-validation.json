@@ -1,0 +1,53 @@
+{
+  "epoch": 58,
+  "miou": 0.620008942204514,
+  "dice": 0.7486551188197486,
+  "per_class_iou": [
+    0.6780950357989312,
+    0.8087491752703126,
+    0.3731826155442982
+  ],
+  "per_class_dice": [
+    0.8081723875383424,
+    0.8942634902923422,
+    0.5435294786285612
+  ],
+  "boundary_f1": 0.29560622098873934,
+  "boundary_precision": 0.2527352183263285,
+  "boundary_recall": 0.3559925762658496,
+  "boundary_counts": [
+    241858,
+    956962,
+    235163,
+    660584
+  ],
+  "confusion_matrix": [
+    [
+      11601075,
+      1459611,
+      1555470
+    ],
+    [
+      1424026,
+      24806093,
+      1852971
+    ],
+    [
+      1068150,
+      1129470,
+      3337630
+    ]
+  ],
+  "pixels": 48234496,
+  "boundary_tolerance_pixels": 2,
+  "images": 736,
+  "loss": 0.7412414168534072,
+  "loss_objective": {
+    "name": "CE + weighted macro soft Dice loss",
+    "dice_weight": 0.5,
+    "boundary_weight": 2.0,
+    "aggregation": "image-weighted mean of batch objectives",
+    "batch_size": 8
+  },
+  "inference_wall_seconds": 12.747296800022013
+}

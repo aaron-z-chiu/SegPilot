@@ -1,0 +1,10 @@
+{
+  "incident": "Sandbox PID visibility incorrectly indicated that the active worker was absent; an overlapping resume was briefly launched.",
+  "original_worker_pid": 34172,
+  "duplicate_worker_pid": 21252,
+  "duplicate_started_utc": "2026-11-04T07:46:28.044298+00:00",
+  "recovery": "Stopped only duplicate 21252; original 34172 continued. Checkpoint epoch 38 and JSON history agreed; student and EMA tensors were finite.",
+  "log_note": "Killed duplicate spawned CPU workers emitted a truncated-pickle traceback; distinguish this from the continuing original training.",
+  "timing_caveat": "The transient overlap inflated at least epoch 34 wall time (35.3 s instead of typical 32 s). Retain raw timings and disclose scheduler overhead; do not attribute it to the method.",
+  "fix": "OS-enforced experiment lock plus genuine worker heartbeats/checkpoint timestamps. Polling cannot renew a stale lease."
+}

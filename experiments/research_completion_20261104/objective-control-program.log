@@ -1,0 +1,23 @@
+H7: does the labeled CE reweighting gain also occur without unlabeled learning?
+Running experiments/supervised_band2_10_seed42_60ep; PID 8816; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\supervised_band2_10_seed42_60ep.log
+Completed and checkpoint-validated: experiments/supervised_band2_10_seed42_60ep
+Aggregated 15 completed 60-epoch runs; no pending measurements fabricated
+15 runs passed the final controlled-protocol audit
+Exact reloaded validation passed: supervised_5_seed42_60ep
+Exact reloaded validation passed: threshold_5_seed42_60ep
+Exact reloaded validation passed: confidence_band2_10_seed42_60ep
+Exact reloaded validation passed: confidence_10_seed42_60ep
+Exact reloaded validation passed: confidence_10_seed43_60ep
+Exact reloaded validation passed: confidence_10_seed44_60ep
+Exact reloaded validation passed: confidence_tau06_10_seed42_60ep
+Exact reloaded validation passed: naive_10_seed42_60ep
+Exact reloaded validation passed: supervised_band2_10_seed42_60ep
+Exact reloaded validation passed: supervised_10_seed42_60ep
+Exact reloaded validation passed: supervised_10_seed43_60ep
+Exact reloaded validation passed: supervised_10_seed44_60ep
+Exact reloaded validation passed: threshold_10_seed42_60ep
+Exact reloaded validation passed: supervised_20_seed42_60ep
+Exact reloaded validation passed: threshold_20_seed42_60ep
+Validation model diagnostics completed
+Exported 3 teacher diagnostics from cached clean validation
+All fifteen training/validation runs and pre-test audits complete; official test has NOT been accessed

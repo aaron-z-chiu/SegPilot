@@ -1,0 +1,5 @@
+Epoch 1/2 loss=1.4176 val_mIoU=0.2723 val_Dice=0.3630 seconds=13.2
+Epoch 2/2 loss=1.3115 val_mIoU=0.2843 val_Dice=0.3752 seconds=12.4
+Epoch 1/2 loss=1.4176 val_mIoU=0.2723 val_Dice=0.3630 seconds=12.4
+Epoch 2/2 loss=1.3115 val_mIoU=0.2843 val_Dice=0.3752 seconds=12.3
+Exact resume verification passed

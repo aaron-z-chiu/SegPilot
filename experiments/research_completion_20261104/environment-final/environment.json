@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\Aaron\\Desktop\\SegPilot\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "gpu_memory_bytes": 12820480000,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "torch_cuda": "13.0",
+  "torch_arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "nvidia_smi": "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 596.13, 12227 MiB",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "Pillow": "13.0.0",
+    "opencv-python": "5.0.0.93",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "tqdm": "4.70.1",
+    "PyYAML": "6.0.3",
+    "tensorboard": "2.21.0",
+    "pytest": "9.2.0"
+  },
+  "gpu_step_loss": 0.09131748974323273,
+  "checks": [
+    "imports",
+    "cuda_tensor_ops",
+    "bfloat16_forward",
+    "finite_backward",
+    "optimizer_step",
+    "checkpoint_roundtrip",
+    "spawn_dataloader_two_workers"
+  ]
+}

@@ -1,0 +1,10 @@
+.venv/
+.tools/
+data/
+checkpoints/
+submission/
+__pycache__/
+.pytest_cache/
+.pytest_tmp*/
+*.pyc
+Report/

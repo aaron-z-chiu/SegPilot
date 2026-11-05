@@ -1,0 +1,42 @@
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: downloading algorithm.sty
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: downloading float.sty
+note: downloading ifthen.sty
+note: downloading algpseudocode.sty
+note: downloading algorithmicx.sty
+note: downloading cmbx10.tfm
+note: downloading cmbx7.tfm
+note: downloading cmbx5.tfm
+note: downloading cmbx9.tfm
+note: downloading cmbx6.tfm
+note: Running BibTeX on main.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: Rerunning TeX because "main.aux" changed ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: Rerunning TeX because "main.brf" changed ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: Running xdvipdfmx ...
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: downloading cmex10.pfb
+note: downloading cmmi5.pfb
+note: downloading cmbx10.pfb
+warning: Object @ALG@line.1 already defined.
+warning: Object @ALG@line.2 already defined.
+warning: Object @ALG@line.3 already defined.
+warning: Object @ALG@line.4 already defined.
+warning: Object @ALG@line.5 already defined.
+note: downloading cmsy7.pfb
+note: Writing `Report\main.out` (3.203125 KiB)
+note: Writing `Report\main.brf` (552 B)
+note: Writing `Report\main.log` (16.84375 KiB)
+note: Writing `Report\main.bbl` (2.115234375 KiB)
+note: Writing `Report\main.aux` (8.8623046875 KiB)
+note: Writing `Report\main.blg` (202 B)
+note: Writing `Report\main.pdf` (124.0595703125 KiB)

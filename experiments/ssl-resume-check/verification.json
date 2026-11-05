@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "model_max_abs_difference": 0.0,
+  "teacher_max_abs_difference": 0.0,
+  "epochs_each": 2,
+  "steps_each": 6,
+  "checks": [
+    "real_256px_cuda_training",
+    "finite_gradients",
+    "validation",
+    "checkpoint_restoration",
+    "exact_epoch_boundary_resume_with_two_spawned_workers"
+  ]
+}

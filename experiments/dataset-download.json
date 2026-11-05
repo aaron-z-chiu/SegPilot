@@ -1,0 +1,9 @@
+{
+  "source": "https://s3.amazonaws.com/fast-ai-imageclas/oxford-iiit-pet.tgz",
+  "source_type": "fast.ai published redistribution (Oxford host TLS failure)",
+  "archive_bytes": 811706944,
+  "first_mib_md5": "e4db5c768afd933bb91f5f594d7417a4",
+  "archive_sha256": "3f1b76957366427dd5c12e3d48488be28dabd99a403bdb2b5100a83b9fd162d4",
+  "checksum_reference": "https://raw.githubusercontent.com/fastai/fastai/master/fastai/data/download_checks.py",
+  "note": "Repacked archive; not claimed byte-identical to Oxford's two original archives."
+}

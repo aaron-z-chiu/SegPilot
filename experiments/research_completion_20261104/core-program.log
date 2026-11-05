@@ -1,0 +1,15 @@
+Running experiments/confidence_10_seed42_60ep; PID 21252; log C:\Users\Aaron\Desktop\SegPilot\experiments\research_completion_20261104\logs\confidence_10_seed42_60ep.log
+Traceback (most recent call last):
+  File "C:\Users\Aaron\Desktop\SegPilot\scripts\core_research_program.py", line 53, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "C:\Users\Aaron\Desktop\SegPilot\scripts\core_research_program.py", line 29, in main
+    run("scripts/research_runner.py","--config",f"configs/continuation_20261104/{method}_60ep.yaml")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aaron\Desktop\SegPilot\scripts\core_research_program.py", line 15, in run
+    subprocess.run([PYTHON,*arguments],cwd=ROOT,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aaron\Desktop\SegPilot\.tools\python-package\tools\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\Aaron\\Desktop\\SegPilot\\.venv\\Scripts\\python.exe', 'scripts/research_runner.py', '--config', 'configs/continuation_20261104/confidence_60ep.yaml']' returned non-zero exit status 4294967295.

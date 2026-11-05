@@ -1,0 +1,126 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 2.295278867085775,
+    "learning_rate": 0.001,
+    "supervised_loss": 1.3974676926930745,
+    "train_images": 12,
+    "optimizer_steps": 3,
+    "last_gradient_norm": 3.9022068977355957,
+    "epoch_seconds": 20.45849360001739,
+    "validation": {
+      "miou": 0.2390557579405466,
+      "dice": 0.33333920568159076,
+      "per_class_iou": [
+        0.0,
+        0.5437700612780858,
+        0.173397212543554
+      ],
+      "per_class_dice": [
+        0.0,
+        0.704470276911445,
+        0.2955473401333274
+      ],
+      "boundary_f1": 0.0,
+      "boundary_precision": 0.0,
+      "boundary_recall": 0.0,
+      "boundary_counts": [
+        0,
+        0,
+        0,
+        6804
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          63614,
+          59528
+        ],
+        [
+          0,
+          231074,
+          98564
+        ],
+        [
+          0,
+          31696,
+          39812
+        ]
+      ],
+      "pixels": 524288,
+      "boundary_tolerance_pixels": 2,
+      "images": 8,
+      "inference_wall_seconds": 7.7185276000527665
+    },
+    "pseudo_labels": {
+      "mean_confidence": 0.43481047948201496,
+      "coverage": 1.0,
+      "effective_weight": 1.0,
+      "loss": 0.8978111346562704,
+      "unlabeled_images": 12,
+      "unsupervised_weight": 1.0
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 2.162196477254232,
+    "learning_rate": 0.0005,
+    "supervised_loss": 1.3750930627187092,
+    "train_images": 12,
+    "optimizer_steps": 3,
+    "last_gradient_norm": 1.824995517730713,
+    "epoch_seconds": 20.489176300005056,
+    "validation": {
+      "miou": 0.2813077902233793,
+      "dice": 0.37122858376045986,
+      "per_class_iou": [
+        0.0,
+        0.6485642978571687,
+        0.1953590728129693
+      ],
+      "per_class_dice": [
+        0.0,
+        0.7868231754141265,
+        0.3268625758672532
+      ],
+      "boundary_f1": 0.0,
+      "boundary_precision": 0.0,
+      "boundary_recall": 0.0,
+      "boundary_counts": [
+        0,
+        0,
+        0,
+        6804
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          32873,
+          90269
+        ],
+        [
+          0,
+          251032,
+          78606
+        ],
+        [
+          0,
+          24547,
+          46961
+        ]
+      ],
+      "pixels": 524288,
+      "boundary_tolerance_pixels": 2,
+      "images": 8,
+      "inference_wall_seconds": 8.048525599995628
+    },
+    "pseudo_labels": {
+      "mean_confidence": 0.44456682602564496,
+      "coverage": 1.0,
+      "effective_weight": 1.0,
+      "loss": 0.7871034741401672,
+      "unlabeled_images": 12,
+      "unsupervised_weight": 1.0
+    }
+  }
+]

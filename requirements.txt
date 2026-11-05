@@ -1,0 +1,14 @@
+# Install CUDA PyTorch first with scripts/setup.ps1; lock exact full environment after verification.
+torch==2.14.1
+torchvision==0.29.1
+numpy
+scipy
+scikit-learn
+Pillow
+opencv-python
+matplotlib
+pandas
+tqdm
+PyYAML
+tensorboard
+pytest

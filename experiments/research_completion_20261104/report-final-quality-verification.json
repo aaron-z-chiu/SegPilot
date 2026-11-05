@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-11-04T15:34:18.304807+00:00",
+  "report_pdf_sha256": "71cbac275974927e7928c77d9288d17d0eed0c49b7e96e83a384620942ecbc4d",
+  "pages": 19,
+  "visual_review": {
+    "status": "passed",
+    "reviewer": "Codex visual inspection",
+    "preview_directory": "experiments\\research_completion_20261104\\report-final-preview-v5",
+    "pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "rendered_page_sha256": {
+      "1": "f1ddf5514f81d91913aa61ac6421b348d6c27d6105c12ebc76220b7cb693ecdf",
+      "2": "d02e8e32c369bc9e35a6cf13a2b0f45a850f629786880102f8b9baeac70d6ed5",
+      "3": "439a658d25d1967115c6f84387768b12cb79af58627aaf1d8b6d5169fddbcf01",
+      "4": "51a46d1a000f26963bc599bddb95f8f82f45c8af7ebc623a71a08782ebc5b0d0",
+      "5": "c002416e1c83a762ad290c65cabf4aeced36f8c56160cc41238c41b0d6cf8b40",
+      "6": "ac63932a648969b693313f4be539340454c99a60848dd0ba92eba407e2be0fe8",
+      "7": "2d42f50c585d33f10a8b0244f7e004c612e4a6f8045cb0361083bdbd8e175170",
+      "8": "6b52a5626b19afd7e9a5792deef96ad1e55d6366befefdc3ed43915ad6e7b93e",
+      "9": "90f65b5e15ecd15daaa10782d4652fbd159811a7af00eaa3c5c1f85b79a78abf",
+      "10": "c8cf06e13f0ae2322720ba1734d24ad0e024c1d41e9f8cdd61c758daf43ae9fd",
+      "11": "2716afbc039a78c37cef84bd823baec1ecc92dc3fd0d4285297a0d036bdafeb4",
+      "12": "149e8084fac5b43f896cb9343b875f9764a527e6557d9a8490ba40ba16550703",
+      "13": "b5ffc7f8093d8279f8cab9aefd76f43ad412ceeb762777fa135551215dacd043",
+      "14": "f23eca814e688618427de7d791c48040b7e316e968ba95607eb4db3eee696191",
+      "15": "a0e0e2852d31731b22a57875a3d209888d892c58b489d9d8e10e0ba2823b2dd6",
+      "16": "9f07ee2050cd33c4fa33d9e91eb23b8fa46be9734d22c0816dd22823896326be",
+      "17": "277c24c7314b924f4495373f9bd16f7a05581ca6852128edc06ddf0ffca7def8",
+      "18": "620943cc7d90c2fa117f6271286ff0366dd0fe34c95b65318f0064e9c3b61300",
+      "19": "1c131f94d471919eccb6f9242dfe8ff8cff491b88aed5f9a12120b46b88cb87b"
+    },
+    "method": "Final pages 1-12 pixel-identical to directly reviewed v3 renders; pages 13-19 directly reviewed in final v5. Equations, algorithms, charts, tables, class colors, captions and section transitions checked.",
+    "no_clipping_overlap_or_unreadable_content": true
+  },
+  "frozen_manifest_sha256": "85bbae97680c62a7995393d7af53b4db1e0f0e971f2c45be82067aaaab6d14ef",
+  "training_runs_verified": 15,
+  "independent_exact_validation_reloads": 15,
+  "test_runs_verified": 15,
+  "test_images_per_run": 3669,
+  "tests_passed": 20,
+  "original_files_preserved": 114,
+  "numeric_claim_checks": "Frozen raw tests match aggregates; three-seed means/sample SD and paired gaps recomputed; principal and objective tables match saved outcomes. Remaining manuscript claims reviewed against validation/diagnostic records.",
+  "latex_checks": "No overflow or unresolved citations/references; all project dependencies local",
+  "non_rendered_tool_warnings": [
+    "Cached algorithm.sty comment encoding",
+    "Fontconfig default configuration; embedded-font proof passed"
+  ],
+  "evidence_sha256": {
+    "experiments/research_completion_20261104/pdf-structure-verification.json": "5282a4ec9cbe98de0cde18c2feb0865b7ef0635c0c702fd017f5ee4c5d0a8f8e",
+    "experiments/research_completion_20261104/standalone-report-final-verification.json": "92288e8b97b7f27eb3a06f09f64318256737d35d0e04eded5f0e170bba84cd0f",
+    "experiments/research_completion_20261104/final-protocol-postreport-verification.json": "d53ef02624d117688e5615aef780066dc099852ad05a66fa4efccb2c7024688e",
+    "results/research_completion_20261104/reloaded-validation/verification.json": "aa9e8da5390b8985fea28dfd9b4ac137e3e3460ac904cc128c83b68c5cc2763f",
+    "experiments/research_completion_20261104/environment-final/environment.json": "7629a6933ed7b67d8ed7705ec60d8df329b575cfa47ef9f635859686f5dbaaa2",
+    "experiments/continuation_20261104/original-artifacts-preserved.json": "fbd4d92cbdd0d1a6ae66c266df4d2f8ad49dbdbc6f2940c85ef9146a2a42e6a0",
+    "results/final/summary.json": "d0446416a3a5b731f4270819bde5e681a42f539c632c73ab0a0e19efd9ba6df6",
+    "results/final/evaluation-completed.json": "c4d7c996ba78c1932116cf57d2924831ef9e1b3aa72ae3f5cf736d0557ae7eff",
+    "experiments/research_completion_20261104/tests-final.xml": "598dcb9ff42fd4888f88fe8ad8409be78e0b1b88662079ee704fc919aeb29348"
+  },
+  "remaining_human_review": [
+    "Manuscript and supplied equal-contribution authorship",
+    "Course-specific submission format and weight delivery"
+  ]
+}

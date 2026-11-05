@@ -1,0 +1,37 @@
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: downloading fontenc.sty
+note: downloading t1ptm.fd
+note: downloading ptmr8t.tfm
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: downloading ptmb8t.tfm
+note: downloading ts1ptm.fd
+note: downloading ptmr8c.tfm
+note: downloading t1pcr.fd
+note: downloading pcrr8t.tfm
+note: downloading ptmri8t.tfm
+note: Running BibTeX on main.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: Running xdvipdfmx ...
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: downloading ptmb8t.vf
+note: downloading ptmr8t.vf
+note: downloading ptmr8r.tfm
+note: downloading utmr8a.pfb
+note: downloading ptmr8c.vf
+note: downloading pcrr8t.vf
+note: downloading pcrr8r.tfm
+note: downloading ucrr8a.pfb
+note: downloading ptmri8t.vf
+note: downloading ptmri8r.tfm
+note: downloading utmri8a.pfb
+note: Writing `Report\main.log` (16.533203125 KiB)
+note: Writing `Report\main.aux` (8.8623046875 KiB)
+note: Writing `Report\main.pdf` (109.6279296875 KiB)
+note: Writing `Report\main.out` (3.203125 KiB)
+note: Writing `Report\main.brf` (552 B)
+note: Writing `Report\main.bbl` (2.115234375 KiB)
+note: Writing `Report\main.blg` (202 B)

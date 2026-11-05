@@ -1,0 +1,62 @@
+{
+  "miou": 0.5333296824336242,
+  "dice": 0.6686571466337013,
+  "per_class_iou": [
+    0.5923791529773142,
+    0.7578269109131669,
+    0.24978298341039146
+  ],
+  "per_class_dice": [
+    0.7440177194856225,
+    0.8622315498850638,
+    0.39972217053041786
+  ],
+  "boundary_f1": 0.21269700643256317,
+  "boundary_precision": 0.18339359861229243,
+  "boundary_recall": 0.2531457013793855,
+  "boundary_counts": [
+    175080,
+    954668,
+    167224,
+    660584
+  ],
+  "confusion_matrix": [
+    [
+      11022531,
+      2737564,
+      856061
+    ],
+    [
+      2212444,
+      24789026,
+      1081620
+    ],
+    [
+      1778623,
+      1890016,
+      1866611
+    ]
+  ],
+  "pixels": 48234496,
+  "boundary_tolerance_pixels": 2,
+  "images": 736,
+  "loss": 0.8114363687193912,
+  "loss_objective": {
+    "name": "CE + weighted macro soft Dice loss",
+    "dice_weight": 0.5,
+    "boundary_weight": 1.0,
+    "aggregation": "image-weighted mean of batch objectives",
+    "batch_size": 8
+  },
+  "inference_wall_seconds": 12.34730819996912,
+  "split": "val",
+  "epoch": 58,
+  "seed": 42,
+  "budget": 5,
+  "method": "threshold",
+  "checkpoint": "C:\\Users\\Aaron\\Desktop\\SegPilot\\checkpoints\\threshold_5_seed42_60ep\\best.pt",
+  "checkpoint_sha256": "fb6aab5e08f1ce5b0b80060f98f79b6a262f8ff142761aeb719f46794c23ba19",
+  "split_sha256": "9c9bb82955cda978ff3578e651ff5b77baf49f2c5a0812bf148aa50b1250978d",
+  "development_smoke": false,
+  "peak_allocated_bytes": 580400640
+}

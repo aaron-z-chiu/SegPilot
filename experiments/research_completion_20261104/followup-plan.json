@@ -1,0 +1,99 @@
+{
+  "status": "registered",
+  "registered_utc": "2026-11-04T09:09:22.547014+00:00",
+  "selection_data": "validation only; no official test accessed",
+  "core_validation_miou": {
+    "supervised": 0.5995918004481452,
+    "confidence": 0.5985412753724685,
+    "naive": 0.5745819807554625,
+    "threshold": 0.5997590419578015
+  },
+  "annotation_efficiency_ssl": "threshold",
+  "annotation_selection_rule": "Highest best validation mIoU among three completed core SSL methods; same fixed seed42 settings across budgets",
+  "planned_jobs": [
+    {
+      "config": "configs/research_completion_20261104/supervised_5_seed42_60ep.yaml",
+      "question": "H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets"
+    },
+    {
+      "config": "configs/research_completion_20261104/threshold_5_seed42_60ep.yaml",
+      "question": "H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets"
+    },
+    {
+      "config": "configs/research_completion_20261104/supervised_20_seed42_60ep.yaml",
+      "question": "H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets"
+    },
+    {
+      "config": "configs/research_completion_20261104/threshold_20_seed42_60ep.yaml",
+      "question": "H5: within-budget supervision versus strongest core SSL; fixed 60 epochs, different steps across budgets"
+    },
+    {
+      "config": "configs/research_completion_20261104/confidence_tau06_10_seed42_60ep.yaml",
+      "question": "H3: early pseudo-label availability"
+    },
+    {
+      "config": "configs/research_completion_20261104/confidence_band2_10_seed42_60ep.yaml",
+      "question": "H4: uncertainty-band CE reweighting"
+    }
+  ],
+  "principal_seed_selection": "After these bounded ablations, pick the strongest confidence-weighted variant by validation mIoU and repeat it plus supervision with seeds43,44",
+  "scope_limit": "Four budget runs, two one-factor ablations, four additional training-seed runs. No random sweep or combined-factor variant.",
+  "compute_estimate": "Measured reference: supervised 10% 20.7 min; confidence 10% 32.5 min per 60 epochs. 5%/20% cost varies with 19/74 labeled batches per epoch; inspect actual durations.",
+  "principal_selection_candidates": [
+    "default",
+    "tau06"
+  ],
+  "principal_selection_amendments": [
+    {
+      "utc": "2026-11-04T09:26:22.423433+00:00",
+      "before_ablation_training": true,
+      "reason": "The band2 variant changes the supervised CE objective. Keep it as a separate one-factor ablation, and restrict the principal confidence variant selection to default/tau06 so that supervision and SSL share the labeled objective. Fourteen-run scope unchanged.",
+      "previous_rule_retained_in": "principal_seed_selection"
+    }
+  ],
+  "confidence_variant_validation_miou": {
+    "default": 0.5985412753724685,
+    "tau06": 0.5936293971954121
+  },
+  "principal_confidence_variant": "default",
+  "principal_variant_fixed_utc": "2026-11-04T12:16:40.291087+00:00",
+  "band2_role": "Independent within-confidence labeled-objective ablation; excluded from primary variant selection to preserve the matched supervised objective",
+  "principal_seed42_config": "configs\\continuation_20261104\\confidence_60ep.yaml",
+  "repeated_seed_jobs": [
+    {
+      "config": "configs/research_completion_20261104/supervised_10_seed43_60ep.yaml",
+      "question": "H6: independent training randomness for the final principal comparison"
+    },
+    {
+      "config": "configs/research_completion_20261104/confidence_10_seed43_60ep.yaml",
+      "question": "H6: independent training randomness for the final principal comparison"
+    },
+    {
+      "config": "configs/research_completion_20261104/supervised_10_seed44_60ep.yaml",
+      "question": "H6: independent training randomness for the final principal comparison"
+    },
+    {
+      "config": "configs/research_completion_20261104/confidence_10_seed44_60ep.yaml",
+      "question": "H6: independent training randomness for the final principal comparison"
+    }
+  ],
+  "selection_limit": "Variant selected on seed42 validation; later seed results and final test cannot change it.",
+  "additional_control_jobs": [
+    {
+      "config": "configs/research_completion_20261104/supervised_band2_10_seed42_60ep.yaml",
+      "question": "H7: does the labeled CE reweighting gain also occur without unlabeled learning?"
+    }
+  ],
+  "expected_full_runs": 15,
+  "scope_extensions": [
+    {
+      "registered_utc": "2026-11-04T12:20:24.599660+00:00",
+      "observed_validation_miou_gain": 0.021601502387145533,
+      "hypothesis": "Labeled objective reweighting may explain the gain without an SSL-specific contribution",
+      "control": "One supervised CE weight2 run; all other factors fixed; no primary selection change",
+      "expected_extra_training_minutes": 21,
+      "official_test_accessed": false
+    }
+  ],
+  "final_test_scope": "All fifteen trained checkpoints, frozen before evaluation; principal default-confidence comparison remains unchanged"
+}

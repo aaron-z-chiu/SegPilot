@@ -1,0 +1,2695 @@
+{
+  "updated_utc": "2026-11-04T15:34:34.068324+00:00",
+  "report_authorized": true,
+  "report_entrypoint": "Report/main.tex",
+  "report_build_status": "Final CVPR report compiled; 19 pages visually verified; standalone-copy build passed",
+  "experiments": {
+    "experiments/confidence_10_seed42_60ep": {
+      "id": "experiments/confidence_10_seed42_60ep",
+      "config_path": "configs\\continuation_20261104\\confidence_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/confidence_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/confidence_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": 34172,
+      "development_smoke": false,
+      "heartbeat_utc": null,
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\confidence_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\confidence_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 58,
+        "miou": 0.5985412753724685,
+        "dice": 0.7275214965789365,
+        "per_class_iou": [
+          0.6698300870146581,
+          0.800129569373068,
+          0.32566416972967943
+        ],
+        "per_class_dice": [
+          0.8022733477178965,
+          0.8889688642265118,
+          0.4913222777924015
+        ],
+        "boundary_f1": 0.29502233796630845,
+        "boundary_precision": 0.2614373501455119,
+        "boundary_recall": 0.338508047424703,
+        "boundary_counts": [
+          229525,
+          877935,
+          223613,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11950527,
+            1820268,
+            845361
+          ],
+          [
+            1754337,
+            25229800,
+            1098953
+          ],
+          [
+            1470639,
+            1628785,
+            2435826
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6658465680868729,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.78619700006675
+      },
+      "summary_path": "experiments\\confidence_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\confidence_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\confidence_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/confidence_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\confidence_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/confidence_10_seed43_60ep": {
+      "id": "experiments/confidence_10_seed43_60ep",
+      "config_path": "configs\\research_completion_20261104\\confidence_10_seed43_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/confidence_10_seed43_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/confidence_10_seed43_60ep",
+        "seed": 43,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "principal_repeats",
+        "unsupervised_weight": 1.0,
+        "variant": "default",
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 43,
+      "budget": 10,
+      "status": "completed",
+      "pid": 37912,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T13:13:00.917840+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\confidence_10_seed43_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\confidence_10_seed43_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 58,
+        "miou": 0.6148998572410691,
+        "dice": 0.7410992584667083,
+        "per_class_iou": [
+          0.6870882708910783,
+          0.8143321635608296,
+          0.3432791372712996
+        ],
+        "per_class_dice": [
+          0.8145255737308579,
+          0.8976660171890595,
+          0.5111061844802077
+        ],
+        "boundary_f1": 0.31228438720391655,
+        "boundary_precision": 0.2737154051378239,
+        "boundary_recall": 0.3635056253254696,
+        "boundary_counts": [
+          246331,
+          899953,
+          240126,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            12199356,
+            1605440,
+            811360
+          ],
+          [
+            1635644,
+            25389828,
+            1057618
+          ],
+          [
+            1503351,
+            1490182,
+            2541717
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.628642777385919,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.569944800110534
+      },
+      "summary_path": "experiments\\confidence_10_seed43_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\confidence_10_seed43_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\confidence_10_seed43_60ep\\best-validation.json",
+        "final_test": "results/final/confidence_10_seed43_60ep/test.json"
+      },
+      "history_path": "experiments\\confidence_10_seed43_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/confidence_10_seed44_60ep": {
+      "id": "experiments/confidence_10_seed44_60ep",
+      "config_path": "configs\\research_completion_20261104\\confidence_10_seed44_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/confidence_10_seed44_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/confidence_10_seed44_60ep",
+        "seed": 44,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "principal_repeats",
+        "unsupervised_weight": 1.0,
+        "variant": "default",
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 44,
+      "budget": 10,
+      "status": "completed",
+      "pid": 36888,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T14:09:21.822375+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\confidence_10_seed44_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\confidence_10_seed44_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 59,
+        "miou": 0.6145134459798447,
+        "dice": 0.7408696913779234,
+        "per_class_iou": [
+          0.6862936101233276,
+          0.8137847317040141,
+          0.34346199611219225
+        ],
+        "per_class_dice": [
+          0.8139669224900109,
+          0.8973333135729726,
+          0.5113088380707865
+        ],
+        "boundary_f1": 0.3186809069882315,
+        "boundary_precision": 0.28408042112097953,
+        "boundary_recall": 0.36287890714882587,
+        "boundary_counts": [
+          245008,
+          862460,
+          239712,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            12034772,
+            1753234,
+            828150
+          ],
+          [
+            1489644,
+            25551130,
+            1042316
+          ],
+          [
+            1430094,
+            1561574,
+            2543582
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6417915020947871,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.361988699994981
+      },
+      "summary_path": "experiments\\confidence_10_seed44_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\confidence_10_seed44_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\confidence_10_seed44_60ep\\best-validation.json",
+        "final_test": "results/final/confidence_10_seed44_60ep/test.json"
+      },
+      "history_path": "experiments\\confidence_10_seed44_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/confidence_band2_10_seed42_60ep": {
+      "id": "experiments/confidence_band2_10_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\confidence_band2_10_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 2.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/confidence_band2_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/confidence_band2_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "one_factor_ablation",
+        "unsupervised_weight": 1.0,
+        "variant": "band2",
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": 29096,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T12:16:37.620546+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\confidence_band2_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\confidence_band2_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 58,
+        "miou": 0.620142777759614,
+        "dice": 0.7486489663663063,
+        "per_class_iou": [
+          0.6789313635768923,
+          0.8090840175866515,
+          0.3724129521152984
+        ],
+        "per_class_dice": [
+          0.8087660738321759,
+          0.8944681504245261,
+          0.5427126748422169
+        ],
+        "boundary_f1": 0.2937875516654622,
+        "boundary_precision": 0.2537870896379901,
+        "boundary_recall": 0.3487565548060504,
+        "boundary_counts": [
+          236324,
+          931190,
+          230383,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11618492,
+            1560037,
+            1437627
+          ],
+          [
+            1385249,
+            24928949,
+            1768892
+          ],
+          [
+            1111506,
+            1168196,
+            3255548
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.7538972380368606,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 2.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 14.022349800099619
+      },
+      "summary_path": "experiments\\confidence_band2_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\confidence_band2_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\confidence_band2_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/confidence_band2_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\confidence_band2_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/confidence_tau06_10_seed42_60ep": {
+      "id": "experiments/confidence_tau06_10_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\confidence_tau06_10_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/confidence_tau06_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.6,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/confidence_tau06_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "one_factor_ablation",
+        "unsupervised_weight": 1.0,
+        "variant": "tau06",
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": 3128,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T11:43:47.468919+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\confidence_tau06_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\confidence_tau06_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 56,
+        "miou": 0.5936293971954121,
+        "dice": 0.7244121867220916,
+        "per_class_iou": [
+          0.6600980263886232,
+          0.7935930450188565,
+          0.32719712017875635
+        ],
+        "per_class_dice": [
+          0.7952518657281947,
+          0.8849198509358774,
+          0.49306484350220275
+        ],
+        "boundary_f1": 0.2880855489776011,
+        "boundary_precision": 0.25365695407801875,
+        "boundary_recall": 0.3333277826892568,
+        "boundary_counts": [
+          225967,
+          890837,
+          220191,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11937016,
+            1892523,
+            786617
+          ],
+          [
+            1909679,
+            24998146,
+            1175265
+          ],
+          [
+            1557867,
+            1524343,
+            2453040
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6795470516966737,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.101948800031096
+      },
+      "summary_path": "experiments\\confidence_tau06_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\confidence_tau06_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\confidence_tau06_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/confidence_tau06_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\confidence_tau06_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/continuation_20261104/instrumentation-resume/continuous": {
+      "id": "experiments/continuation_20261104/instrumentation-resume/continuous",
+      "config_path": "experiments\\continuation_20261104\\instrumentation-resume\\continuous\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\continuation_20261104\\instrumentation-resume\\continuous\\checkpoints",
+        "checkpoint_epochs": [
+          2
+        ],
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 3,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 1,
+        "max_val_batches": 1,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 5,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\continuation_20261104\\instrumentation-resume\\continuous",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 3,
+      "epochs_planned": 3,
+      "latest_checkpoint": "experiments\\continuation_20261104\\instrumentation-resume\\continuous\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\continuation_20261104\\instrumentation-resume\\continuous\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.26919055392005803,
+        "dice": 0.3690272078705022,
+        "per_class_iou": [
+          0.0015664442841687703,
+          0.5779266997361016,
+          0.22807851773990373
+        ],
+        "per_class_dice": [
+          0.003127988748241913,
+          0.7325140005968036,
+          0.37143963426646104
+        ],
+        "boundary_f1": 0.003678764986040401,
+        "boundary_precision": 0.0215633423180593,
+        "boundary_recall": 0.002010916403332376,
+        "boundary_counts": [
+          8,
+          371,
+          7,
+          3481
+        ],
+        "confusion_matrix": [
+          [
+            139,
+            36405,
+            51960
+          ],
+          [
+            173,
+            105556,
+            29297
+          ],
+          [
+            59,
+            11215,
+            27340
+          ]
+        ],
+        "pixels": 262144,
+        "boundary_tolerance_pixels": 2,
+        "images": 4,
+        "loss": 1.3645682334899902,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 4
+        },
+        "inference_wall_seconds": 7.75907799997367
+      },
+      "summary_path": "experiments\\continuation_20261104\\instrumentation-resume\\continuous\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\continuation_20261104\\instrumentation-resume\\continuous\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\continuation_20261104\\instrumentation-resume\\continuous\\history.json",
+      "last_observed_epoch": 3
+    },
+    "experiments/continuation_20261104/instrumentation-resume/resumed": {
+      "id": "experiments/continuation_20261104/instrumentation-resume/resumed",
+      "config_path": "experiments\\continuation_20261104\\instrumentation-resume\\resumed\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\continuation_20261104\\instrumentation-resume\\resumed\\checkpoints",
+        "checkpoint_epochs": [
+          2
+        ],
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 3,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 1,
+        "max_val_batches": 1,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 5,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\continuation_20261104\\instrumentation-resume\\resumed",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 3,
+      "epochs_planned": 3,
+      "latest_checkpoint": "experiments\\continuation_20261104\\instrumentation-resume\\resumed\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\continuation_20261104\\instrumentation-resume\\resumed\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.26919055392005803,
+        "dice": 0.3690272078705022,
+        "per_class_iou": [
+          0.0015664442841687703,
+          0.5779266997361016,
+          0.22807851773990373
+        ],
+        "per_class_dice": [
+          0.003127988748241913,
+          0.7325140005968036,
+          0.37143963426646104
+        ],
+        "boundary_f1": 0.003678764986040401,
+        "boundary_precision": 0.0215633423180593,
+        "boundary_recall": 0.002010916403332376,
+        "boundary_counts": [
+          8,
+          371,
+          7,
+          3481
+        ],
+        "confusion_matrix": [
+          [
+            139,
+            36405,
+            51960
+          ],
+          [
+            173,
+            105556,
+            29297
+          ],
+          [
+            59,
+            11215,
+            27340
+          ]
+        ],
+        "pixels": 262144,
+        "boundary_tolerance_pixels": 2,
+        "images": 4,
+        "loss": 1.3645682334899902,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 4
+        },
+        "inference_wall_seconds": 7.918091399944387
+      },
+      "summary_path": "experiments\\continuation_20261104\\instrumentation-resume\\resumed\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\continuation_20261104\\instrumentation-resume\\resumed\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\continuation_20261104\\instrumentation-resume\\resumed\\history.json",
+      "last_observed_epoch": 3
+    },
+    "experiments/naive_10_seed42_60ep": {
+      "id": "experiments/naive_10_seed42_60ep",
+      "config_path": "configs\\continuation_20261104\\naive_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/naive_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "naive",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/naive_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "naive",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": 6348,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T08:33:50.681001+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\naive_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\naive_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 59,
+        "miou": 0.5745819807554625,
+        "dice": 0.7072502695131183,
+        "per_class_iou": [
+          0.6398380646474762,
+          0.7821364821973403,
+          0.30177139542157083
+        ],
+        "per_class_dice": [
+          0.7803673770495444,
+          0.877751496600284,
+          0.4636319348895264
+        ],
+        "boundary_f1": 0.2659257568346988,
+        "boundary_precision": 0.2247011895520993,
+        "boundary_recall": 0.32567546292371596,
+        "boundary_counts": [
+          221159,
+          984236,
+          215136,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11769818,
+            2154984,
+            691354
+          ],
+          [
+            2093488,
+            24945328,
+            1044274
+          ],
+          [
+            1685351,
+            1655756,
+            2194143
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.7152877511537593,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.99687230004929
+      },
+      "summary_path": "experiments\\naive_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\naive_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\naive_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/naive_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\naive_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/resume-check/continuous": {
+      "id": "experiments/resume-check/continuous",
+      "config_path": "experiments\\resume-check\\continuous\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\resume-check\\continuous\\checkpoints",
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 8,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\resume-check\\continuous",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\resume-check\\continuous\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\resume-check\\continuous\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.2842711077962005,
+        "dice": 0.37519921988676375,
+        "per_class_iou": [
+          1.6241280462551667e-05,
+          0.6492619489951021,
+          0.20353513311303698
+        ],
+        "per_class_dice": [
+          3.248203337528929e-05,
+          0.7873363590188914,
+          0.33822881860802445
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          3,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            75574,
+            47566
+          ],
+          [
+            1,
+            288321,
+            41316
+          ],
+          [
+            0,
+            38863,
+            32645
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 7.892686300096102
+      },
+      "summary_path": "experiments\\resume-check\\continuous\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\resume-check\\continuous\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\resume-check\\continuous\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/resume-check/resumed": {
+      "id": "experiments/resume-check/resumed",
+      "config_path": "experiments\\resume-check\\resumed\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\resume-check\\resumed\\checkpoints",
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 8,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\resume-check\\resumed",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\resume-check\\resumed\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\resume-check\\resumed\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.2842711077962005,
+        "dice": 0.37519921988676375,
+        "per_class_iou": [
+          1.6241280462551667e-05,
+          0.6492619489951021,
+          0.20353513311303698
+        ],
+        "per_class_dice": [
+          3.248203337528929e-05,
+          0.7873363590188914,
+          0.33822881860802445
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          3,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            75574,
+            47566
+          ],
+          [
+            1,
+            288321,
+            41316
+          ],
+          [
+            0,
+            38863,
+            32645
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 7.857682700036094
+      },
+      "summary_path": "experiments\\resume-check\\resumed\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\resume-check\\resumed\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\resume-check\\resumed\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/ssl-resume-check/continuous": {
+      "id": "experiments/ssl-resume-check/continuous",
+      "config_path": "experiments\\ssl-resume-check\\continuous\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-resume-check\\continuous\\checkpoints",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.5,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 1,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-resume-check\\continuous",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 0,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\ssl-resume-check\\continuous\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\ssl-resume-check\\continuous\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.2993005465773997,
+        "dice": 0.38758647963785986,
+        "per_class_iou": [
+          0.0,
+          0.6870639469236492,
+          0.2108376928085498
+        ],
+        "per_class_dice": [
+          0.0,
+          0.8145084816452941,
+          0.3482509572682854
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          7,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            57095,
+            66047
+          ],
+          [
+            5,
+            289032,
+            40601
+          ],
+          [
+            2,
+            33944,
+            37562
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 7.845308799995109
+      },
+      "summary_path": "experiments\\ssl-resume-check\\continuous\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\ssl-resume-check\\continuous\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\ssl-resume-check\\continuous\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/ssl-resume-check/resumed": {
+      "id": "experiments/ssl-resume-check/resumed",
+      "config_path": "experiments\\ssl-resume-check\\resumed\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-resume-check\\resumed\\checkpoints",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.5,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 1,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-resume-check\\resumed",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 0,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\ssl-resume-check\\resumed\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\ssl-resume-check\\resumed\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.2993005465773997,
+        "dice": 0.38758647963785986,
+        "per_class_iou": [
+          0.0,
+          0.6870639469236492,
+          0.2108376928085498
+        ],
+        "per_class_dice": [
+          0.0,
+          0.8145084816452941,
+          0.3482509572682854
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          7,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            57095,
+            66047
+          ],
+          [
+            5,
+            289032,
+            40601
+          ],
+          [
+            2,
+            33944,
+            37562
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 7.808139300090261
+      },
+      "summary_path": "experiments\\ssl-resume-check\\resumed\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\ssl-resume-check\\resumed\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\ssl-resume-check\\resumed\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/ssl-smoke/confidence": {
+      "id": "experiments/ssl-smoke/confidence",
+      "config_path": "experiments\\ssl-smoke\\confidence\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-smoke\\confidence\\checkpoints",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.5,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "confidence",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 1,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-smoke\\confidence",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 0,
+        "weight_decay": 0.0001
+      },
+      "method": "confidence",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\ssl-smoke\\confidence\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\ssl-smoke\\confidence\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.2993005465773997,
+        "dice": 0.38758647963785986,
+        "per_class_iou": [
+          0.0,
+          0.6870639469236492,
+          0.2108376928085498
+        ],
+        "per_class_dice": [
+          0.0,
+          0.8145084816452941,
+          0.3482509572682854
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          7,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            57095,
+            66047
+          ],
+          [
+            5,
+            289032,
+            40601
+          ],
+          [
+            2,
+            33944,
+            37562
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 8.093622799962759
+      },
+      "summary_path": "experiments\\ssl-smoke\\confidence\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\ssl-smoke\\confidence\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\ssl-smoke\\confidence\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/ssl-smoke/naive": {
+      "id": "experiments/ssl-smoke/naive",
+      "config_path": "experiments\\ssl-smoke\\naive\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-smoke\\naive\\checkpoints",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.5,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "naive",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 1,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-smoke\\naive",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 0,
+        "weight_decay": 0.0001
+      },
+      "method": "naive",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\ssl-smoke\\naive\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\ssl-smoke\\naive\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.2813077902233793,
+        "dice": 0.37122858376045986,
+        "per_class_iou": [
+          0.0,
+          0.6485642978571687,
+          0.1953590728129693
+        ],
+        "per_class_dice": [
+          0.0,
+          0.7868231754141265,
+          0.3268625758672532
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          0,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            32873,
+            90269
+          ],
+          [
+            0,
+            251032,
+            78606
+          ],
+          [
+            0,
+            24547,
+            46961
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 8.048525599995628
+      },
+      "summary_path": "experiments\\ssl-smoke\\naive\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\ssl-smoke\\naive\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\ssl-smoke\\naive\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/ssl-smoke/threshold": {
+      "id": "experiments/ssl-smoke/threshold",
+      "config_path": "experiments\\ssl-smoke\\threshold\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 4,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-smoke\\threshold\\checkpoints",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.5,
+        "data_root": "data",
+        "depth": 4,
+        "development_smoke": true,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 2,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "max_train_batches": 3,
+        "max_val_batches": 2,
+        "method": "threshold",
+        "num_workers": 2,
+        "patience": 8,
+        "ramp_epochs": 1,
+        "run_dir": "C:\\Users\\Aaron\\Desktop\\SegPilot\\experiments\\ssl-smoke\\threshold",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 0,
+        "weight_decay": 0.0001
+      },
+      "method": "threshold",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": true,
+      "heartbeat_utc": null,
+      "epochs_completed": 2,
+      "epochs_planned": 2,
+      "latest_checkpoint": "experiments\\ssl-smoke\\threshold\\checkpoints\\last.pt",
+      "best_checkpoint": "experiments\\ssl-smoke\\threshold\\checkpoints\\best.pt",
+      "best_validation": {
+        "epoch": 2,
+        "miou": 0.30159372568546877,
+        "dice": 0.39019660008655155,
+        "per_class_iou": [
+          0.0,
+          0.6893749970346401,
+          0.21540618002176626
+        ],
+        "per_class_dice": [
+          0.0,
+          0.8161302235971292,
+          0.3544595766625255
+        ],
+        "boundary_f1": 0.0,
+        "boundary_precision": 0.0,
+        "boundary_recall": 0.0,
+        "boundary_counts": [
+          0,
+          0,
+          0,
+          6804
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            58192,
+            64950
+          ],
+          [
+            0,
+            290595,
+            39043
+          ],
+          [
+            0,
+            33704,
+            37804
+          ]
+        ],
+        "pixels": 524288,
+        "boundary_tolerance_pixels": 2,
+        "images": 8,
+        "inference_wall_seconds": 8.117950399988331
+      },
+      "summary_path": "experiments\\ssl-smoke\\threshold\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\ssl-smoke\\threshold\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\ssl-smoke\\threshold\\history.json",
+      "last_observed_epoch": 2
+    },
+    "experiments/supervised_10_seed42": {
+      "id": "experiments/supervised_10_seed42",
+      "config_path": "experiments\\supervised_10_seed42\\config.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/supervised_10_seed42",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 20,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 8,
+        "run_dir": "experiments/supervised_10_seed42",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": false,
+      "heartbeat_utc": null,
+      "epochs_completed": 20,
+      "epochs_planned": 20,
+      "latest_checkpoint": "checkpoints\\supervised_10_seed42\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_10_seed42\\best.pt",
+      "best_validation": {
+        "epoch": 20,
+        "miou": 0.5027314868530071,
+        "dice": 0.6393324158429152,
+        "per_class_iou": [
+          0.5518647201530421,
+          0.739296404973614,
+          0.2170333354323651
+        ],
+        "per_class_dice": [
+          0.711227870556421,
+          0.8501097373162564,
+          0.3566596396560683
+        ],
+        "boundary_f1": 0.19195626763726706,
+        "boundary_precision": 0.16454312581875224,
+        "boundary_recall": 0.23032952660070483,
+        "boundary_counts": [
+          157760,
+          958776,
+          152152,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            10327486,
+            3320954,
+            967716
+          ],
+          [
+            2315204,
+            24791213,
+            976673
+          ],
+          [
+            1782440,
+            2129479,
+            1623331
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "inference_wall_seconds": 13.454177599982359
+      },
+      "summary_path": "experiments\\supervised_10_seed42\\training-summary.json",
+      "validation_status": "training_complete; post-hoc audit required",
+      "checkpoint_audit": null,
+      "result_paths": {
+        "best_validation": "experiments\\supervised_10_seed42\\best-validation.json",
+        "final_test": null
+      },
+      "history_path": "experiments\\supervised_10_seed42\\history.json",
+      "last_observed_epoch": 20
+    },
+    "experiments/supervised_10_seed42_60ep": {
+      "id": "experiments/supervised_10_seed42_60ep",
+      "config_path": "configs\\continuation_20261104\\supervised_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/supervised_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 60,
+        "run_dir": "experiments/supervised_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": null,
+      "development_smoke": false,
+      "heartbeat_utc": null,
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\supervised_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 56,
+        "miou": 0.5995918004481452,
+        "dice": 0.7294321238561613,
+        "per_class_iou": [
+          0.6665109089429776,
+          0.798576198633514,
+          0.33368829376794384
+        ],
+        "per_class_dice": [
+          0.799887843957442,
+          0.8880093034037037,
+          0.5003992242073382
+        ],
+        "boundary_f1": 0.30173307316884646,
+        "boundary_precision": 0.26742697784321046,
+        "boundary_recall": 0.3461361461979097,
+        "boundary_counts": [
+          233598,
+          873502,
+          228652,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11894615,
+            1820859,
+            900682
+          ],
+          [
+            1776133,
+            25104479,
+            1202478
+          ],
+          [
+            1453803,
+            1532599,
+            2548848
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6543657167450242,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.643882200005464
+      },
+      "summary_path": "experiments\\supervised_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\supervised_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\supervised_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/supervised_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\supervised_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/supervised_10_seed43_60ep": {
+      "id": "experiments/supervised_10_seed43_60ep",
+      "config_path": "configs\\research_completion_20261104\\supervised_10_seed43_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/supervised_10_seed43_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 60,
+        "run_dir": "experiments/supervised_10_seed43_60ep",
+        "seed": 43,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "principal_repeats",
+        "variant": "default",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 43,
+      "budget": 10,
+      "status": "completed",
+      "pid": 21848,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T12:38:08.743575+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\supervised_10_seed43_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_10_seed43_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 53,
+        "miou": 0.6023200780987331,
+        "dice": 0.732453750102169,
+        "per_class_iou": [
+          0.6670620299024619,
+          0.7983051912405775,
+          0.34159301315315965
+        ],
+        "per_class_dice": [
+          0.8002845940189652,
+          0.8878417246739518,
+          0.5092349316135899
+        ],
+        "boundary_f1": 0.30145328643602404,
+        "boundary_precision": 0.2562442326390824,
+        "boundary_recall": 0.3660321775883158,
+        "boundary_counts": [
+          248253,
+          968814,
+          241795,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            12108566,
+            1641847,
+            865743
+          ],
+          [
+            1984215,
+            24813654,
+            1285221
+          ],
+          [
+            1551713,
+            1357980,
+            2625557
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6468469128012657,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.217328600003384
+      },
+      "summary_path": "experiments\\supervised_10_seed43_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\supervised_10_seed43_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\supervised_10_seed43_60ep\\best-validation.json",
+        "final_test": "results/final/supervised_10_seed43_60ep/test.json"
+      },
+      "history_path": "experiments\\supervised_10_seed43_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/supervised_10_seed44_60ep": {
+      "id": "experiments/supervised_10_seed44_60ep",
+      "config_path": "configs\\research_completion_20261104\\supervised_10_seed44_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/supervised_10_seed44_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 60,
+        "run_dir": "experiments/supervised_10_seed44_60ep",
+        "seed": 44,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "principal_repeats",
+        "variant": "default",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 44,
+      "budget": 10,
+      "status": "completed",
+      "pid": 15492,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T13:34:09.352593+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\supervised_10_seed44_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_10_seed44_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 52,
+        "miou": 0.6140091116843377,
+        "dice": 0.7419501858136917,
+        "per_class_iou": [
+          0.6794286869590946,
+          0.8092958522906969,
+          0.35330279580322155
+        ],
+        "per_class_dice": [
+          0.8091188297960082,
+          0.8945975875267397,
+          0.522134140118327
+        ],
+        "boundary_f1": 0.31757925671853426,
+        "boundary_precision": 0.2819661146850515,
+        "boundary_recall": 0.36348897339323993,
+        "boundary_counts": [
+          245758,
+          871587,
+          240115,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11963523,
+            1700264,
+            952369
+          ],
+          [
+            1630133,
+            25294902,
+            1158055
+          ],
+          [
+            1361921,
+            1472091,
+            2701238
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6288703200609788,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.758685400011018
+      },
+      "summary_path": "experiments\\supervised_10_seed44_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\supervised_10_seed44_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\supervised_10_seed44_60ep\\best-validation.json",
+        "final_test": "results/final/supervised_10_seed44_60ep/test.json"
+      },
+      "history_path": "experiments\\supervised_10_seed44_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/supervised_20_seed42_60ep": {
+      "id": "experiments/supervised_20_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\supervised_20_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 20,
+        "checkpoint_dir": "checkpoints/supervised_20_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 60,
+        "run_dir": "experiments/supervised_20_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "annotation_efficiency",
+        "variant": "default",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 20,
+      "status": "completed",
+      "pid": 34424,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T10:25:45.289436+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\supervised_20_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_20_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 55,
+        "miou": 0.6784728123523346,
+        "dice": 0.7921374813456499,
+        "per_class_iou": [
+          0.7562450876614639,
+          0.8606122370514749,
+          0.41856111234406523
+        ],
+        "per_class_dice": [
+          0.8612067791386059,
+          0.9250850014996065,
+          0.5901206633987373
+        ],
+        "boundary_f1": 0.3987414321055394,
+        "boundary_precision": 0.3741971836864595,
+        "boundary_recall": 0.4267314981894808,
+        "boundary_counts": [
+          286888,
+          766676,
+          281892,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            12741128,
+            1030253,
+            844775
+          ],
+          [
+            982660,
+            26077278,
+            1023152
+          ],
+          [
+            1249066,
+            1187502,
+            3098682
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.5000570565462112,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.310666400007904
+      },
+      "summary_path": "experiments\\supervised_20_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\supervised_20_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\supervised_20_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/supervised_20_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\supervised_20_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/supervised_5_seed42_60ep": {
+      "id": "experiments/supervised_5_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\supervised_5_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 5,
+        "checkpoint_dir": "checkpoints/supervised_5_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 60,
+        "run_dir": "experiments/supervised_5_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "annotation_efficiency",
+        "variant": "default",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 5,
+      "status": "completed",
+      "pid": 34872,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T09:28:28.681472+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\supervised_5_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_5_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 54,
+        "miou": 0.5379334903690033,
+        "dice": 0.67712084133018,
+        "per_class_iou": [
+          0.5866697175002511,
+          0.7487193245747151,
+          0.2784114290320436
+        ],
+        "per_class_dice": [
+          0.7394982220049312,
+          0.856305885173199,
+          0.4355584168124097
+        ],
+        "boundary_f1": 0.22436225341235005,
+        "boundary_precision": 0.18585482761708264,
+        "boundary_recall": 0.28299656061908857,
+        "boundary_counts": [
+          195113,
+          1049814,
+          186943,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            10932792,
+            2734601,
+            948763
+          ],
+          [
+            2396831,
+            24379446,
+            1306813
+          ],
+          [
+            1622357,
+            1743838,
+            2169055
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.7879815121059832,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.985615400015377
+      },
+      "summary_path": "experiments\\supervised_5_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\supervised_5_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\supervised_5_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/supervised_5_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\supervised_5_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/supervised_band2_10_seed42_60ep": {
+      "id": "experiments/supervised_band2_10_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\supervised_band2_10_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 2.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/supervised_band2_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "supervised",
+        "num_workers": 2,
+        "patience": 60,
+        "run_dir": "experiments/supervised_band2_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "objective_control",
+        "variant": "band2",
+        "weight_decay": 0.0001
+      },
+      "method": "supervised",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": 8816,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T14:33:17.017631+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\supervised_band2_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\supervised_band2_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 58,
+        "miou": 0.620008942204514,
+        "dice": 0.7486551188197486,
+        "per_class_iou": [
+          0.6780950357989312,
+          0.8087491752703126,
+          0.3731826155442982
+        ],
+        "per_class_dice": [
+          0.8081723875383424,
+          0.8942634902923422,
+          0.5435294786285612
+        ],
+        "boundary_f1": 0.29560622098873934,
+        "boundary_precision": 0.2527352183263285,
+        "boundary_recall": 0.3559925762658496,
+        "boundary_counts": [
+          241858,
+          956962,
+          235163,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11601075,
+            1459611,
+            1555470
+          ],
+          [
+            1424026,
+            24806093,
+            1852971
+          ],
+          [
+            1068150,
+            1129470,
+            3337630
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.7412414168534072,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 2.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.747296800022013
+      },
+      "summary_path": "experiments\\supervised_band2_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\supervised_band2_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\supervised_band2_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/supervised_band2_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\supervised_band2_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/threshold_10_seed42_60ep": {
+      "id": "experiments/threshold_10_seed42_60ep",
+      "config_path": "configs\\continuation_20261104\\threshold_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 10,
+        "checkpoint_dir": "checkpoints/threshold_10_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "threshold",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/threshold_10_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "unsupervised_weight": 1.0,
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "threshold",
+      "seed": 42,
+      "budget": 10,
+      "status": "completed",
+      "pid": 34452,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T09:06:17.996168+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\threshold_10_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\threshold_10_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 55,
+        "miou": 0.5997590419578015,
+        "dice": 0.7289758184634693,
+        "per_class_iou": [
+          0.669522356826101,
+          0.79995580221989,
+          0.32979896682741333
+        ],
+        "per_class_dice": [
+          0.8020525799952962,
+          0.8888616056386524,
+          0.4960132697564593
+        ],
+        "boundary_f1": 0.29819104209435465,
+        "boundary_precision": 0.26436349637016937,
+        "boundary_recall": 0.34194591452411804,
+        "boundary_counts": [
+          230728,
+          872768,
+          225884,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11978545,
+            1825257,
+            812354
+          ],
+          [
+            1773954,
+            25179964,
+            1129172
+          ],
+          [
+            1501070,
+            1568347,
+            2465833
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.6696404662469159,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.01367300003767
+      },
+      "summary_path": "experiments\\threshold_10_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\threshold_10_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\threshold_10_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/threshold_10_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\threshold_10_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/threshold_20_seed42_60ep": {
+      "id": "experiments/threshold_20_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\threshold_20_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 20,
+        "checkpoint_dir": "checkpoints/threshold_20_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "threshold",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/threshold_20_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "annotation_efficiency",
+        "unsupervised_weight": 1.0,
+        "variant": "default",
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "threshold",
+      "seed": 42,
+      "budget": 20,
+      "status": "completed",
+      "pid": 6724,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T11:10:57.421176+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\threshold_20_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\threshold_20_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 56,
+        "miou": 0.6806059120165143,
+        "dice": 0.7932198771542085,
+        "per_class_iou": [
+          0.7611033136464418,
+          0.8640241456190307,
+          0.4166902767840705
+        ],
+        "per_class_dice": [
+          0.8643482841112188,
+          0.9270525252043811,
+          0.5882588221470256
+        ],
+        "boundary_f1": 0.3988689714435448,
+        "boundary_precision": 0.37836518986241774,
+        "boundary_recall": 0.4217222942123939,
+        "boundary_counts": [
+          283013,
+          747989,
+          278583,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            12820952,
+            986873,
+            808331
+          ],
+          [
+            970363,
+            26199532,
+            913195
+          ],
+          [
+            1258700,
+            1252722,
+            3023828
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.5232538007523703,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 13.006367799942382
+      },
+      "summary_path": "experiments\\threshold_20_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\threshold_20_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\threshold_20_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/threshold_20_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\threshold_20_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    },
+    "experiments/threshold_5_seed42_60ep": {
+      "id": "experiments/threshold_5_seed42_60ep",
+      "config_path": "configs\\research_completion_20261104\\threshold_5_seed42_60ep.yaml",
+      "config": {
+        "amp": true,
+        "base_channels": 16,
+        "batch_size": 8,
+        "boundary_weight": 1.0,
+        "budget": 5,
+        "checkpoint_dir": "checkpoints/threshold_5_seed42_60ep",
+        "checkpoint_epochs": [
+          20,
+          40,
+          60
+        ],
+        "comparison_protocol": "continuation_20261104_fixed_labeled_updates",
+        "confidence_gamma": 2.0,
+        "confidence_threshold": 0.8,
+        "data_root": "data",
+        "depth": 4,
+        "device": "cuda",
+        "dice_weight": 0.5,
+        "ema_decay": 0.99,
+        "epochs": 60,
+        "gradient_clip": 5.0,
+        "image_size": 256,
+        "learning_rate": 0.001,
+        "method": "threshold",
+        "num_workers": 2,
+        "patience": 60,
+        "ramp_epochs": 5,
+        "run_dir": "experiments/threshold_5_seed42_60ep",
+        "seed": 42,
+        "split_file": "data/splits/pets_split2026_labels42.json",
+        "study": "annotation_efficiency",
+        "unsupervised_weight": 1.0,
+        "variant": "default",
+        "warmup_epochs": 1,
+        "weight_decay": 0.0001
+      },
+      "method": "threshold",
+      "seed": 42,
+      "budget": 5,
+      "status": "completed",
+      "pid": 12920,
+      "development_smoke": false,
+      "heartbeat_utc": "2026-11-04T09:57:16.942316+00:00",
+      "epochs_completed": 60,
+      "epochs_planned": 60,
+      "latest_checkpoint": "checkpoints\\threshold_5_seed42_60ep\\last.pt",
+      "best_checkpoint": "checkpoints\\threshold_5_seed42_60ep\\best.pt",
+      "best_validation": {
+        "epoch": 58,
+        "miou": 0.5333296824336242,
+        "dice": 0.6686571466337013,
+        "per_class_iou": [
+          0.5923791529773142,
+          0.7578269109131669,
+          0.24978298341039146
+        ],
+        "per_class_dice": [
+          0.7440177194856225,
+          0.8622315498850638,
+          0.39972217053041786
+        ],
+        "boundary_f1": 0.21269700643256317,
+        "boundary_precision": 0.18339359861229243,
+        "boundary_recall": 0.2531457013793855,
+        "boundary_counts": [
+          175080,
+          954668,
+          167224,
+          660584
+        ],
+        "confusion_matrix": [
+          [
+            11022531,
+            2737564,
+            856061
+          ],
+          [
+            2212444,
+            24789026,
+            1081620
+          ],
+          [
+            1778623,
+            1890016,
+            1866611
+          ]
+        ],
+        "pixels": 48234496,
+        "boundary_tolerance_pixels": 2,
+        "images": 736,
+        "loss": 0.8114363687193912,
+        "loss_objective": {
+          "name": "CE + weighted macro soft Dice loss",
+          "dice_weight": 0.5,
+          "boundary_weight": 1.0,
+          "aggregation": "image-weighted mean of batch objectives",
+          "batch_size": 8
+        },
+        "inference_wall_seconds": 12.810738199972548
+      },
+      "summary_path": "experiments\\threshold_5_seed42_60ep\\training-summary.json",
+      "validation_status": "checkpoint integrity audit passed",
+      "checkpoint_audit": "experiments\\research_completion_20261104\\checkpoint-audits\\threshold_5_seed42_60ep.json",
+      "result_paths": {
+        "best_validation": "experiments\\threshold_5_seed42_60ep\\best-validation.json",
+        "final_test": "results/final/threshold_5_seed42_60ep/test.json"
+      },
+      "history_path": "experiments\\threshold_5_seed42_60ep\\history.json",
+      "last_observed_epoch": 60
+    }
+  },
+  "next_tasks": [
+    "Students review the complete manuscript and confirm supplied equal-contribution authorship",
+    "Confirm course submission format and package the documented deliverables; include weights only if required"
+  ],
+  "followup_status": "completed; all fifteen full runs audited",
+  "objective_control_status": "completed; matched supervised control reported",
+  "final_evaluation_status": "completed; all fifteen frozen selections unchanged",
+  "overall_status": "technical_complete_pending_student_review",
+  "expected_full_runs": 15,
+  "final_quality_proof": "experiments/research_completion_20261104/report-final-quality-verification.json"
+}

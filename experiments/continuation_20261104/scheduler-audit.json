@@ -1,0 +1,35 @@
+{
+  "checkpoint_sha256": "8a932f50bf09289628da834f722e84b097162888fc0295c5e6ed67326cc88074",
+  "epoch": 20,
+  "state_keys": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "scaler",
+    "epoch",
+    "config",
+    "split_sha256",
+    "history",
+    "best",
+    "bad_epochs",
+    "rng",
+    "loader_rng",
+    "training_wall_seconds"
+  ],
+  "scheduler": {
+    "T_max": 20,
+    "eta_min": 0.0,
+    "base_lrs": [
+      0.001
+    ],
+    "last_epoch": 20,
+    "_step_count": 21,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      0.0
+    ]
+  },
+  "optimizer_lr": 0.0,
+  "decision": "Separate fresh 60-epoch run with T_max=60; do not reinterpret the completed T_max=20 checkpoint as an equivalent continuation."
+}

@@ -1,0 +1,32 @@
+Epoch 1/20 loss=1.2047 val_mIoU=0.3750 val_Dice=0.4758 seconds=21.7
+Epoch 2/20 loss=1.0625 val_mIoU=0.3978 val_Dice=0.4951 seconds=21.0
+Epoch 3/20 loss=1.0144 val_mIoU=0.3931 val_Dice=0.4909 seconds=21.1
+Epoch 4/20 loss=1.0193 val_mIoU=0.3939 val_Dice=0.4916 seconds=21.2
+Epoch 5/20 loss=0.9979 val_mIoU=0.3915 val_Dice=0.4900 seconds=21.2
+Epoch 6/20 loss=0.9965 val_mIoU=0.3862 val_Dice=0.4850 seconds=21.0
+Epoch 7/20 loss=0.9795 val_mIoU=0.3926 val_Dice=0.4908 seconds=21.0
+Epoch 8/20 loss=0.9556 val_mIoU=0.4446 val_Dice=0.5728 seconds=21.2
+Epoch 9/20 loss=0.9291 val_mIoU=0.4523 val_Dice=0.5852 seconds=21.2
+Epoch 10/20 loss=0.9024 val_mIoU=0.4673 val_Dice=0.6017 seconds=21.2
+Epoch 11/20 loss=0.8905 val_mIoU=0.4745 val_Dice=0.6124 seconds=20.9
+Epoch 12/20 loss=0.8837 val_mIoU=0.4808 val_Dice=0.6203 seconds=20.9
+Epoch 13/20 loss=0.8676 val_mIoU=0.4725 val_Dice=0.6119 seconds=20.9
+Epoch 14/20 loss=0.8530 val_mIoU=0.4855 val_Dice=0.6222 seconds=21.1
+Epoch 15/20 loss=0.8363 val_mIoU=0.4827 val_Dice=0.6182 seconds=21.2
+Epoch 16/20 loss=0.8264 val_mIoU=0.4976 val_Dice=0.6350 seconds=20.8
+Epoch 17/20 loss=0.8111 val_mIoU=0.4997 val_Dice=0.6369 seconds=21.3
+Epoch 18/20 loss=0.8022 val_mIoU=0.5002 val_Dice=0.6374 seconds=21.3
+Epoch 19/20 loss=0.7966 val_mIoU=0.5027 val_Dice=0.6392 seconds=20.8
+Epoch 20/20 loss=0.7911 val_mIoU=0.5027 val_Dice=0.6393 seconds=21.5
+{
+  "status": "completed",
+  "epochs_completed": 20,
+  "best_validation_miou": 0.5027314868530071,
+  "training_wall_seconds": 423.7534223999828,
+  "optimizer_steps": 740,
+  "peak_allocated_bytes_this_session": 1022117376,
+  "peak_reserved_bytes_this_session": 1509949440,
+  "development_smoke": false,
+  "seed": 42,
+  "budget": 10
+}

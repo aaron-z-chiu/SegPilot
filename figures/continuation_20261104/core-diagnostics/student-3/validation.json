@@ -1,0 +1,49 @@
+{
+  "checkpoint": "checkpoints\\threshold_10_seed42_60ep\\best.pt",
+  "checkpoint_sha256": "61ba0a3c4ab1d05d2bea53dd799ee13283e3ed89911d51527f024e00ea164ee1",
+  "split_sha256": "9c9bb82955cda978ff3578e651ff5b77baf49f2c5a0812bf148aa50b1250978d",
+  "epoch": 55,
+  "teacher": false,
+  "split": "val",
+  "view": "clean deterministic validation; no jitter",
+  "miou": 0.5997590419578015,
+  "dice": 0.7289758184634693,
+  "per_class_iou": [
+    0.669522356826101,
+    0.79995580221989,
+    0.32979896682741333
+  ],
+  "per_class_dice": [
+    0.8020525799952962,
+    0.8888616056386524,
+    0.4960132697564593
+  ],
+  "boundary_f1": 0.29819104209435465,
+  "boundary_precision": 0.26436349637016937,
+  "boundary_recall": 0.34194591452411804,
+  "boundary_counts": [
+    230728,
+    872768,
+    225884,
+    660584
+  ],
+  "confusion_matrix": [
+    [
+      11978545,
+      1825257,
+      812354
+    ],
+    [
+      1773954,
+      25179964,
+      1129172
+    ],
+    [
+      1501070,
+      1568347,
+      2465833
+    ]
+  ],
+  "pixels": 48234496,
+  "boundary_tolerance_pixels": 2
+}

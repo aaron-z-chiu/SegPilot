@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checkpoint_sha256": "ddab61e1f2fa52a962b2b0cdd9cfb529ad69790d2ef6b02fe4c3a72a55806e3d",
+  "source_files_verified": 28,
+  "checks": [
+    "source_snapshot_hashes",
+    "saved_configuration",
+    "split_integrity",
+    "completed_training",
+    "exact_reloaded_validation",
+    "evaluation_checkpoint_hashes",
+    "pixel_counts"
+  ]
+}

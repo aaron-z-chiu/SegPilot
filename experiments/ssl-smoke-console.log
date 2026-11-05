@@ -1,0 +1,6 @@
+Epoch 1/2 loss=2.2953 val_mIoU=0.2391 val_Dice=0.3333 seconds=20.5
+Epoch 2/2 loss=2.1622 val_mIoU=0.2813 val_Dice=0.3712 seconds=20.5
+Epoch 1/2 loss=1.5132 val_mIoU=0.2876 val_Dice=0.3810 seconds=19.8
+Epoch 2/2 loss=1.4228 val_mIoU=0.3016 val_Dice=0.3902 seconds=21.1
+Epoch 1/2 loss=1.4455 val_mIoU=0.2854 val_Dice=0.3772 seconds=20.7
+Epoch 2/2 loss=1.3390 val_mIoU=0.2993 val_Dice=0.3876 seconds=20.8

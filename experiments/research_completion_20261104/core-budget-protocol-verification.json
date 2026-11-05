@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "scope": "partial",
+  "runs_verified": 8,
+  "checks": [
+    "complete_executed_runs",
+    "frozen_core_sources",
+    "shared_split_and_settings",
+    "matched_labeled_orders_and_learning_rates",
+    "only_registered_threshold_and_band_changes",
+    "fixed_updates_per_budget",
+    "compute_counts",
+    "validation_checkpoint_selection",
+    "audited_finite_checkpoints"
+  ],
+  "runs": {
+    "experiments/supervised_5_seed42_60ep": {
+      "method": "supervised",
+      "variant": "default",
+      "budget": 5,
+      "seed": 42,
+      "optimizer_steps": 1140,
+      "best_epoch": 54,
+      "checkpoint_sha256": "f58ff3c4700966a958929e224173f758091b64347d9a08e7189b175c1ddf0777"
+    },
+    "experiments/threshold_5_seed42_60ep": {
+      "method": "threshold",
+      "variant": "default",
+      "budget": 5,
+      "seed": 42,
+      "optimizer_steps": 1140,
+      "best_epoch": 58,
+      "checkpoint_sha256": "fb6aab5e08f1ce5b0b80060f98f79b6a262f8ff142761aeb719f46794c23ba19"
+    },
+    "experiments/confidence_10_seed42_60ep": {
+      "method": "confidence",
+      "variant": "default",
+      "budget": 10,
+      "seed": 42,
+      "optimizer_steps": 2220,
+      "best_epoch": 58,
+      "checkpoint_sha256": "f2ebb20c60483fc80586b3b30d7fb21e581a2e4a7dc17aff313d998b2a6893b3"
+    },
+    "experiments/naive_10_seed42_60ep": {
+      "method": "naive",
+      "variant": "default",
+      "budget": 10,
+      "seed": 42,
+      "optimizer_steps": 2220,
+      "best_epoch": 59,
+      "checkpoint_sha256": "145e7a949d1c7708730e9eb693292c98e6ebb251c02505dfe343c13221f455df"
+    },
+    "experiments/supervised_10_seed42_60ep": {
+      "method": "supervised",
+      "variant": "default",
+      "budget": 10,
+      "seed": 42,
+      "optimizer_steps": 2220,
+      "best_epoch": 56,
+      "checkpoint_sha256": "df71f92208a8880ba7e2aae97126f29d21591b0a9aa425e35cbc07a2662c634c"
+    },
+    "experiments/threshold_10_seed42_60ep": {
+      "method": "threshold",
+      "variant": "default",
+      "budget": 10,
+      "seed": 42,
+      "optimizer_steps": 2220,
+      "best_epoch": 55,
+      "checkpoint_sha256": "61ba0a3c4ab1d05d2bea53dd799ee13283e3ed89911d51527f024e00ea164ee1"
+    },
+    "experiments/supervised_20_seed42_60ep": {
+      "method": "supervised",
+      "variant": "default",
+      "budget": 20,
+      "seed": 42,
+      "optimizer_steps": 4440,
+      "best_epoch": 55,
+      "checkpoint_sha256": "372364b8a1bf915ab20d8bb3f57ab0eeb582afcb3b641b4f1a5faa6aa2f299c2"
+    },
+    "experiments/threshold_20_seed42_60ep": {
+      "method": "threshold",
+      "variant": "default",
+      "budget": 20,
+      "seed": 42,
+      "optimizer_steps": 4440,
+      "best_epoch": 56,
+      "checkpoint_sha256": "07d30216882a4cbd2f906f3c087b7654a87d32417a06f533ab5b47cc0a2d0508"
+    }
+  },
+  "source_sha256": "9070ef36b544bd370cc7ba6e6ede08aa5f5b5ad8824443d670ce97618c6fafe2"
+}

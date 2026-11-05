@@ -1,0 +1,126 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.4454604784647624,
+    "learning_rate": 0.001,
+    "supervised_loss": 1.4087268114089966,
+    "train_images": 12,
+    "optimizer_steps": 3,
+    "last_gradient_norm": 2.6363627910614014,
+    "epoch_seconds": 20.3038535999367,
+    "validation": {
+      "miou": 0.2854190599236511,
+      "dice": 0.3772373812909549,
+      "per_class_iou": [
+        0.0,
+        0.6470806857420877,
+        0.20917649402886568
+      ],
+      "per_class_dice": [
+        0.0,
+        0.7857304033051025,
+        0.34598174056776226
+      ],
+      "boundary_f1": 0.0,
+      "boundary_precision": 0.0,
+      "boundary_recall": 0.0,
+      "boundary_counts": [
+        0,
+        0,
+        0,
+        6804
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          76406,
+          46736
+        ],
+        [
+          0,
+          287276,
+          42362
+        ],
+        [
+          0,
+          37913,
+          33595
+        ]
+      ],
+      "pixels": 524288,
+      "boundary_tolerance_pixels": 2,
+      "images": 8,
+      "inference_wall_seconds": 7.818901699967682
+    },
+    "pseudo_labels": {
+      "mean_confidence": 0.43344611922899884,
+      "coverage": 0.15687433878580728,
+      "effective_weight": 0.05116109177470207,
+      "loss": 0.036733631044626236,
+      "unlabeled_images": 12,
+      "unsupervised_weight": 1.0
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.3389573494593303,
+    "learning_rate": 0.0005,
+    "supervised_loss": 1.2986810604731243,
+    "train_images": 12,
+    "optimizer_steps": 3,
+    "last_gradient_norm": 1.541356086730957,
+    "epoch_seconds": 20.495238999952562,
+    "validation": {
+      "miou": 0.2993005465773997,
+      "dice": 0.38758647963785986,
+      "per_class_iou": [
+        0.0,
+        0.6870639469236492,
+        0.2108376928085498
+      ],
+      "per_class_dice": [
+        0.0,
+        0.8145084816452941,
+        0.3482509572682854
+      ],
+      "boundary_f1": 0.0,
+      "boundary_precision": 0.0,
+      "boundary_recall": 0.0,
+      "boundary_counts": [
+        0,
+        7,
+        0,
+        6804
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          57095,
+          66047
+        ],
+        [
+          5,
+          289032,
+          40601
+        ],
+        [
+          2,
+          33944,
+          37562
+        ]
+      ],
+      "pixels": 524288,
+      "boundary_tolerance_pixels": 2,
+      "images": 8,
+      "inference_wall_seconds": 7.845308799995109
+    },
+    "pseudo_labels": {
+      "mean_confidence": 0.43767938017845154,
+      "coverage": 0.1813481648763021,
+      "effective_weight": 0.05724046130975088,
+      "loss": 0.040276275326808296,
+      "unlabeled_images": 12,
+      "unsupervised_weight": 1.0
+    }
+  }
+]
