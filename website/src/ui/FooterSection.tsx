@@ -33,19 +33,6 @@ export function FooterSection() {
             browser without analytics, telemetry, or external uploads.
           </p>
         </div>
-
-        <div className="footer-col footer-col-links">
-          <p className="footer-heading">Source Repository</p>
-          <p>
-            <a
-              href="https://github.com/aaron-z-chiu/SegPilot"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/aaron-z-chiu/SegPilot
-            </a>
-          </p>
-        </div>
       </div>
     </footer>
   )

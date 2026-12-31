@@ -180,6 +180,14 @@ describe('SegPilot academic page sections and markup constraints', () => {
     )
     expect(html).toContain('Computer Vision (CS460)')
     expect(html).toContain('https://github.com/aaron-z-chiu/SegPilot')
+    expect(html).toContain('https://www.robots.ox.ac.uk/~vgg/data/pets/')
+    expect(html).not.toContain('Source Repository')
+
+    const footerOnlyHtml = renderToStaticMarkup(<FooterSection />)
+    expect(footerOnlyHtml).toContain('Project Attribution')
+    expect(footerOnlyHtml).toContain('Dataset &amp; Privacy')
+    expect(footerOnlyHtml).not.toContain('Source Repository')
+    expect(footerOnlyHtml).not.toContain('github.com/aaron-z-chiu/SegPilot')
 
     // Ensure prohibited publication buttons, student IDs, and internal audit hashes do not appear
     expect(html).not.toMatch(/arxiv\.org/i)
