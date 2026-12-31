@@ -134,7 +134,7 @@ Sections 1–3 record the Phase 2A integration and local verification. Sections 
 
 The audited website was first deployed directly with Wrangler from commit `750379e`. Cloudflare Worker `segpilot-demo` served version `1062dd3f-cf84-4b22-93dc-cd62a6aa3cc8`. The deployed assets matched the release manifest, the public page served the expected noindex directives, and a Chromium comparison completed using the live HTTPS assets. Cloudflare supplied the Web Analytics beacon described in the privacy footer. The GitHub release merge was `8847a48`, and `06278ef` added the live demo link to the research README.
 
-The `website` branch is the permanent website source and the production branch for Workers Builds. The GitHub default branch remains `main` for research maintenance. Keep the two maintenance branches separate.
+Cloudflare Workers Builds is connected to `aaron-z-chiu/SegPilot` on the existing `segpilot-demo` Worker. Production builds use the `website` branch and preview builds are disabled. The GitHub default branch remains `main` for research maintenance. Keep the two maintenance branches separate.
 
 In Cloudflare, open **Workers & Pages → segpilot-demo → Settings → Builds**. Connect the existing Worker to the GitHub repository, or edit its existing connection. Use these settings.
 
