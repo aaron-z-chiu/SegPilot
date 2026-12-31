@@ -11,13 +11,13 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
 | Field | Value |
 | --- | --- |
 | Integration branch | `website` |
-| Final commit | `HEAD` on `website` (handover update commit directly atop sticky-nav GitHub link commit `f1a5db2`; verify with `git rev-parse --short HEAD`) |
+| Final commit | `HEAD` on `website` (handover update commit directly atop two-column footer commit `c231f78`; verify with `git rev-parse --short HEAD`) |
 | Worktree location | `C:/Users/Aaron/Desktop/SegPilot-Website` |
 | Shared initialization base | `81aebdf` (`website-base`) |
 | Integrated infrastructure commit | `71ad642` (`website-infra`, merged in `abfa2d5`) |
 | Integrated UI commit | `a613f9a` (`website-ui`, merged in `f708790`) |
 | Phase 2A implementation commit | `49ade9d` (initial handover `c97c230`) |
-| Post-review visual refinement commits | `f61a0ce` (affiliation, TL;DR & full-width prose), `49d63b7` (expanded container & sticky Scroll Spy nav), `1b01c53` / `f1a5db2` (left-aligned header & compact GitHub link in sticky nav) |
+| Post-review visual refinement commits | `f61a0ce` (affiliation, TL;DR & full-width prose), `49d63b7` (expanded container & sticky Scroll Spy nav), `f1a5db2` (left-aligned header & compact GitHub link in sticky nav), and `c231f78` (two-column footer) |
 | Git working-tree status | Clean (`nothing to commit, working tree clean` across `main`, `website`, `website-infra`, and `website-ui`) |
 
 ---
@@ -41,13 +41,14 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
 6. Added unit tests covering ready/ablation/historical/pending/mock badges, `Uncertain` labeling, internal-hash omission, and `decodeLocalImageFile` `INVALID_IMAGE` rejection for empty, malformed, and `>16 MP` files.
 7. Updated `website/README.md` and `website/docs/*.md` to reflect the integrated state.
 
-### Post-Review Visual and Content Refinements (`f61a0ce`, `49d63b7`, `f1a5db2`)
+### Post-Review Visual and Content Refinements (`f61a0ce`, `49d63b7`, `f1a5db2`, `c231f78`)
 1. **Author Affiliation (`src/ui/HeaderSection.tsx`):** Simplified the affiliation line to `"Macau University of Science and Technology"` (removing `"Faculty of Innovation Engineering"` while preserving author names, project title, and `Computer Vision (CS460)` course identification).
 2. **Left-Aligned Header Hierarchy & Concise Introduction (`src/ui/HeaderSection.tsx`, `src/styles/base.css`):** Kept `<header className="site-header">` entirely left-aligned across the full container width (`<h1>` title, authors, affiliation, and concise TL;DR `"SegPilot investigates confidence-based pseudo-labeling and label efficiency in semi-supervised semantic segmentation on Oxford-IIIT Pet through 15 controlled training runs using a compact U-Net."` with no `"TL;DR"` or `"Abstract"` heading).
 3. **Global Content-Width Correction (`src/styles/base.css`):** Removed narrow `ch`-based reading-column caps (`max-width: 74ch` on `.project-intro`, `72ch` on `.section-lead`, `70ch` on `.section-prose`, and `44ch` on `h1`) so standalone paragraphs, section introductions, explanatory class lists, and callout boxes span 100% of `.academic-container` alongside headings, figures, and tables, while preserving all intentional multi-column grids.
 4. **Expanded Responsive Container (`src/styles/base.css`):** Expanded the shared outer page container from `72rem` (`1080 px` inner content width) to `--container-max: 102rem` (`1632 px` outer, `1496 px` inner content width at `1920 px`) with responsive horizontal padding `--container-pad-x: clamp(1rem, 5vw, 4.25rem)` (~90% content coverage across `1280–1440 px`, ~78% centered on `1920 px`), benefiting interactive controls, spec cards, comparison panels, scientific tables, and paired figures while keeping `FrameworkDiagram` (`max-width: 70rem`) and 1–2 column preview grids cleanly proportioned.
 5. **Sticky Top Navigation, Compact GitHub Link & Scroll Spy (`src/App.tsx`, `src/ui/HeaderSection.tsx`, `src/styles/base.css`):** Lifted the compact top bar into `<TopNavBar />` above `<main>` (`position: sticky; top: 0;` with opaque `--bg-paper` surface and hairline bottom border), placing the compact unboxed `GitHub` icon + `"GitHub"` link immediately after `"Experimental Findings"` separated by a subtle vertical divider (`.topbar-divider`, omitted below `460px` when `GitHub` wraps on narrow mobile screens). Added responsive `scroll-margin-top` clearance on `#demo`, `#method`, and `#findings`, `@media (prefers-reduced-motion: reduce)` handling, and a dependency-free `requestAnimationFrame` Scroll Spy highlighting only the active internal section (`aria-current="location"` + navy underline; the external `GitHub` link never participates in Scroll Spy).
-6. **Regression Coverage (`tests/ui.test.tsx`):** Added assertions verifying the updated affiliation, concise project introduction, sticky topbar markup, anchor links, and default `aria-current="location"`.
+6. **Balanced Two-Column Footer (`src/ui/FooterSection.tsx`, `src/styles/base.css`):** Removed the redundant `"SOURCE REPOSITORY"` third column from the footer (since the sticky navigation provides persistent GitHub access) and reorganized `"PROJECT ATTRIBUTION"` and `"DATASET & PRIVACY"` into an equal two-column desktop grid (`repeat(2, minmax(0, 1fr))`) that stacks cleanly into a single column below `820 px`, preserving the Oxford-IIIT Pet Dataset link.
+7. **Regression Coverage (`tests/ui.test.tsx`):** Added assertions verifying the updated affiliation, concise project introduction, sticky topbar markup, compact GitHub link, Scroll Spy default `aria-current="location"`, and two-column footer without `"Source Repository"`.
 
 ### Infrastructure and API Contract Modifications
 - **Shared Contract (`src/contracts/index.ts`):** Unchanged.
@@ -77,7 +78,7 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
     - 16 ONNX models: `7,895,103` bytes (`7.53 MiB`) each; `126,321,648` bytes (`120.47 MiB`) total.
     - Self-hosted ONNX Runtime Web WASM binary (`ort-wasm-simd-threaded-qh98TCA_.wasm`): `14,848,852` bytes (`14.16 MiB`; `3.66 MiB` gzip).
     - WASM JS loader (`.mjs`) + lazy runtime wrapper: `24.74 kB` + `76.85 kB` (`25.69 kB` gzip).
-    - Main React UI bundle + CSS + 3 vector figures + 4 examples: `307.07 kB` JS (`95.33 kB` gzip), `22.96 kB` CSS (`5.07 kB` gzip), `117.33 kB` SVGs, `147.93 kB` example images/trimaps.
+    - Main React UI bundle + CSS + 3 vector figures + 4 examples: `306.77 kB` JS (`95.30 kB` gzip), `22.97 kB` CSS (`5.06 kB` gzip), `117.33 kB` SVGs, `147.93 kB` example images/trimaps.
   - Largest single file is `14.16 MiB`, well within Cloudflare Workers Static Assets' `25 MiB` per-file limit and `20,000` file count limit.
   - `scripts/check-assets.mjs` confirmed zero mock strings (`Simulated model load failure.`) in compiled JS bundles.
 - **ONNX Manifest & Checkpoint Provenance:**
@@ -115,6 +116,7 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
       - `sticky-gh-03-scrolled-findings.png` (`1440×900` scrolled to `#findings` showing `Experimental Findings` active alongside persistent `| GitHub` link)
       - `sticky-gh-04-mobile-390.png` & `sticky-gh-04b-mobile-390-scrolled.png` (`390×844` mobile top and scrolled `#method`)
       - `sticky-gh-05-tablet-768.png` (`768×1024` tablet single-row sticky navigation with vertical divider)
+      - `footer-01-desktop-1440.png` & `footer-02-mobile-390.png` (`c231f78` balanced two-column desktop footer and stacked mobile footer)
     - **Earlier Phase 2A & Visual QA Captures (`49ade9d`, `f61a0ce`):**
       - `refined-01-initial-desktop.png` through `refined-07-tablet-768.png`, `01-initial-desktop.png` through `07-focus-visible.png`, and `host-verified-pass1.png` / `pass2.png` / `refined.png`
 
