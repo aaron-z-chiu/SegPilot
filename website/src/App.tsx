@@ -1,29 +1,71 @@
 import { useEffect, useState } from 'react'
 import type { InferenceEngine } from './contracts'
+import { classes as catalogClasses, models as catalogModels } from './core/catalog'
 import { createEngine } from './core/engine'
-import { ContractHarness } from './ui/ContractHarness'
+import { FindingsSection } from './ui/FindingsSection'
+import { FooterSection } from './ui/FooterSection'
+import { HeaderSection } from './ui/HeaderSection'
+import { InteractiveDemo } from './ui/InteractiveDemo'
+import { MethodSection } from './ui/MethodSection'
 import './styles/base.css'
 
 export default function App() {
   const [engine, setEngine] = useState<InferenceEngine>()
-  const [error, setError] = useState('')
+  const [initError, setInitError] = useState('')
+
   useEffect(() => {
     let active = true
     let instance: InferenceEngine | undefined
-    void createEngine().then((value) => {
-      if (!active) { value.dispose(); return }
-      instance = value
-      setEngine(value)
-    }).catch(() => { if (active) setError('Could not initialize the inference engine.') })
-    return () => { active = false; instance?.dispose() }
+
+    void createEngine()
+      .then((value) => {
+        if (!active) {
+          value.dispose()
+          return
+        }
+        instance = value
+        setEngine(value)
+      })
+      .catch(() => {
+        if (active) {
+          setInitError('Could not initialize the browser inference engine.')
+        }
+      })
+
+    return () => {
+      active = false
+      instance?.dispose()
+    }
   }, [])
-  return <main>
-    <header>
-      <h1>SegPilot: Confidence and Label Efficiency in Semi-Supervised Semantic Segmentation</h1>
-      <p>Zecheng Qiu, Qinruo Liu, and Zihan Qu</p>
-      <p>Computer Vision (CS460) course project · Macau University of Science and Technology</p>
-      <p><a className="button" href="https://github.com/aaron-z-chiu/SegPilot">View source on GitHub</a></p>
-    </header>
-    {error ? <p role="alert">{error}</p> : engine ? <ContractHarness engine={engine} /> : <p role="status">Initializing…</p>}
-  </main>
+
+  const displayClasses = engine?.classes ?? catalogClasses
+  const displayModels = engine?.models ?? catalogModels
+
+  return (
+    <div className="page-shell">
+      <main className="academic-container">
+        <HeaderSection />
+
+        {initError ? (
+          <section id="demo" className="demo-section" aria-label="Interactive demonstration error">
+            <div className="error-alert" role="alert">
+              <strong>Engine initialization error:</strong> {initError}
+            </div>
+          </section>
+        ) : engine ? (
+          <InteractiveDemo engine={engine} />
+        ) : (
+          <section id="demo" className="demo-section" aria-busy="true">
+            <div className="workbench-card initializing-box" role="status">
+              Initializing browser segmentation contract…
+            </div>
+          </section>
+        )}
+
+        <MethodSection classes={displayClasses} />
+        <FindingsSection models={displayModels} />
+        <FooterSection />
+      </main>
+    </div>
+  )
 }
