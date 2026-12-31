@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node scripts/check-assets.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "sync:inventory": "node scripts/sync-inventory.mjs"

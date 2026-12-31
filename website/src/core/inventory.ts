@@ -29,7 +29,115 @@ export const inventory = {
       }
     ],
     "pairedMeanIoUDifference": 0.001561431661393664,
-    "pairedMeanIoUSampleSd": 0.006376090418576016
+    "pairedMeanIoUSampleSd": 0.006376090418576016,
+    "annotationBudgets": [
+      {
+        "labelBudget": 5,
+        "seed": 42,
+        "supervised": {
+          "split": "test",
+          "imageCount": 3669,
+          "meanIoU": 0.5484602938431787,
+          "macroDice": 0.6871594109792172,
+          "boundaryF1": 0.22607995872332037,
+          "classIoU": [
+            0.5927493252765629,
+            0.7586104906641782,
+            0.2940210655887952
+          ]
+        },
+        "threshold": {
+          "split": "test",
+          "imageCount": 3669,
+          "meanIoU": 0.536788717769565,
+          "macroDice": 0.6727718876865509,
+          "boundaryF1": 0.2116676983157635,
+          "classIoU": [
+            0.5901034524367379,
+            0.7609273677442104,
+            0.259335333127747
+          ]
+        }
+      },
+      {
+        "labelBudget": 10,
+        "seed": 42,
+        "supervised": {
+          "split": "test",
+          "imageCount": 3669,
+          "meanIoU": 0.6123421131262551,
+          "macroDice": 0.7407621895836537,
+          "boundaryF1": 0.3047900163689277,
+          "classIoU": [
+            0.6745545669836853,
+            0.8092109142757928,
+            0.35326085811928704
+          ]
+        },
+        "threshold": {
+          "split": "test",
+          "imageCount": 3669,
+          "meanIoU": 0.6125731662698032,
+          "macroDice": 0.7404372375919662,
+          "boundaryF1": 0.30561302000773716,
+          "classIoU": [
+            0.6779947985206264,
+            0.8100686207270508,
+            0.34965607956173245
+          ]
+        }
+      },
+      {
+        "labelBudget": 20,
+        "seed": 42,
+        "supervised": {
+          "split": "test",
+          "imageCount": 3669,
+          "meanIoU": 0.6876640693347288,
+          "macroDice": 0.8005757108234407,
+          "boundaryF1": 0.40093900766501767,
+          "classIoU": [
+            0.7569271778968196,
+            0.8641563112529943,
+            0.4419087188543721
+          ]
+        },
+        "threshold": {
+          "split": "test",
+          "imageCount": 3669,
+          "meanIoU": 0.6870654451720988,
+          "macroDice": 0.7996543209520133,
+          "boundaryF1": 0.4046793309204688,
+          "classIoU": [
+            0.7586231250519601,
+            0.8654175236031572,
+            0.43715568686117934
+          ]
+        }
+      }
+    ],
+    "uncertainClassReweighting": {
+      "labelBudget": 10,
+      "seed": 42,
+      "comparison": {
+        "default": {
+          "validation_supervised_miou": 0.5995918004481452,
+          "validation_confidence_miou": 0.5985412753724685,
+          "validation_confidence_minus_supervised": -0.0010505250756767115,
+          "test_supervised_miou": 0.6123421131262551,
+          "test_confidence_miou": 0.6103186073731912,
+          "test_confidence_minus_supervised": -0.00202350575306387
+        },
+        "band2": {
+          "validation_supervised_miou": 0.620008942204514,
+          "validation_confidence_miou": 0.620142777759614,
+          "validation_confidence_minus_supervised": 0.00013383555510004808,
+          "test_supervised_miou": 0.6309826378434767,
+          "test_confidence_miou": 0.6335348405088324,
+          "test_confidence_minus_supervised": 0.0025522026653556074
+        }
+      }
+    }
   },
   "models": [
     {
@@ -45,7 +153,10 @@ export const inventory = {
         "sha256": "df71f92208a8880ba7e2aae97126f29d21591b0a9aa425e35cbc07a2662c634c"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "ee36185501bc6ae0a04d8eda78867ef3cec8142be47179857c12a96a3d61a2fa"
       },
       "metrics": {
         "split": "test",
@@ -73,7 +184,10 @@ export const inventory = {
         "sha256": "145e7a949d1c7708730e9eb693292c98e6ebb251c02505dfe343c13221f455df"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/naive_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "6ae29bc81ad24dec2032dc86797233b2f5a7d5a78a53ae1ea5afa8e707d5d954"
       },
       "metrics": {
         "split": "test",
@@ -101,7 +215,10 @@ export const inventory = {
         "sha256": "61ba0a3c4ab1d05d2bea53dd799ee13283e3ed89911d51527f024e00ea164ee1"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/threshold_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "be6718357043eab0ec4c2d3622ce77344ba50067d627c0b3fc0af385a82c6b35"
       },
       "metrics": {
         "split": "test",
@@ -129,7 +246,10 @@ export const inventory = {
         "sha256": "f2ebb20c60483fc80586b3b30d7fb21e581a2e4a7dc17aff313d998b2a6893b3"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/confidence_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "75785e96279a37a48dc506a14dec21dbcac6bad05fe4578d0fabe8dc1a63e760"
       },
       "metrics": {
         "split": "test",
@@ -157,7 +277,10 @@ export const inventory = {
         "sha256": "f58ff3c4700966a958929e224173f758091b64347d9a08e7189b175c1ddf0777"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_5_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "5173c74b7e0b6a8b1b06a45f5d07fb89194f60f23f736e7205f93e7639109ba6"
       },
       "metrics": {
         "split": "test",
@@ -185,7 +308,10 @@ export const inventory = {
         "sha256": "fb6aab5e08f1ce5b0b80060f98f79b6a262f8ff142761aeb719f46794c23ba19"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/threshold_5_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "975be28c1c7dee5fc0aa617adb98b3866720d178298de2fb72e2c18649e7f7fd"
       },
       "metrics": {
         "split": "test",
@@ -213,7 +339,10 @@ export const inventory = {
         "sha256": "372364b8a1bf915ab20d8bb3f57ab0eeb582afcb3b641b4f1a5faa6aa2f299c2"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_20_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "1d523947346fc08e868c11d508396592df60b425a60302760705832a3df38372"
       },
       "metrics": {
         "split": "test",
@@ -241,7 +370,10 @@ export const inventory = {
         "sha256": "07d30216882a4cbd2f906f3c087b7654a87d32417a06f533ab5b47cc0a2d0508"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/threshold_20_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "e01298029fb6e25539e6d760ef42b7d880ce472668be2b258c7b99ceaffadda7"
       },
       "metrics": {
         "split": "test",
@@ -269,7 +401,10 @@ export const inventory = {
         "sha256": "068c4c6eaef89c1d1618098c3aa93fa9d1b3e90d65abeecb342a589a7b2c7733"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/confidence_tau06_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "c09c05101558cb4a31801d38604780158992c9642ac4ade7fc04cdc9dccbedc8"
       },
       "metrics": {
         "split": "test",
@@ -297,7 +432,10 @@ export const inventory = {
         "sha256": "e594400b06dab776e6f4cf923afc88958f91d38b6bea3f042887dec0c741268e"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/confidence_band2_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "bce0afc3c1305d8cf045b9dcf10e10b38d4d5017763d9d6cd47c25a91553d02c"
       },
       "metrics": {
         "split": "test",
@@ -325,7 +463,10 @@ export const inventory = {
         "sha256": "e4de9513d3fe6702adab6b59ba57ea17b54a4d9f20099bf1cc18a7f36047c46e"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_band2_10_seed42_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "12dd4b123668699ab94c212683222eef9deb68f41639db2897927f054d645701"
       },
       "metrics": {
         "split": "test",
@@ -353,7 +494,10 @@ export const inventory = {
         "sha256": "aecd1d9b0c4b8bcf579fb5e33e0c845500b2a99b2c63cc0ce945e3d3630c2c2a"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_10_seed43_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "3cfb9e7b47aa9e000a15e1e0705f00e27f610a2250db320935ec47b99f094333"
       },
       "metrics": {
         "split": "test",
@@ -381,7 +525,10 @@ export const inventory = {
         "sha256": "f6bb79dea4f4e433785cc25e55c4452ea3179b35124333dc2ecec0137ef19b1d"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/confidence_10_seed43_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "923f48b733057e81cdb67d7c148904ce5282f84359e77b92eff24237a0d9d0ed"
       },
       "metrics": {
         "split": "test",
@@ -409,7 +556,10 @@ export const inventory = {
         "sha256": "1dab3788bd2a3064239255f81531cd5ed6dfb5ba5963ea49467e52431d6d3644"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_10_seed44_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "bd8cd601b1235fa2fe2b2ba9f7edf1650bd386f2167d0f2860d9c2320974df05"
       },
       "metrics": {
         "split": "test",
@@ -437,7 +587,10 @@ export const inventory = {
         "sha256": "21d61b37301d99bdd0f1dacad4cbf4a121f233599d9d29ae316aea5c96a1979a"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/confidence_10_seed44_60ep.onnx",
+        "bytes": 7895103,
+        "sha256": "802d9851dbab989d008e8a3f1052a55efb6e6ed0d265f23916463a4c68d62a19"
       },
       "metrics": {
         "split": "test",
@@ -465,7 +618,10 @@ export const inventory = {
         "sha256": "ddab61e1f2fa52a962b2b0cdd9cfb529ad69790d2ef6b02fe4c3a72a55806e3d"
       },
       "artifact": {
-        "status": "pending-export"
+        "status": "ready",
+        "url": "models/supervised_10_seed42.onnx",
+        "bytes": 7895103,
+        "sha256": "e29c2f0d50ad309c9a34e3cb33df9f628cb152c369b319d10ac1a18206d4d33e"
       },
       "metrics": {
         "split": "test",

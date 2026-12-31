@@ -42,10 +42,16 @@ describe('the browser inference contract', () => {
     await expect(engine.compare(image, [defaultComparison[0], defaultComparison[0]])).rejects.toMatchObject({ code: 'INVALID_COMPARISON' })
   })
 
-  it('keeps the real path unavailable until a validated browser model is installed', async () => {
+  it('exposes the real inventory and handles cancellation and disposal before downloading', async () => {
     const engine = createRealEngine()
     expect(engine.kind).toBe('real')
-    expect(engine.examples).toHaveLength(0)
-    await expect(engine.loadModel(defaultComparison[0])).rejects.toMatchObject({ code: 'MODEL_UNAVAILABLE' })
+    expect(engine.models).toHaveLength(16)
+    expect(engine.models.every(({ artifact }) => artifact.status === 'ready')).toBe(true)
+    expect(engine.examples).toHaveLength(2)
+    const controller = new AbortController()
+    controller.abort()
+    await expect(engine.loadModel(defaultComparison[0], { signal: controller.signal })).rejects.toMatchObject({ code: 'CANCELLED' })
+    engine.dispose()
+    await expect(engine.loadModel(defaultComparison[0])).rejects.toMatchObject({ code: 'DISPOSED' })
   })
 })
