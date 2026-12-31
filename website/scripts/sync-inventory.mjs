@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const root = new URL('../../', import.meta.url)
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
@@ -14,6 +14,16 @@ const manifestSha256 = createHash('sha256').update(manifestBytes).digest('hex')
 assert.equal(summary.manifest_sha256, manifestSha256)
 assert.equal(Object.keys(manifest.checkpoints).length, 15)
 assert.equal(summary.per_run.length, 15)
+
+const artifactUrl = new URL('../public/models/manifest.json', import.meta.url)
+const artifactReport = new URL('../.qa/export-validation.json', import.meta.url)
+const recordExports = process.argv.includes('--record-exports')
+const artifactManifest = recordExports ? {
+  models: Object.fromEntries(Object.entries(JSON.parse(readFileSync(artifactReport, 'utf8')).models)
+    .map(([id, model]) => [id, {
+      file: model.file, bytes: model.bytes, sha256: model.sha256, checkpointSha256: model.checkpoint_sha256,
+    }])),
+} : existsSync(artifactUrl) ? JSON.parse(readFileSync(artifactUrl, 'utf8')) : { models: {} }
 
 const entries = [
   ...Object.values(manifest.checkpoints),
@@ -34,6 +44,18 @@ const models = entries.map((entry) => {
     assert.equal(row.checkpoint_sha256, result.checkpoint_sha256)
     assert.equal(row.miou, result.miou)
   }
+  const artifact = artifactManifest.models[entry.id]
+  if (artifact) {
+    assert.equal(artifact.checkpointSha256, result.checkpoint_sha256)
+    assert.equal(artifact.file, entry.id + '.onnx')
+    assert.match(artifact.sha256, /^[a-f0-9]{64}$/)
+    assert(artifact.bytes > 0 && artifact.bytes < 25 * 1024 * 1024)
+    if (recordExports) {
+      const bytes = readFileSync(new URL('../public/models/' + artifact.file, import.meta.url))
+      assert.equal(bytes.length, artifact.bytes)
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), artifact.sha256)
+    }
+  }
   return {
     id: entry.id,
     method: entry.method,
@@ -43,7 +65,9 @@ const models = entries.map((entry) => {
     epochs: entry.variant === 'historical' ? 20 : 60,
     selectedEpoch: entry.selected_epoch,
     checkpoint: { path: entry.checkpoint.replaceAll('\\', '/'), sha256: entry.checkpoint_sha256 },
-    artifact: { status: 'pending-export' },
+    artifact: artifact
+      ? { status: 'ready', url: 'models/' + artifact.file, bytes: artifact.bytes, sha256: artifact.sha256 }
+      : { status: 'pending-export' },
     metrics: {
       split: 'test',
       imageCount: result.images,
@@ -55,6 +79,14 @@ const models = entries.map((entry) => {
   }
 })
 assert.equal(new Set(models.map(({ id }) => id)).size, 16)
+
+if (recordExports) {
+  assert.equal(models.filter(({ artifact }) => artifact.status === 'ready').length, 16)
+  writeFileSync(artifactUrl, JSON.stringify(artifactManifest, null, 2) + '\n')
+}
+
+const metric = (method, budget) => models.find((row) => row.method === method &&
+  row.labelBudget === budget && row.seed === 42 && row.variant === 'default').metrics
 
 const output = {
   research: {
@@ -68,6 +100,17 @@ const output = {
     })),
     pairedMeanIoUDifference: summary.principal_paired_test_mean,
     pairedMeanIoUSampleSd: summary.principal_paired_test_sample_sd,
+    annotationBudgets: [5, 10, 20].map((labelBudget) => ({
+      labelBudget,
+      seed: 42,
+      supervised: metric('supervised', labelBudget),
+      threshold: metric('threshold', labelBudget),
+    })),
+    uncertainClassReweighting: {
+      labelBudget: 10,
+      seed: 42,
+      comparison: summary.single_seed_objective_control,
+    },
   },
   models,
 }

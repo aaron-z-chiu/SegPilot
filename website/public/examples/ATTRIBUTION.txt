@@ -1,0 +1,11 @@
+SegPilot original demonstration illustrations and generated ground-truth trimaps
+calico-illustration-image.png, calico-illustration-trimap.png
+terrier-illustration-image.png, terrier-illustration-trimap.png
+
+All four assets are drawn from original geometry by scripts/generate_examples.py.
+They are dedicated to the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+These are illustrated test inputs, outside the Oxford-IIIT Pet benchmark.
+Ground truth uses 1 = foreground, 2 = background, 3 = uncertain.
+No source photos, Oxford images, or Oxford trimaps are redistributed here.
