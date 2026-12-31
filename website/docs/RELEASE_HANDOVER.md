@@ -1,8 +1,8 @@
 # SegPilot Website — Phase 2B Release Handover for Codex
 
-This handover provides the exact integration identity, verification evidence, and deployment runbook for Codex to perform a targeted Phase 2B release review and deploy the SegPilot website to `https://segpilot.zecqiu.com`.
+This handover records the integration, release verification and maintenance procedure for `https://segpilot.zecqiu.com`.
 
-Remote deployment, `main` branch merge, remote push, DNS changes, and live public-domain verification have **not** been executed in Phase 2A.
+Sections 1–3 record the Phase 2A integration and local verification. Sections 4–5 cover the audited production release and the Git-backed deployment procedure.
 
 ---
 
@@ -11,7 +11,7 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
 | Field | Value |
 | --- | --- |
 | Integration branch | `website` |
-| Final commit | `HEAD` on `website` (`Simplify footer and clarify licensing and privacy disclosures`, atop `e25297e` / `c231f78`; verify with `git rev-parse --short HEAD`) |
+| Approved frontend | `ceb39be` (the audited release adds distribution notices in `750379e`) |
 | Worktree location | `C:/Users/Aaron/Desktop/SegPilot-Website` |
 | Shared initialization base | `81aebdf` (`website-base`) |
 | Integrated infrastructure commit | `71ad642` (`website-infra`, merged in `abfa2d5`) |
@@ -130,88 +130,43 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
 
 ---
 
-## 4. Phase 2B Deployment Instructions for Codex
+## 4. Production branch and Workers Builds
 
-### Manual Authentication / Dashboard Prerequisites
-- **GitHub Push Access:** Credentials authorized to push `main` to `https://github.com/aaron-z-chiu/SegPilot.git`.
-- **Cloudflare Account & Zone Permissions:** Authenticated Cloudflare session (`npx wrangler whoami` / `npx wrangler login` or `CLOUDFLARE_API_TOKEN`) on the Cloudflare account managing the `zecqiu.com` DNS zone, or Cloudflare Dashboard access to connect the Cloudflare GitHub App for Workers Builds.
+The audited website was first deployed directly with Wrangler from commit `750379e`. Cloudflare Worker `segpilot-demo` served version `1062dd3f-cf84-4b22-93dc-cd62a6aa3cc8`. The deployed assets matched the release manifest, the public page served the expected noindex directives, and a Chromium comparison completed using the live HTTPS assets. Cloudflare supplied the Web Analytics beacon described in the privacy footer. The GitHub release merge was `8847a48`, and `06278ef` added the live demo link to the research README.
 
-### Step-by-Step Release & Deployment Procedure
+The `website` branch is the permanent website source and the production branch for Workers Builds. The GitHub default branch remains `main` for research maintenance. Keep the two maintenance branches separate.
 
-1. **Targeted Pre-Merge Review (in `C:/Users/Aaron/Desktop/SegPilot-Website`):**
-   ```powershell
-   git -C C:/Users/Aaron/Desktop/SegPilot-Website status
-   git -C C:/Users/Aaron/Desktop/SegPilot-Website diff --name-status main..website -- . ":(exclude)website"
-   Set-Location C:/Users/Aaron/Desktop/SegPilot-Website/website
-   npm ci
-   npm run sync:inventory -- --check
-   npm test
-   npm run build
-   npx wrangler deploy --dry-run
-   ```
+In Cloudflare, open **Workers & Pages → segpilot-demo → Settings → Builds**. Connect the existing Worker to the GitHub repository, or edit its existing connection. Use these settings.
 
-2. **Merge Approved `website` Branch into `main` (in `C:/Users/Aaron/Desktop/SegPilot`):**
-   ```powershell
-   Set-Location C:/Users/Aaron/Desktop/SegPilot
-   git status
-   git merge --no-ff website -m "Add SegPilot interactive project website"
-   ```
+| Setting | Value |
+| --- | --- |
+| Worker name | `segpilot-demo` |
+| GitHub repository | `aaron-z-chiu/SegPilot` |
+| Production branch | `website` |
+| Root directory | `website` |
+| Build command | `npm ci && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview builds | Disabled |
+| Static assets | `dist` |
+| Custom domain | `segpilot.zecqiu.com` |
+| workers.dev and Preview URLs | Disabled |
 
-3. **Push Approved `main` Branch to GitHub:**
-   ```powershell
-   Set-Location C:/Users/Aaron/Desktop/SegPilot
-   git push origin main
-   ```
+Set the production branch and preview-build toggle in Workers Builds. `wrangler.jsonc` defines the static asset directory, the custom domain and the Worker URL settings. The existing domain and the parent zone's analytics are outside this configuration change. [Cloudflare build branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/), [Cloudflare build configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
 
-4. **Configure Cloudflare Workers Deployment (`segpilot-demo`):**
-   - **Option A — Cloudflare Workers Builds (GitHub-Connected CI/CD, Preferred):**
-     In Cloudflare Dashboard → *Workers & Pages* → *Create application* → *Import a repository*:
-     - GitHub repository: `aaron-z-chiu/SegPilot`
-     - Production branch: `main`
-     - Project / Worker name: `segpilot-demo` (must match `"name": "segpilot-demo"` in `website/wrangler.jsonc`)
-     - Root directory: `website` (`website/.node-version` selects Node 22)
-     - Build command: `npm ci && npm run build`
-     - Deploy command: `npx wrangler deploy`
-   - **Option B — Direct CLI Deployment from `C:/Users/Aaron/Desktop/SegPilot/website`:**
-     ```powershell
-     Set-Location C:/Users/Aaron/Desktop/SegPilot/website
-     npm ci
-     npm run build
-     npx wrangler deploy
-     ```
+## 5. Verification and cutover
 
-5. **Verify Custom Domain Binding (`segpilot.zecqiu.com`):**
-   `website/wrangler.jsonc` already declares:
-   ```jsonc
-   "workers_dev": false,
-   "preview_urls": false,
-   "routes": [{ "pattern": "segpilot.zecqiu.com", "custom_domain": true }]
-   ```
-   When deployed under an account holding the `zecqiu.com` zone, Wrangler / Workers Builds automatically provisions the Custom Domain DNS record and TLS certificate for `segpilot.zecqiu.com`. Confirm in Cloudflare Dashboard (*Workers & Pages* → `segpilot-demo` → *Settings* → *Domains & Routes*) that `segpilot.zecqiu.com` is `Active` and `*.workers.dev` / Preview URLs are `Disabled`.
+From a clean checkout of `website`, run these checks in the `website/` directory.
 
-6. **Post-Deployment Live Verification (`https://segpilot.zecqiu.com`):**
-   ```powershell
-   curl.exe -I https://segpilot.zecqiu.com/
-   curl.exe -I https://segpilot.zecqiu.com/models/manifest.json
-   curl.exe -I https://segpilot.zecqiu.com/models/missing.onnx
-   ```
-   Confirm:
-   - Valid HTTPS TLS certificate on `https://segpilot.zecqiu.com/`.
-   - `X-Robots-Tag: noindex, nofollow` present on `/`, `.wasm` (`Content-Type: application/wasm`), and `.onnx` responses, plus `<meta name="robots" content="noindex, nofollow">` in HTML.
-   - Missing `.onnx` returns HTTP `404`.
-   - Open `https://segpilot.zecqiu.com/` in a browser and execute one live dual-model segmentation run to confirm end-to-end production WASM + ONNX execution over HTTPS.
+```powershell
+npm ci
+npm run sync:inventory -- --check
+npm test
+npm run build
+npx wrangler deploy --dry-run
+```
 
-7. **Add Live Demonstration Link to Root `README.md` (Only After Step 6 Succeeds):**
-   Add a concise link to `https://segpilot.zecqiu.com` in `C:/Users/Aaron/Desktop/SegPilot/README.md` (without exposing student IDs or linking the unpublished PDF report), commit to `main`, and push `origin main`.
+After connecting the repository, trigger a production build on `website`. Check the successful build record for its branch and Git commit, then check that its Worker version is the active deployment. Retain the previous version as a rollback point.
 
----
+Verify the public URL over HTTPS. Check the HTML and HTTP noindex directives, `application/wasm`, the model manifest and license notices, a genuine 404 for a missing ONNX file, and a representative dual-model comparison. Confirm that Cloudflare's analytics behavior matches the existing disclosure.
 
-## 5. Minimal Codex Review Scope
-
-Before publication, Codex only needs to verify:
-1. `git diff --name-status main..website -- . ":(exclude)website"` is empty (research baseline untouched).
-2. `website/wrangler.jsonc`, `website/public/_headers`, `website/index.html`, and `website/.gitignore` match the intended `segpilot-demo` / `segpilot.zecqiu.com` / `noindex, nofollow` / tracked-ONNX configuration.
-3. `npm ci`, `npm test`, `npm run build`, and `npx wrangler deploy --dry-run` pass cleanly.
-4. Post-deploy live HTTPS checks on `https://segpilot.zecqiu.com` (Step 6 above) pass before updating the root `README.md`.
-
-**Do NOT repeat:** ONNX model export, the 96-combination PyTorch/WASM numerical parity matrix, Python research tests or training runs, frontend layout redesign, or full 16-model interactive UI sweeps unless a deployment defect occurs.
+Only after the Git-backed production deployment is verified, remove tracked `website/` files from the current `main` tree in a regular removal commit. Preserve the demo link and citation in the root README. Keep the `website` ref and the existing worktrees. This changes the current tree and leaves historical Git objects in the repository.

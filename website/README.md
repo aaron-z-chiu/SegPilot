@@ -56,11 +56,12 @@ For **Cloudflare Workers Builds** (GitHub integration):
 | --- | --- |
 | Worker name | `segpilot-demo` |
 | GitHub repository | `aaron-z-chiu/SegPilot` |
-| Production branch | `main` |
+| Production branch | `website` |
 | Root directory | `website` |
 | Build command | `npm ci && npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Custom domain | `segpilot.zecqiu.com` |
+| Preview builds | Disabled |
 
 ## Technical Documentation
 
