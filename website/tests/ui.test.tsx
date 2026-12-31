@@ -162,6 +162,10 @@ describe('SegPilot academic page sections and markup constraints', () => {
     expect(html).toContain('href="#method"')
     expect(html).toContain('href="#findings"')
     expect(html).toContain('aria-current="location"')
+    expect(html).toContain('topbar-divider')
+    expect(html).toContain('topbar-github-link')
+    expect(html).toContain('<span>GitHub</span>')
+    expect(html).not.toContain('GitHub Repository')
 
     expect(html).toContain(
       'SegPilot: Confidence and Label Efficiency in Semi-Supervised Semantic Segmentation',
