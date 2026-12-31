@@ -1,9 +1,8 @@
 # SegPilot: Confidence-Aware Semi-Supervised Semantic Segmentation
 
+[![Website](https://img.shields.io/badge/Website-Interactive%20Demo-2C5282?style=flat&logo=googlechrome&logoColor=white)](https://segpilot.zecqiu.com/)
 
 **This repository was developed for the Computer Vision (CS460) course project at Macau University of Science and Technology.**
-
-[Open the interactive SegPilot demo](https://segpilot.zecqiu.com/).
 
 SegPilot is a research project investigating confidence-aware semi-supervised learning for semantic segmentation under limited annotation budgets. Using the Oxford-IIIT Pet Dataset and a compact U-Net architecture, the project examines how prediction confidence influences pseudo-label supervision and segmentation performance across foreground, background, and uncertain regions.
 
@@ -273,17 +272,27 @@ Increasing the uncertain-class cross-entropy weight improves performance for bot
 
 ```text
 SegPilot/
+├── checkpoints/          # Pretrained model weights
 ├── configs/              # Experiment configurations
 ├── data/                 # Dataset and generated splits
-├── checkpoints/          # Pretrained model weights
-├── docs/                 # Project documentation
-├── experiments/          # Experiment records
+├── docs/                 # Research protocols and chronological log
+├── experiments/          # Experiment records and training histories
+├── figures/              # Validation and diagnostic plots
 ├── results/              # Evaluation results
 ├── scripts/              # Setup and experiment utilities
 ├── src/                  # Model, training, and evaluation code
+├── tests/                # Automated software tests
+├── LICENSE
+├── pytest.ini
+├── requirements.txt
 ├── requirements-lock.txt
 └── README.md
 ```
+
+### Repository Branches
+
+- [`main`](https://github.com/aaron-z-chiu/SegPilot/tree/main): Research implementation, trained model checkpoints, and experimental results.
+- [`website`](https://github.com/aaron-z-chiu/SegPilot/tree/website): Source code, browser-compatible ONNX models, and deployment configuration for the [interactive demonstration](https://segpilot.zecqiu.com/).
 
 ### Additional Resources
 

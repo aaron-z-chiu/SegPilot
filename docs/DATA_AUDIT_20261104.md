@@ -26,4 +26,4 @@ Square resizing distorts native aspect ratios and can remove thin detail. The au
 - Six named PNG and SVG diagnostics in the same directory.
 - Audit implementation: `scripts/audit_continuation_data.py`.
 - Original artifact inventory: `experiments/continuation_20261104/original-artifact-inventory.json`.
-- Automated tests before full training: `experiments/continuation_20261104/tests-before-full-training.xml` (16 passed).
+- Automated tests before full training: 16 unit tests passed prior to launching the 60-epoch runs (expanded to 20 unit tests in `tests/`).

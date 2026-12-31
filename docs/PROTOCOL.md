@@ -1,6 +1,6 @@
 # Development protocol (not the final project report)
 
-**Historical initial-stage protocol:** The completed fifteen-run study follows the subsequent CONTINUATION_PROTOCOL.md and timestamped RESEARCH_LOG.md amendments. Final frozen test results are in results/final/summary.json; the completed research paper is Report/main.tex. Earlier stage/pending statements below describe the original development phase.
+**Historical initial-stage protocol:** The completed fifteen-run study follows the subsequent CONTINUATION_PROTOCOL.md and timestamped RESEARCH_LOG.md amendments. Final frozen test results are in results/final/summary.json. Earlier stage/pending statements below describe the original development phase.
 
 ## Research question and planned comparisons
 

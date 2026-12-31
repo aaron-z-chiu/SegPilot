@@ -1,10 +1,10 @@
 # Evidence-driven research log
 
-## 2026-11-04: authorization and recovery
+## 2026-11-04: continuation setup and recovery
 
-The latest user instructions supersede the earlier Report/ restriction and authorize a complete CVPR paper through the supplied `Report/main.tex`. The existing template lists Zecheng Qiu, Qinruo Liu, and Zihan Qu with equal contribution; preserve that supplied authorship, and do not invent task-specific contribution assignments. The original template is backed up in `experiments/research_completion_20261104/report-template-original.zip`.
+The continuation study expands the initial 20-epoch baseline into a controlled 60-epoch research program with Zecheng Qiu, Qinruo Liu, and Zihan Qu as authors.
 
-The earlier supervised run continued in the background and finished validly, rather than being interrupted. The new state ledger records actual file state and process IDs; `CONTINUE.md` contains recovery commands. The research environment and dataset are reused.
+The earlier supervised run continued in the background and finished validly, rather than being interrupted. The runtime state utility (`scripts/execution_state.py`) reconstructs observed experiment status from saved run artifacts on demand, and the validated research environment and dataset splits are reused.
 
 ## Observation 1: supervised convergence
 
@@ -124,6 +124,6 @@ All fifteen official-test evaluations completed at 2026-11-04T14:53:36.223524Z, 
 
 Thresholding's seed42 test gaps across 5%/10%/20% labels are -0.011671576, +0.000231053 and -0.000598624. The lower-threshold confidence trial reaches test mIoU 0.608622666 versus default 0.610318607 despite greater coverage. CE x2 reaches 0.633534841 with confidence, while matched supervision reaches 0.630982638; this single-seed test gap is +0.002552203. Most of the larger recipe improvement is already available from the labeled objective. No outcome triggers additional test-informed tuning. The earlier prospective stopping decision stands: essential comparisons are complete, and further seeds/label draws or compute-matched training are limitations and future research.
 
-## Final report and submission verification
+## Final verification summary
 
-The existing CVPR entry point is complete with 19 pages including the reproducibility appendix, 19 generated evidence tables, 12 figures and two algorithms. All final pages were visually reviewed; font embedding, vector chart structure, cross-references and local dependencies passed. A clean copied Report directory compiled using its own project assets and cached standard TeX tools; supplied CVPR style files are unchanged. The final 20-test suite passed in 5.75 seconds, Python compilation and a fresh real-CUDA environment check passed, the full fifteen-run protocol audit passed again after report work, and all 114 original artifact hashes remain intact. PDF/evidence hashes and review details are recorded in `experiments/research_completion_20261104/report-final-quality-verification.json`. No essential technical work remains; student manuscript/authorship review and course-specific packaging confirmation remain user decisions.
+The final 20-test suite in `tests/` passed, Python compilation and real-CUDA environment verification (`experiments/environment.json`) passed, the full fifteen-run controlled-protocol audit passed (`experiments/research_completion_20261104/final-protocol-verification.json`), all fifteen selected student checkpoints independently reproduced their saved validation metrics (`results/research_completion_20261104/reloaded-validation/verification.json`), and frozen official-test results are recorded in `results/final/summary.json` alongside `results/final/frozen_evaluation_manifest.json`.

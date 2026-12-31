@@ -1,4 +1,4 @@
-# Local environments, tools, datasets and separate report repository
+# Local environments, tools, datasets, runtime state and separate report repository
 .venv/
 .tools/
 data/
@@ -8,6 +8,10 @@ __pycache__/
 .pytest_tmp*/
 *.pyc
 Report/
+/execution_state.json
+/execution_state.json.*.tmp
+/CONTINUE.md
+experiments/**/locks/
 
 # Ignore all checkpoint contents unless explicitly allowlisted below.
 # Reopen each required parent directory, then only its recorded best.pt.
