@@ -60,9 +60,28 @@ export function TopNavBar() {
   return (
     <div ref={barRef} className="sticky-topbar">
       <div className="topbar-inner">
-        <span className="course-designation">
-          Computer Vision (CS460) Course Project · Macau University of Science and Technology
-        </span>
+        <a
+          href="#top"
+          className="topbar-wordmark"
+          onClick={(event) => {
+            if (
+              event.button === 0 &&
+              !event.metaKey &&
+              !event.ctrlKey &&
+              !event.shiftKey &&
+              !event.altKey &&
+              window.location.hash === '#top'
+            ) {
+              event.preventDefault()
+              const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+              ).matches
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+            }
+          }}
+        >
+          SegPilot
+        </a>
         <div className="topbar-links">
           <nav className="section-nav" aria-label="Page sections">
             {NAV_ITEMS.map((item) => {
@@ -113,7 +132,9 @@ export function HeaderSection() {
       <p className="authors-line">
         <span>Zecheng Qiu</span>, <span>Qinruo Liu</span>, and <span>Zihan Qu</span>
       </p>
-      <p className="affiliation-line">Macau University of Science and Technology</p>
+      <p className="affiliation-line">
+        Computer Vision (CS460) Course Project · Macau University of Science and Technology
+      </p>
       <p className="project-intro">
         SegPilot investigates confidence-based pseudo-labeling and label efficiency in
         semi-supervised semantic segmentation on Oxford-IIIT Pet through 15 controlled training runs
