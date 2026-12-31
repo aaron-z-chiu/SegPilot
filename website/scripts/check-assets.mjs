@@ -13,6 +13,14 @@ for (const entry of files.filter((item) => item.isFile())) {
 }
 assert(read('index.html').toString().includes('content="noindex, nofollow"'))
 assert.match(read('_headers').toString(), /^\/\*\r?\n\s+X-Robots-Tag: noindex, nofollow/m)
+const notices = [
+  'README.txt', 'SegPilot-Apache-2.0.txt', 'React-MIT.txt', 'ONNX-Runtime-MIT.txt',
+  'ONNX-Runtime-ThirdPartyNotices.txt', 'Emscripten-LICENSE.txt', 'musl-COPYRIGHT.txt',
+  'ONNX-NOTICE.txt', 'protobuf-utf8-range-MIT.txt', 'RE2-rune-notice.txt',
+]
+for (const notice of notices) {
+  assert(read('licenses/' + notice).length > 0, 'Missing distribution notice ' + notice)
+}
 const manifest = JSON.parse(read('models/manifest.json'))
 const expected = Object.values(manifest.models)
 assert.equal(expected.length, 16)
