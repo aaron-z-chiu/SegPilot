@@ -3,6 +3,8 @@
 
 **This repository was developed for the Computer Vision (CS460) course project at Macau University of Science and Technology.**
 
+[Open the interactive SegPilot demo](https://segpilot.zecqiu.com/).
+
 SegPilot is a research project investigating confidence-aware semi-supervised learning for semantic segmentation under limited annotation budgets. Using the Oxford-IIIT Pet Dataset and a compact U-Net architecture, the project examines how prediction confidence influences pseudo-label supervision and segmentation performance across foreground, background, and uncertain regions.
 
 The study compares supervised learning, naive pseudo-labeling, fixed-threshold pseudo-labeling, and confidence-weighted semi-supervised learning. Additional experiments investigate different annotation budgets, confidence thresholds, and class-specific supervision strategies.
