@@ -11,12 +11,13 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
 | Field | Value |
 | --- | --- |
 | Integration branch | `website` |
-| Final commit | `HEAD` on `website` (handover commit directly atop implementation commit `49ade9d`; verify with `git rev-parse --short HEAD`) |
+| Final commit | `HEAD` on `website` (handover update commit directly atop visual refinement commit `f61a0ce`; verify with `git rev-parse --short HEAD`) |
 | Worktree location | `C:/Users/Aaron/Desktop/SegPilot-Website` |
 | Shared initialization base | `81aebdf` (`website-base`) |
 | Integrated infrastructure commit | `71ad642` (`website-infra`, merged in `abfa2d5`) |
 | Integrated UI commit | `a613f9a` (`website-ui`, merged in `f708790`) |
-| Phase 2A implementation commit | `49ade9d` |
+| Phase 2A implementation commit | `49ade9d` (initial handover `c97c230`) |
+| Post-review visual refinement commit | `f61a0ce` (`Refine academic page layout and concise project introduction`) |
 | Git working-tree status | Clean (`nothing to commit, working tree clean` across `main`, `website`, `website-infra`, and `website-ui`) |
 
 ---
@@ -39,6 +40,12 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
    - Added cohort badges (`60-ep protocol`, `Ablation / control`, `Historical 20-ep`) and explicit `Official test split (n = 3,669)` metrics (`Selected Ep`, `Test mIoU`, `Uncertain IoU`, `Contour BF1`) on checkpoint cards, plus explicit split labels on Figures 2–4.
 6. Added unit tests covering ready/ablation/historical/pending/mock badges, `Uncertain` labeling, internal-hash omission, and `decodeLocalImageFile` `INVALID_IMAGE` rejection for empty, malformed, and `>16 MP` files.
 7. Updated `website/README.md` and `website/docs/*.md` to reflect the integrated state.
+
+### Post-Review Visual and Content Refinements (`f61a0ce`)
+1. **Author Affiliation (`src/ui/HeaderSection.tsx`):** Simplified the affiliation line to `"Macau University of Science and Technology"` (removing `"Faculty of Innovation Engineering"` while preserving author names, project title, and `Computer Vision (CS460)` course identification).
+2. **Concise Project Introduction (`src/ui/HeaderSection.tsx`):** Replaced the longer introductory paragraph with the concise full-width summary (`"SegPilot investigates confidence-based pseudo-labeling and label efficiency in semi-supervised semantic segmentation on Oxford-IIIT Pet through 15 controlled training runs using a compact U-Net."`) with no `"TL;DR"` or `"Abstract"` heading and right-aligned GitHub button preserved above it.
+3. **Global Content-Width Correction (`src/styles/base.css`):** Removed narrow `ch`-based reading-column caps (`max-width: 74ch` on `.project-intro`, `72ch` on `.section-lead`, `70ch` on `.section-prose`, and `44ch` on `h1`) so standalone paragraphs, section introductions, explanatory class lists, and callout boxes span 100% of `.academic-container` alongside headings, figures, and tables, while preserving all intentional multi-column grids (`.controls-layout`, `.spec-cards-grid`, `.panels-grid`, `.figures-grid-two`, `.footer-grid`).
+4. **Regression Coverage (`tests/ui.test.tsx`):** Added assertions verifying the updated affiliation and concise project introduction markup.
 
 ### Infrastructure and API Contract Modifications
 - **Shared Contract (`src/contracts/index.ts`):** Unchanged.
@@ -64,11 +71,11 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
 - **Automated Unit & Markup Tests:**
   - `npm test` (`vitest run`) → **10 / 10 tests passed** across `tests/contract.test.ts` (3 tests) and `tests/ui.test.tsx` (7 tests).
 - **Production Build & Asset Budget (`npm run build`):**
-  - Built 39 static files in `website/dist/` totaling `141,874,261` bytes (`135.30 MiB`):
+  - Built 39 static files in `website/dist/` totaling `141,873,822` bytes (`135.30 MiB`):
     - 16 ONNX models: `7,895,103` bytes (`7.53 MiB`) each; `126,321,648` bytes (`120.47 MiB`) total.
     - Self-hosted ONNX Runtime Web WASM binary (`ort-wasm-simd-threaded-qh98TCA_.wasm`): `14,848,852` bytes (`14.16 MiB`; `3.66 MiB` gzip).
     - WASM JS loader (`.mjs`) + lazy runtime wrapper: `24.74 kB` + `76.85 kB` (`25.69 kB` gzip).
-    - Main React UI bundle + CSS + 3 vector figures + 4 examples: `306.46 kB` JS (`95.09 kB` gzip), `22.21 kB` CSS (`4.89 kB` gzip), `117.33 kB` SVGs, `147.93 kB` example images/trimaps.
+    - Main React UI bundle + CSS + 3 vector figures + 4 examples: `306.16 kB` JS (`94.98 kB` gzip), `22.07 kB` CSS (`4.85 kB` gzip), `117.33 kB` SVGs, `147.93 kB` example images/trimaps.
   - Largest single file is `14.16 MiB`, well within Cloudflare Workers Static Assets' `25 MiB` per-file limit and `20,000` file count limit.
   - `scripts/check-assets.mjs` confirmed zero mock strings (`Simulated model load failure.`) in compiled JS bundles.
 - **ONNX Manifest & Checkpoint Provenance:**
@@ -83,6 +90,7 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
   - **Workflows verified:** All 6 research presets, `Swap Model A and Model B`, duplicate-model guard, `Overlay` / `Pure Mask` / `Overlay + Mask` modes, opacity slider, individual and composite comparison PNG downloads (`segpilot-...png`), dog portrait (`400×600`, no ground truth), illustration with aligned ground-truth trimap (`416×300`, 4 aligned columns), `Reset`, and mid-request abort without stale result overwrite.
   - **Local uploads verified live:** `PNG` with transparency (`440×320`), `JPEG` with EXIF orientation 6 normalized to upright portrait (`300×450`), wide `WebP` (`720×280`), and `12 MP JPEG` (`4000×3000`, decoded in `790 ms`, dual-model segmented in `1,713 ms` with responsive UI).
   - **Responsive & Accessibility:** Verified zero horizontal page overflow across `1440×900`, `1280×800`, `768×1024`, and `390×844` viewports; verified 36 keyboard `Tab` stops, visible `:focus-visible` outlines, and explicit `<label>` / `aria-label` associations.
+  - **Post-Refinement Layout & Smoke Verification (`f61a0ce`):** Confirmed `.affiliation-line` and `.project-intro` exact copy, verified `1080 px` full-container width alignment (`x = 172.3`) across `.site-header`, `.project-intro`, `.section-lead`, `.workbench-card`, `.section-prose`, `.method-class-list`, `.callout-note`, `.research-figure`, `.table-scroll`, and `.site-footer` at `1440×900` with multi-column grids intact, confirmed zero horizontal overflow across `1440×900`, `1280×800`, `768×1024`, and `390×844`, and verified a real dual-model ONNX comparison smoke run (`3,558 ms`, `0` `Simulated` badges).
 - **Fresh-Checkout Build Verification:**
   - Exported committed `website` branch files via `git archive` into an isolated scratch directory outside all worktrees and executed `npm ci`, `npm run sync:inventory -- --check`, `npm run typecheck`, `npm test` (10/10), `npm run build`, and `npx wrangler deploy --dry-run` (39 files). All passed with zero external worktree or ignored-file dependencies; temporary directory was deleted afterward.
 - **Local Wrangler Preview & Dry-Run Results:**
@@ -99,14 +107,15 @@ Remote deployment, `main` branch merge, remote push, DNS changes, and live publi
   - `git diff --name-status main..website -- . ":(exclude)website"` returned **empty** (zero modifications to `checkpoints/`, `configs/`, `docs/`, `experiments/`, `figures/`, `results/`, `scripts/`, `src/`, `tests/`, root `README.md`, `requirements*.txt`, or local `.venv` / `Report/`).
 - **Review Screenshot Locations (Untracked Local QA Evidence):**
   - Worktree QA folder (gitignored under `website/.qa/`): `C:/Users/Aaron/Desktop/SegPilot-Website/website/.qa/phase2a-screenshots/`
-    - `01-initial-desktop.png` (initial desktop load, `1440×900`)
-    - `02-dual-model-comparison.png` (real dual-model ONNX comparison on `Tabby cat photograph`)
-    - `03-method-overview.png` & `03b-method-diagram.png` (Method Overview & Figure 1 SVG)
-    - `04-experimental-findings.png`, `04b-findings-figures.png`, `04c-findings-tables3-4.png` (Tables 1–4 & Figures 2–4)
-    - `05-mobile-layout.png` & `05b-mobile-results.png` (mobile `390×844` layout with real inference)
-    - `06-illustration-with-trimap.png` (4-column aligned reference trimap comparison)
-    - `07-focus-visible.png` (keyboard focus indicator)
-    - `host-verified-pass1.png` & `host-verified-pass2.png` (host-verified browser evidence captures)
+    - **Updated Final Visual-Refinement Captures (`f61a0ce`):**
+      - `refined-01-initial-desktop.png` & `host-verified-refined.png` (updated header, university-only affiliation, full-width concise intro, and demo top at `1440×900`)
+      - `refined-02-dual-model-comparison.png` (post-refinement real dual-model ONNX smoke test on `Tabby cat photograph`)
+      - `refined-03-method-overview.png` (full-width Method Overview prose, 3-class list, and callout aligned with Figure 1)
+      - `refined-04-experimental-findings.png` & `refined-04b-findings-figures-and-ablations.png` (full-width Experimental Findings prose and callout aligned with Table 1, plus preserved 2-column Figures 2–3)
+      - `refined-05-mobile-header.png` & `refined-05b-mobile-results.png` (mobile `390×844` header and stacked real predictions)
+      - `refined-06-laptop-1280.png` (`1280×800` laptop layout) & `refined-07-tablet-768.png` (`768×1024` tablet layout)
+    - **Earlier Phase 2A Functional QA Captures (`49ade9d`):**
+      - `01-initial-desktop.png` through `07-focus-visible.png`, `host-verified-pass1.png`, and `host-verified-pass2.png`
 
 ---
 
