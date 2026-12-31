@@ -282,6 +282,7 @@ SegPilot/
 ├── scripts/              # Setup and experiment utilities
 ├── src/                  # Model, training, and evaluation code
 ├── tests/                # Automated software tests
+├── AGENTS.md
 ├── LICENSE
 ├── pytest.ini
 ├── requirements.txt
