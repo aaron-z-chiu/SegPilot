@@ -1,6 +1,5 @@
 # SegPilot: Confidence-Aware Semi-Supervised Semantic Segmentation
 
-[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Models-FFD21E?logoColor=black)](https://huggingface.co/aaron-z-chiu/SegPilot)
 
 **This repository was developed for the Computer Vision (CS460) course project at Macau University of Science and Technology.**
 
