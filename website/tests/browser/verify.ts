@@ -37,11 +37,16 @@ async function main() {
 
   const engine = createRealEngine()
   const fixture = cases.find(({ id }) => id === 'Abyssinian_197')!
-  assert(engine.examples.length === 2, 'Expected two public illustrations')
+  assert(engine.examples.length === 4, 'Expected two real photographs and two controlled illustrations')
   for (const example of engine.examples) {
     const { image, groundTruth } = await engine.loadExample(example.id)
-    assert(groundTruth?.width === image.width && groundTruth.height === image.height, 'Example mask dimensions differ')
-    assert(new Set(groundTruth.labels).size === 3, 'Example class mapping mismatch')
+    assert(image.width === example.width && image.height === example.height, 'Example image dimensions differ')
+    if (example.hasGroundTruth) {
+      assert(groundTruth?.width === image.width && groundTruth.height === image.height, 'Example mask dimensions differ')
+      assert(new Set(groundTruth.labels).size === 3, 'Example class mapping mismatch')
+    } else {
+      assert(groundTruth === undefined, 'Unexpected ground truth on unannotated photograph')
+    }
   }
   const timing = []
   try {

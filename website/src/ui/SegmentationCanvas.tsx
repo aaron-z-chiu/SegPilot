@@ -92,7 +92,7 @@ export function SegmentationCanvas({
                     style={{ backgroundColor: `rgb(${item.rgb.join(',')})` }}
                     aria-hidden="true"
                   />
-                  <span className="share-name">{item.id === 2 ? 'Uncertain' : item.label}</span>
+                  <span className="share-name">{item.label}</span>
                   <span className="share-val">{item.percentage.toFixed(1)}%</span>
                 </li>
               ))}

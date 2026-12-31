@@ -3,5 +3,4 @@
 /.wrangler/
 /.qa/
 *.local
-/public/models/*.onnx
 /public/models/*.onnx.data

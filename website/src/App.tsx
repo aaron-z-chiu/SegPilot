@@ -57,7 +57,7 @@ export default function App() {
         ) : (
           <section id="demo" className="demo-section" aria-busy="true">
             <div className="workbench-card initializing-box" role="status">
-              Initializing browser segmentation contract…
+              Loading interactive segmentation workbench…
             </div>
           </section>
         )}

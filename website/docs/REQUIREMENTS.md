@@ -22,6 +22,6 @@ The site will be public by direct URL at `segpilot.zecqiu.com`. Serve both the r
 
 Process uploaded images locally and keep their pixels and filenames out of network requests. Downloaded visualizations are generated locally. Public examples need provenance and permission before inclusion. Omit student IDs and the PDF report.
 
-## Phase 0 boundary
+## Implementation and research boundary
 
-Build the contract, mock, minimal harness and static hosting configuration. The following phases own ONNX conversion, actual inference, final UI, integration and deployment. Keep the research implementation, checkpoints, results and report intact. Public production builds must use the real engine; simulated results belong in local development.
+Keep the shared TypeScript contract, development mock isolation, ONNX Runtime Web browser engine, academic frontend, and static hosting configuration cleanly separated under `website/`. Keep the original research implementation, PyTorch checkpoints, frozen evaluation results, and report files completely intact. Public production builds must always execute the real ONNX Runtime Web engine; simulated masks remain restricted to local development.

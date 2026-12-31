@@ -1,17 +1,69 @@
 import { InferenceError, type ExampleInfo, type ExampleData } from '../contracts'
 
-const credit = 'Original SegPilot illustration and trimap (CC0 1.0)'
-export const examples = [
-  { id: 'calico-illustration', title: 'Calico cat illustration', width: 416, height: 300, provenance: 'permitted', credit, hasGroundTruth: true },
-  { id: 'terrier-illustration', title: 'Terrier illustration', width: 304, height: 416, provenance: 'permitted', credit, hasGroundTruth: true },
-] as const satisfies readonly ExampleInfo[]
+type BundledExample = ExampleInfo & {
+  imageFile: string
+  trimapFile?: string
+}
+
+const illustrationCredit = 'Original SegPilot illustration and trimap (CC0 1.0)'
+
+const catalog: readonly BundledExample[] = [
+  {
+    id: 'tabby-cat-photo',
+    title: 'Tabby cat photograph',
+    width: 600,
+    height: 400,
+    provenance: 'permitted',
+    credit: 'Official White House photograph by Jill Biden (U.S. Federal Government Public Domain)',
+    hasGroundTruth: false,
+    imageFile: 'tabby-cat-photo.jpg',
+  },
+  {
+    id: 'water-dog-photo',
+    title: 'Portuguese Water Dog photograph',
+    width: 400,
+    height: 600,
+    provenance: 'permitted',
+    credit: 'Official White House photograph by Chuck Kennedy (U.S. Federal Government Public Domain)',
+    hasGroundTruth: false,
+    imageFile: 'water-dog-photo.jpg',
+  },
+  {
+    id: 'calico-illustration',
+    title: 'Calico cat illustration',
+    width: 416,
+    height: 300,
+    provenance: 'permitted',
+    credit: illustrationCredit,
+    hasGroundTruth: true,
+    imageFile: 'calico-illustration-image.png',
+    trimapFile: 'calico-illustration-trimap.png',
+  },
+  {
+    id: 'terrier-illustration',
+    title: 'Terrier illustration',
+    width: 304,
+    height: 416,
+    provenance: 'permitted',
+    credit: illustrationCredit,
+    hasGroundTruth: true,
+    imageFile: 'terrier-illustration-image.png',
+    trimapFile: 'terrier-illustration-trimap.png',
+  },
+]
+
+export const examples: readonly ExampleInfo[] = catalog.map(
+  ({ imageFile: _imageFile, trimapFile: _trimapFile, ...info }) => info,
+)
 
 async function readPixels(example: ExampleInfo, filename: string, signal: AbortSignal) {
-  const response = await fetch(`${import.meta.env.BASE_URL}examples/${example.id}-${filename}.png`, { signal })
+  const response = await fetch(`${import.meta.env.BASE_URL}examples/${filename}`, { signal })
   if (!response.ok) throw new Error('Could not download the example file.')
   const bitmap = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none' })
   try {
-    if (bitmap.width !== example.width || bitmap.height !== example.height) throw new Error('Example dimensions differ.')
+    if (bitmap.width !== example.width || bitmap.height !== example.height) {
+      throw new Error('Example dimensions differ.')
+    }
     const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
     const context = canvas.getContext('2d', { alpha: false, willReadFrequently: true })
     if (!context) throw new Error('The browser could not initialize its image decoder.')
@@ -23,13 +75,17 @@ async function readPixels(example: ExampleInfo, filename: string, signal: AbortS
 }
 
 export async function readExample(id: string, signal: AbortSignal): Promise<ExampleData> {
-  const example = examples.find((entry) => entry.id === id)
-  if (!example) throw new InferenceError('EXAMPLE_NOT_FOUND', 'Unknown example image.')
+  const entry = catalog.find((item) => item.id === id)
+  if (!entry) throw new InferenceError('EXAMPLE_NOT_FOUND', 'Unknown example image.')
+  const { width, height } = entry
+  if (!entry.trimapFile) {
+    const rgba = await readPixels(entry, entry.imageFile, signal)
+    return { image: { width, height, rgba } }
+  }
   const [rgba, trimap] = await Promise.all([
-    readPixels(example, 'image', signal),
-    readPixels(example, 'trimap', signal),
+    readPixels(entry, entry.imageFile, signal),
+    readPixels(entry, entry.trimapFile, signal),
   ])
-  const { width, height } = example
   const labels = new Uint8Array(width * height)
   for (let i = 0; i < labels.length; i++) {
     const offset = i * 4

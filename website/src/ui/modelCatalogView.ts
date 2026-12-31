@@ -58,6 +58,23 @@ export function formatMethodName(method: ModelMethod): string {
   return METHOD_NAMES[method]
 }
 
+export function formatClassLabel(cls: Pick<SegmentationClass, 'id' | 'label'>): string {
+  return cls.id === 2 ? 'Uncertain' : cls.label
+}
+
+export function formatShortVariant(variant: ModelInfo['variant']): string {
+  switch (variant) {
+    case 'default':
+      return ''
+    case 'tau06':
+      return 'τ = 0.6'
+    case 'band2':
+      return 'uncertain CE ×2'
+    case 'historical':
+      return 'historical 20-ep'
+  }
+}
+
 export function formatPercent(fraction: number, decimals = 2): string {
   return `${(fraction * 100).toFixed(decimals)}%`
 }
@@ -112,17 +129,25 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 }
 
+export type ArtifactBadgeTone = 'ready' | 'ablation' | 'historical' | 'pending' | 'mock'
+
 export function formatArtifactBadge(
   model: ModelInfo,
   engineKind: EngineKind,
-): { label: string; tone: 'ready' | 'pending' | 'mock' } {
+): { label: string; tone: ArtifactBadgeTone } {
   if (engineKind === 'mock') {
     return { label: 'Simulated in dev', tone: 'mock' }
   }
   if (model.artifact.status === 'ready') {
-    return { label: `ONNX ready (${formatBytes(model.artifact.bytes)})`, tone: 'ready' }
+    if (model.variant === 'historical' || model.epochs === 20) {
+      return { label: 'Historical 20-ep', tone: 'historical' }
+    }
+    if (model.variant !== 'default') {
+      return { label: 'Ablation / control', tone: 'ablation' }
+    }
+    return { label: '60-ep protocol', tone: 'ready' }
   }
-  return { label: 'Pending ONNX export', tone: 'pending' }
+  return { label: 'Pending export', tone: 'pending' }
 }
 
 export function classifyModelCohort(model: ModelInfo): ModelCohortId {
@@ -271,7 +296,7 @@ export function computeMaskDistribution(
     const count = counts.get(item.id) ?? 0
     return {
       id: item.id,
-      label: item.label,
+      label: formatClassLabel(item),
       rgb: item.rgb,
       count,
       percentage: (count / total) * 100,
@@ -413,17 +438,17 @@ export function buildAblationModels(models: readonly ModelInfo[]): readonly {
     {
       id: 'confidence_tau06_10_seed42_60ep',
       title: 'Confidence Weighting (τ = 0.6, CE weight 1×)',
-      controlNote: 'Lower confidence gate (H3 early-coverage ablation)',
+      controlNote: 'Lower confidence gate (early-coverage ablation)',
     },
     {
       id: 'supervised_band2_10_seed42_60ep',
       title: 'Supervised + Uncertain-Class CE ×2',
-      controlNote: 'Matched labeled-reweighting control (H7)',
+      controlNote: 'Matched labeled-reweighting control',
     },
     {
       id: 'confidence_band2_10_seed42_60ep',
       title: 'Confidence Weighting + Uncertain-Class CE ×2',
-      controlNote: 'Combined SSL + uncertain-band CE ×2 (H4)',
+      controlNote: 'Combined SSL + uncertain-class CE ×2',
     },
   ] as const
 

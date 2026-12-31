@@ -1,6 +1,6 @@
 # Inference engine contract
 
-`src/contracts/index.ts` is the shared source of truth and contains no React or ONNX imports. The UI gets its engine from `src/core/engine.ts`. Production selects real. Development selects mock through `VITE_SEGPILOT_ENGINE=mock` in `.env.development`. A production build flag cannot enable mock inference.
+`src/contracts/index.ts` is the shared source of truth and contains no React or ONNX imports. The UI gets its engine from `src/core/engine.ts`. Production always selects `real`. Local development also defaults to `real` (via `.env.development`) and can optionally select `mock` by setting `VITE_SEGPILOT_ENGINE=mock` in `.env.development.local`. A production build flag cannot enable mock inference.
 
 | Member | Behavior |
 | --- | --- |
@@ -13,7 +13,7 @@
 
 ## Pixels and display
 
-`ImagePixels` contains decoded width, height and opaque RGBA bytes in row order. The UI applies image orientation and composites transparency over white. The contract supports up to 16 megapixels. A mask uses one unsigned byte per decoded source pixel in row order, with dimensions equal to those of the supplied image. Neither masks nor ground truth contain RGB colors. Resize label maps with nearest-neighbor. The UI uses `classes` to color masks and blends them with displayed pixels using a common opacity. Raw trimap classes 1/2/3 map to mask values 0/1/2 for foreground, background and uncertain. The class colors come from `scripts/audit_continuation_data.py`.
+`ImagePixels` contains decoded width, height and opaque RGBA bytes in row order. The UI applies image orientation and composites transparency over white. The contract supports up to 16 megapixels. A mask uses one unsigned byte per decoded source pixel in row order, with dimensions equal to those of the supplied image. Neither masks nor ground truth contain RGB colors. Resize label maps with nearest-neighbor. The UI uses `classes` to color masks (displaying class 2 as `Uncertain` to distinguish trimap region overlap from geometric contour Boundary F1 without altering the contract schema or color tuple) and blends them with displayed pixels using a common opacity. Raw trimap classes 1/2/3 map to mask values 0/1/2 for foreground, background and uncertain. The class colors come from `scripts/audit_continuation_data.py`.
 
 ## Progress and errors
 

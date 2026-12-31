@@ -1,5 +1,6 @@
 import type { SegmentationClass } from '../contracts'
 import { FrameworkDiagram } from './FrameworkDiagram'
+import { formatClassLabel } from './modelCatalogView'
 
 export function MethodSection({ classes }: { classes: readonly SegmentationClass[] }) {
   return (
@@ -35,7 +36,7 @@ export function MethodSection({ classes }: { classes: readonly SegmentationClass
               />
               <div>
                 <strong>
-                  Class {cls.id} — {cls.label}:
+                  Class {cls.id} — {formatClassLabel(cls)}:
                 </strong>{' '}
                 {cls.id === 0 && 'Interior pet pixels (original trimap label 1).'}
                 {cls.id === 1 && 'Exterior background pixels (original trimap label 2).'}

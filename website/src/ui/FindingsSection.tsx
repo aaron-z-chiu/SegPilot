@@ -28,10 +28,9 @@ export function FindingsSection({ models }: { models: readonly ModelInfo[] }) {
       <div className="section-prose">
         <h2 id="findings-heading">Experimental Findings</h2>
         <p className="section-lead">
-          Quantitative benchmarks below report frozen official test-split evaluations (
-          <em>n</em> = {testImageCount.toLocaleString()} images; 240,451,584 pixels) locked prior to
-          test access under manifest{' '}
-          <code>{research.manifestSha256.slice(0, 12)}…</code>.
+          Quantitative benchmarks below report official test-split evaluations (
+          <em>n</em> = {testImageCount.toLocaleString()} images; 240,451,584 pixels) using the
+          selected student checkpoints locked prior to final test evaluation.
         </p>
 
         <div className="callout-note">
@@ -226,7 +225,10 @@ export function FindingsSection({ models }: { models: readonly ModelInfo[] }) {
             />
           </div>
           <figcaption className="figure-caption">
-            <strong>Figure 3. Post-training EMA teacher calibration (clean validation).</strong>{' '}
+            <strong>
+              Figure 3. Post-training EMA teacher calibration (clean validation split, <em>n</em> =
+              736).
+            </strong>{' '}
             Both confidence-controlled teachers lie below the identity diagonal (10-bin ECE ≈ 0.069):
             selected interior pixels exceed 89% accuracy, whereas true uncertain-band selection
             accuracy reaches only 39.5%.
@@ -243,9 +245,12 @@ export function FindingsSection({ models }: { models: readonly ModelInfo[] }) {
           />
         </div>
         <figcaption className="figure-caption">
-          <strong>Figure 4. Unlabeled pixel selection and weighting dynamics.</strong> At τ = 0.8,
-          selected pixel coverage rises gradually from 0% after warmup to ~79% in the final ten
-          epochs, while squared confidence weighting (<em>c</em>
+          <strong>
+            Figure 4. Unlabeled pixel selection and weighting dynamics (10% labels, seed 42 training
+            diagnostics).
+          </strong>{' '}
+          At τ = 0.8, selected pixel coverage rises gradually from 0% after warmup to ~79% in the
+          final ten epochs, while squared confidence weighting (<em>c</em>
           <sup>2</sup>) moderates mean effective weight relative to hard thresholding.
         </figcaption>
       </figure>

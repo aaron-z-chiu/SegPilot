@@ -1,6 +1,6 @@
 # Infrastructure handover
 
-Phase 1A is implemented on `website-infra` in `SegPilot-Infra`. The frontend is owned by Antigravity on `website-ui` in `SegPilot-UI`.
+Phase 1A was implemented on `website-infra` (`71ad642`) and integrated with the Phase 1B academic frontend (`website-ui`, `a613f9a`) on the `website` integration branch (`SegPilot-Website`). See [`RELEASE_HANDOVER.md`](RELEASE_HANDOVER.md) for the consolidated Phase 2B release review and deployment checklist.
 
 | Owner | Files |
 | --- | --- |
@@ -23,11 +23,11 @@ The catalog contains the 15 formal checkpoints and the historical 20-epoch super
 
 `public/models/manifest.json` records every ONNX filename, byte count, ONNX SHA-256 and source checkpoint SHA-256. `src/core/inventory.ts` links that provenance to the frozen evaluation records. The 16 fixed-shape FP32 ONNX opset 17 files total 126,321,648 bytes. Each is 7,895,103 bytes (7.53 MiB).
 
-The public examples are two original CC0 illustrations with generated three-class trimaps and recorded provenance. Their masks describe illustration geometry. Two Oxford-IIIT Pet photos were used as local validation inputs. The public package contains only the illustrations and their trimaps. [Example attribution](../public/examples/ATTRIBUTION.txt), [Oxford-IIIT Pet dataset and terms](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+The public examples in `public/examples/` comprise two U.S. Federal Government public-domain pet photographs (`tabby-cat-photo.jpg`, `water-dog-photo.jpg`, presented without ground-truth trimaps) and two original CC0 SegPilot illustrations (`calico-illustration`, `terrier-illustration`) with generated three-class reference trimaps and recorded provenance. Two Oxford-IIIT Pet photos were used only as local `.qa/` validation inputs and are not redistributed. [Example attribution](../public/examples/ATTRIBUTION.txt), [Oxford-IIIT Pet dataset and terms](https://www.robots.ox.ac.uk/~vgg/data/pets/).
 
-## Reproduce or transfer the model assets
+## Tracking or reproducing the model assets
 
-The generated ONNX binaries are in the current infrastructure worktree under `website/public/models/`. Phase 0 excludes those binaries from Git. For integration, copy the 16 binaries from that directory into the integrated worktree's `website/public/models/`, or regenerate them from the verified checkpoints. The build checks the installed files against the committed manifest.
+All 16 validated ONNX binaries are committed as ordinary Git files under `website/public/models/` so that clean checkouts and Cloudflare Workers Builds have complete static assets without Git LFS or external storage. The build checks every installed `.onnx` file against `public/models/manifest.json`.
 
 From `website/`, point `$research` at the checkout holding the checkpoints and dataset. Use a separate Python 3.13 environment and keep the training environment intact.
 
@@ -58,7 +58,7 @@ Chromium 159 on Windows (24 logical cores) ran ONNX Runtime Web 1.31.1 with one 
 
 ## Deployment settings and remaining checks
 
-- `wrangler.jsonc` serves `dist/` as Cloudflare Workers Static Assets and declares the future custom domain `segpilot.zecqiu.com`. The build verifies asset checksums, noindex metadata, the header file and the 25 MiB per-asset limit. The self-hosted WASM binary is 14,848,852 bytes (14.16 MiB). The WASM loader is 24,738 bytes and its lazy JS wrapper is about 76.85 kB. [Cloudflare Static Assets limits](https://developers.cloudflare.com/workers/platform/limits/#static-assets), [ONNX Runtime Web session options](https://onnxruntime.ai/docs/tutorials/web/env-flags-and-session-options.html).
+- `wrangler.jsonc` configures Worker `segpilot-demo` to serve `dist/` as Cloudflare Workers Static Assets, disables `workers_dev` and `preview_urls`, and declares custom domain `segpilot.zecqiu.com`. The build verifies asset checksums, noindex metadata, the header file and the 25 MiB per-asset limit. The self-hosted WASM binary is 14,848,852 bytes (14.16 MiB). The WASM loader is 24,738 bytes and its lazy JS wrapper is about 76.85 kB. [Cloudflare Static Assets limits](https://developers.cloudflare.com/workers/platform/limits/#static-assets), [ONNX Runtime Web session options](https://onnxruntime.ai/docs/tutorials/web/env-flags-and-session-options.html).
 - Wrangler's local preview served WASM as `application/wasm`, returned HTTP 404 for a missing model, and applied `X-Robots-Tag: noindex, nofollow`. The built production bundle rendered both principal model masks and the example trimap in Chromium. A second smoke test segmented a file selected from disk in single-model mode. The local server received only static asset requests during that test. `wrangler deploy --dry-run` passed.
 - Hosting requires HTTPS (localhost works during development), WebAssembly SIMD and modern browser APIs. Safari, Firefox and mobile performance remain unverified. WASM runs on the main thread. Very large source images can take longer to process. WebGPU is outside the implemented path.
 - Parity uses FP32 and identical decoded RGB bytes. Browser image decoding and orientation occur upstream. The frozen experiment metrics come from the original evaluator, and the browser validation does not establish equivalence to a CUDA mixed-precision run.

@@ -18,9 +18,11 @@ import {
 import {
   describeErrorCode,
   formatArtifactBadge,
+  formatClassLabel,
   formatMethodName,
   formatOptionLabel,
   formatPercent,
+  formatShortVariant,
   formatVariantRule,
   getAvailablePresets,
   groupModelsByCohort,
@@ -69,21 +71,32 @@ function ModelSpecCard({
         {formatMethodName(model.method)} · {model.labelBudget}% labels · seed {model.seed}
       </div>
       <div className="model-spec-rule">{formatVariantRule(model)}</div>
+      <div className="model-spec-split-note">
+        Official test split (n = {model.metrics.imageCount.toLocaleString()})
+      </div>
       <dl className="model-spec-metrics">
         <div>
           <dt>Selected Ep</dt>
           <dd>
-            {model.selectedEpoch} / {model.epochs}
+            {model.selectedEpoch}/{model.epochs}
           </dd>
         </div>
         <div>
-          <dt title={`Official test split (n = ${model.metrics.imageCount.toLocaleString()} images)`}>
+          <dt title="Three-class mean Intersection over Union on the official test split">
             Test mIoU
           </dt>
           <dd>{formatPercent(model.metrics.meanIoU)}</dd>
         </div>
         <div>
-          <dt>Contour BF1</dt>
+          <dt title="Region IoU on annotated class 2 (Uncertain trimap band)">
+            Uncertain IoU
+          </dt>
+          <dd>{formatPercent(model.metrics.classIoU[2])}</dd>
+        </div>
+        <div>
+          <dt title="Geometric Boundary F1 within 2 px tolerance on foreground contour">
+            Contour BF1
+          </dt>
           <dd>{formatPercent(model.metrics.boundaryF1)}</dd>
         </div>
       </dl>
@@ -444,10 +457,11 @@ export function InteractiveDemo({ engine }: { engine: InferenceEngine }) {
     }
     for (const res of results) {
       const m = engine.models.find((item) => item.id === res.modelId)
+      const shortVar = m ? formatShortVariant(m.variant) : ''
       panels.push({
         title: `${res.engine === 'mock' ? '[Simulated] ' : ''}${m ? formatMethodName(m.method) : res.modelId}`,
         subtitle: m
-          ? `${m.labelBudget}% labels · seed ${m.seed}${m.variant !== 'default' ? ` · ${m.variant}` : ''}`
+          ? `${m.labelBudget}% labels · seed ${m.seed}${shortVar ? ` · ${shortVar}` : ''} · ep ${m.selectedEpoch}`
           : undefined,
         mask: res.mask,
         pureMask: viewMode === 'mask',
@@ -483,8 +497,9 @@ export function InteractiveDemo({ engine }: { engine: InferenceEngine }) {
         <div>
           <h2 id="demo-heading">Interactive Segmentation Demonstration</h2>
           <p className="section-lead">
-            Inspect and compare student U-Net checkpoints locally in your browser. All image
-            decoding and mask rendering execute client-side without transmitting image data.
+            Select a preset or checkpoint pair, choose an example or upload a local pet photo, and
+            click <strong>Run</strong> to compare student U-Net predictions directly in your
+            browser. Images stay on your device.
           </p>
         </div>
       </div>
@@ -696,7 +711,12 @@ export function InteractiveDemo({ engine }: { engine: InferenceEngine }) {
                         onClick={() => handleExampleClick(ex.id)}
                       >
                         {ex.title} ({ex.width}×{ex.height}
-                        {ex.provenance === 'synthetic' ? ', synthetic' : ''})
+                        {ex.provenance === 'synthetic'
+                          ? ', synthetic'
+                          : ex.hasGroundTruth
+                            ? ', with trimap'
+                            : ''}
+                        )
                       </button>
                     )
                   })}
@@ -868,13 +888,9 @@ export function InteractiveDemo({ engine }: { engine: InferenceEngine }) {
 
         {/* Accessible error alert */}
         {errorState && (
-          <div className="error-alert" role="alert">
+          <div className="error-alert" role="alert" data-error-code={errorState.code}>
             <div className="error-alert-content">
-              <strong>
-                {errorState.title}
-                {errorState.code ? ` (${errorState.code})` : ''}:
-              </strong>{' '}
-              <span>{errorState.message}</span>
+              <strong>{errorState.title}:</strong> <span>{errorState.message}</span>
             </div>
             <button
               type="button"
@@ -901,13 +917,13 @@ export function InteractiveDemo({ engine }: { engine: InferenceEngine }) {
                       aria-hidden="true"
                     />
                     <span className="legend-text">
-                      <strong>{cls.label}</strong>
+                      <strong>{formatClassLabel(cls)}</strong>
                       <span className="legend-index">
                         {cls.id === 0
                           ? ' (pet)'
                           : cls.id === 1
                             ? ' (exterior)'
-                            : ' (ambiguous band)'}
+                            : ' (trimap band)'}
                       </span>
                     </span>
                   </li>
@@ -1053,9 +1069,10 @@ export function InteractiveDemo({ engine }: { engine: InferenceEngine }) {
                   const slotPrefix =
                     mode === 'compare' ? (idx === 0 ? 'Model A: ' : 'Model B: ') : ''
                   const baseTitle = `${slotPrefix}${model ? formatMethodName(model.method) : result.modelId}`
+                  const shortVar = model ? formatShortVariant(model.variant) : ''
                   const specSub = model
                     ? `${model.labelBudget}% · seed ${model.seed}${
-                        model.variant !== 'default' ? ` · ${model.variant}` : ''
+                        shortVar ? ` · ${shortVar}` : ''
                       } · ep ${model.selectedEpoch}`
                     : result.modelId
 

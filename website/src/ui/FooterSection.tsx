@@ -25,7 +25,8 @@ export function FooterSection() {
             >
               Oxford-IIIT Pet Dataset
             </a>{' '}
-            (Parkhi et al., CVPR 2012) via the documented fast.ai archive redistribution.
+            (Parkhi et al., CVPR 2012). Bundled demonstration images use verified public-domain or
+            CC0 sources outside the benchmark dataset.
           </p>
           <p>
             Interactive image decoding, segmentation, and PNG generation execute locally in the

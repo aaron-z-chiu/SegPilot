@@ -1,11 +1,41 @@
-SegPilot original demonstration illustrations and generated ground-truth trimaps
-calico-illustration-image.png, calico-illustration-trimap.png
-terrier-illustration-image.png, terrier-illustration-trimap.png
+SegPilot public demonstration examples and provenance record
+===========================================================
 
-All four assets are drawn from original geometry by scripts/generate_examples.py.
-They are dedicated to the public domain under CC0 1.0:
+1. Real pet photographs (no ground-truth trimaps)
+-------------------------------------------------
+
+File: tabby-cat-photo.jpg (600 x 400 px, sRGB JPEG, metadata stripped)
+Title: Tabby cat photograph ("Meet Willow 3")
+Original source: https://commons.wikimedia.org/wiki/File:Meet_Willow_3.jpg
+Direct media URL: https://upload.wikimedia.org/wikipedia/commons/3/3b/Meet_Willow_3.jpg
+Creator: Jill Biden (Executive Office of the President of the United States), 2022-01-28
+License: Public Domain — work of an employee/official of the Executive Office of the President of the United States made as part of official duties (17 U.S.C. § 105).
+Attribution requirements: None required by law; credited in the UI as "Official White House photograph by Jill Biden (U.S. Federal Government Public Domain)".
+Ground truth: None. No ground-truth trimap exists or is fabricated for this photograph.
+
+File: water-dog-photo.jpg (400 x 600 px, sRGB JPEG, metadata stripped)
+Title: Portuguese Water Dog photograph ("Bo official portrait")
+Original source: https://commons.wikimedia.org/wiki/File:Bo_official_portrait.jpg
+Direct media URL: https://upload.wikimedia.org/wikipedia/commons/e/eb/Bo_official_portrait.jpg
+Creator: Chuck Kennedy, Official White House Photographer (Executive Office of the President of the United States, ID P052009CK-0015), 2009-05-20
+License: Public Domain — work of an employee of the Executive Office of the President of the United States made as part of official duties (17 U.S.C. § 105).
+Attribution requirements: None required by law; credited in the UI as "Official White House photograph by Chuck Kennedy (U.S. Federal Government Public Domain)".
+Ground truth: None. No ground-truth trimap exists or is fabricated for this photograph.
+
+2. Controlled SegPilot illustrations and synthetic ground-truth trimaps
+-----------------------------------------------------------------------
+
+Files:
+- calico-illustration-image.png, calico-illustration-trimap.png (416 x 300 px)
+- terrier-illustration-image.png, terrier-illustration-trimap.png (304 x 416 px)
+
+Creator: SegPilot project (generated from original geometry by scripts/generate_examples.py)
+License: Dedicated to the public domain under Creative Commons CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
+Attribution requirements: None required; credited in the UI as "Original SegPilot illustration and trimap (CC0 1.0)".
+Ground truth: Synthetic reference trimap encoding 1 = foreground, 2 = background, 3 = uncertain.
 
-These are illustrated test inputs, outside the Oxford-IIIT Pet benchmark.
-Ground truth uses 1 = foreground, 2 = background, 3 = uncertain.
-No source photos, Oxford images, or Oxford trimaps are redistributed here.
+3. Benchmark dataset isolation
+------------------------------
+
+No Oxford-IIIT Pet Dataset photographs or Oxford trimap annotations are redistributed in this directory or in the public website bundle.

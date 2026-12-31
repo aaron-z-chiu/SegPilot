@@ -14,7 +14,6 @@ export function HeaderSection() {
 
       <div className="header-title-row">
         <div className="header-title-block">
-          <p className="project-kicker">SegPilot Research Project</p>
           <h1>
             SegPilot: Confidence and Label Efficiency in Semi-Supervised Semantic Segmentation
           </h1>

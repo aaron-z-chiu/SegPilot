@@ -6,7 +6,7 @@ import {
   type SegmentationClass,
 } from '../contracts'
 import { validateImage } from '../core/validation'
-import { renderBlendedRgba } from './modelCatalogView'
+import { formatClassLabel, renderBlendedRgba } from './modelCatalogView'
 
 const MAX_PIXELS = 16_000_000
 
@@ -182,6 +182,7 @@ export function downloadCompositeComparison(options: {
   const legendY = panelTop + panelHeight + captionHeight + 16
   let cursorX = pad
   for (const cls of classes) {
+    const displayLabel = formatClassLabel(cls)
     ctx.fillStyle = `rgb(${cls.rgb[0]}, ${cls.rgb[1]}, ${cls.rgb[2]})`
     ctx.fillRect(cursorX, legendY - 10, 12, 12)
     ctx.strokeStyle = 'rgba(31, 35, 40, 0.35)'
@@ -189,8 +190,8 @@ export function downloadCompositeComparison(options: {
     cursorX += 17
     ctx.fillStyle = '#424852'
     ctx.font = '11.5px system-ui, -apple-system, sans-serif'
-    ctx.fillText(cls.label, cursorX, legendY)
-    cursorX += ctx.measureText(cls.label).width + 20
+    ctx.fillText(displayLabel, cursorX, legendY)
+    cursorX += ctx.measureText(displayLabel).width + 20
   }
 
   triggerCanvasDownload(sheet, buildDownloadFilename(engineKind, 'strip', 'comparison'))
