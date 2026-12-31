@@ -86,17 +86,15 @@ export function TopNavBar() {
 export function HeaderSection() {
   return (
     <header className="site-header">
-      <div className="header-title-row">
-        <div className="header-title-block">
-          <h1>
-            SegPilot: Confidence and Label Efficiency in Semi-Supervised Semantic Segmentation
-          </h1>
-          <p className="authors-line">
-            <span>Zecheng Qiu</span>, <span>Qinruo Liu</span>, and <span>Zihan Qu</span>
-          </p>
-          <p className="affiliation-line">Macau University of Science and Technology</p>
-        </div>
+      <h1>
+        SegPilot: Confidence and Label Efficiency in Semi-Supervised Semantic Segmentation
+      </h1>
 
+      <div className="header-author-grid">
+        <p className="authors-line">
+          <span>Zecheng Qiu</span>, <span>Qinruo Liu</span>, and <span>Zihan Qu</span>
+        </p>
+        <p className="affiliation-line">Macau University of Science and Technology</p>
         <div className="header-actions">
           <a
             className="github-link-button"

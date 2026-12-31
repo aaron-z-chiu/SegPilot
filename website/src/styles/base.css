@@ -221,37 +221,54 @@ code {
   }
 }
 
-.header-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem 1.75rem;
-}
-
-.header-title-block {
-  flex: 1 1 34rem;
-  min-width: 0;
+.header-author-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  row-gap: 0.05rem;
+  align-items: center;
+  margin-top: 0.5rem;
 }
 
 .authors-line {
-  margin: 0.6rem 0 0.15rem;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
   font-size: 1rem;
   font-weight: 500;
   color: var(--ink-primary);
 }
 
 .affiliation-line {
+  grid-column: 1 / -1;
+  grid-row: 2;
   margin: 0;
   font-size: 0.89rem;
   color: var(--ink-muted);
 }
 
 .header-actions {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   align-items: center;
-  padding-top: 0.2rem;
+  justify-self: end;
   flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .header-author-grid {
+    grid-template-columns: 1fr;
+    row-gap: 0.15rem;
+    margin-top: 0.55rem;
+  }
+
+  .header-actions {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    margin-top: 0.45rem;
+  }
 }
 
 .github-link-button {
