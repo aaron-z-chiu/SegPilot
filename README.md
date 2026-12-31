@@ -319,3 +319,18 @@ To execute a new experiment suite:
 ```
 
 New experiments use a separate output namespace, preserving the original experimental records.
+
+
+## Citation (Optional)
+
+SegPilot was developed as a course project and will not be published as a peer-reviewed research paper. If you find the code or pretrained models useful, you may reference this repository:
+
+```bibtex
+@misc{qiu2027segpilot,
+  title  = {SegPilot: Confidence-Aware Semi-Supervised Semantic Segmentation},
+  author = {Qiu, Zecheng and Liu, Qinruo and Qu, Zihan},
+  year   = {2027},
+  url    = {https://github.com/aaron-z-chiu/SegPilot},
+  note   = {Course project}
+}
+```
