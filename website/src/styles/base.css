@@ -81,7 +81,6 @@ h1 {
   font-size: clamp(1.55rem, 2.8vw, 2.2rem);
   line-height: 1.24;
   letter-spacing: -0.012em;
-  max-width: 44ch;
 }
 
 h2 {
@@ -176,15 +175,7 @@ code {
 
 .header-title-block {
   flex: 1 1 34rem;
-}
-
-.project-kicker {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-navy);
-  font-weight: 600;
-  margin-bottom: 0.35rem;
+  min-width: 0;
 }
 
 .authors-line {
@@ -204,6 +195,7 @@ code {
   display: flex;
   align-items: center;
   padding-top: 0.2rem;
+  flex-shrink: 0;
 }
 
 .github-link-button {
@@ -228,8 +220,8 @@ code {
 }
 
 .project-intro {
-  margin: 1rem 0 0;
-  max-width: 74ch;
+  margin: 0.95rem 0 0;
+  width: 100%;
   color: var(--ink-secondary);
   font-size: 0.95rem;
   line-height: 1.62;
@@ -252,13 +244,13 @@ code {
 
 .section-lead {
   margin: 0.35rem 0 1rem;
+  width: 100%;
   color: var(--ink-secondary);
-  max-width: 72ch;
   font-size: 0.95rem;
 }
 
 .section-prose {
-  max-width: 70ch;
+  width: 100%;
 }
 
 /* Environment & Notice Banners */

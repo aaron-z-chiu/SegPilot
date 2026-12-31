@@ -20,9 +20,7 @@ export function HeaderSection() {
           <p className="authors-line">
             <span>Zecheng Qiu</span>, <span>Qinruo Liu</span>, and <span>Zihan Qu</span>
           </p>
-          <p className="affiliation-line">
-            Faculty of Innovation Engineering · Macau University of Science and Technology
-          </p>
+          <p className="affiliation-line">Macau University of Science and Technology</p>
         </div>
 
         <div className="header-actions">
@@ -47,12 +45,9 @@ export function HeaderSection() {
       </div>
 
       <p className="project-intro">
-        An empirical study of confidence-aware teacher–student pseudo-labeling for three-class
-        semantic segmentation under limited annotation budgets on the Oxford-IIIT Pet Dataset. Using
-        a controlled 1.96M-parameter U-Net protocol across fifteen 60-epoch training runs and one
-        historical 20-epoch baseline, the project examines when confidence thresholds and pixel
-        weighting help—and how aggregate teacher confidence behaves near ambiguous trimap
-        boundaries.
+        SegPilot investigates confidence-based pseudo-labeling and label efficiency in
+        semi-supervised semantic segmentation on Oxford-IIIT Pet through 15 controlled training runs
+        using a compact U-Net.
       </p>
     </header>
   )

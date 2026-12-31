@@ -163,6 +163,10 @@ describe('SegPilot academic page sections and markup constraints', () => {
     expect(html).toContain('Qinruo Liu')
     expect(html).toContain('Zihan Qu')
     expect(html).toContain('Macau University of Science and Technology')
+    expect(html).not.toContain('Faculty of Innovation Engineering')
+    expect(html).toContain(
+      'SegPilot investigates confidence-based pseudo-labeling and label efficiency in semi-supervised semantic segmentation on Oxford-IIIT Pet through 15 controlled training runs using a compact U-Net.',
+    )
     expect(html).toContain('Computer Vision (CS460)')
     expect(html).toContain('https://github.com/aaron-z-chiu/SegPilot')
 
