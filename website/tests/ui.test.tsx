@@ -182,12 +182,26 @@ describe('SegPilot academic page sections and markup constraints', () => {
     expect(html).toContain('https://github.com/aaron-z-chiu/SegPilot')
     expect(html).toContain('https://www.robots.ox.ac.uk/~vgg/data/pets/')
     expect(html).not.toContain('Source Repository')
+    expect(html).not.toContain('Project Attribution')
+    expect(html).not.toMatch(/without analytics|no analytics/i)
 
     const footerOnlyHtml = renderToStaticMarkup(<FooterSection />)
-    expect(footerOnlyHtml).toContain('Project Attribution')
-    expect(footerOnlyHtml).toContain('Dataset &amp; Privacy')
+    expect(footerOnlyHtml).toContain('License &amp; Attribution')
+    expect(footerOnlyHtml).toContain('Privacy')
+    expect(footerOnlyHtml).toContain('https://github.com/aaron-z-chiu/SegPilot/blob/main/LICENSE')
+    expect(footerOnlyHtml).toContain('Apache License 2.0')
+    expect(footerOnlyHtml).toContain('https://www.robots.ox.ac.uk/~vgg/data/pets/')
+    expect(footerOnlyHtml).toContain(
+      'Demonstration images are sourced from public-domain or CC0 materials.',
+    )
+    expect(footerOnlyHtml).toContain(
+      'All image processing and model inference run locally in your browser. Uploaded images never leave your device. Cloudflare may collect traffic and performance metrics for website analytics.',
+    )
+    expect(footerOnlyHtml).not.toContain('Project Attribution')
+    expect(footerOnlyHtml).not.toContain('Dataset &amp; Privacy')
     expect(footerOnlyHtml).not.toContain('Source Repository')
-    expect(footerOnlyHtml).not.toContain('github.com/aaron-z-chiu/SegPilot')
+    expect(footerOnlyHtml).not.toContain('Zecheng Qiu')
+    expect(footerOnlyHtml).not.toContain('Macau University of Science and Technology')
 
     // Ensure prohibited publication buttons, student IDs, and internal audit hashes do not appear
     expect(html).not.toMatch(/arxiv\.org/i)

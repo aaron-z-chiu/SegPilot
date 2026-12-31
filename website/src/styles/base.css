@@ -1520,8 +1520,8 @@ button:disabled {
 
 /* Footer */
 .site-footer {
-  margin-top: 3.25rem;
-  padding-top: 1.75rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border-strong);
   color: var(--ink-muted);
   font-size: 0.83rem;
@@ -1530,17 +1530,18 @@ button:disabled {
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2.5rem;
+  gap: 1.25rem 2.5rem;
+  align-items: start;
 }
 
 @media (max-width: 820px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.15rem;
   }
 }
 
-.footer-heading {
+.footer-col .footer-heading {
   font-weight: 600;
   color: var(--ink-primary);
   text-transform: uppercase;
@@ -1550,5 +1551,9 @@ button:disabled {
 }
 
 .footer-col p {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
+}
+
+.footer-col p:last-child {
+  margin-bottom: 0;
 }

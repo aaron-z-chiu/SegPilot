@@ -32,7 +32,7 @@ website/
 │       ├── MethodSection.tsx             # Concise 3-class trimap formulation, metric distinction, supervision table
 │       ├── FrameworkDiagram.tsx          # Accessible inline vector SVG of Figure 1 (Teacher–Student framework)
 │       ├── FindingsSection.tsx           # Frozen official test-split tables (Tables 1–4) and vector research figures
-│       ├── FooterSection.tsx             # Project attribution, Oxford-IIIT Pet acknowledgment, privacy & repo link
+│       ├── FooterSection.tsx             # Apache-2.0 source license, Oxford-IIIT Pet & example attribution, privacy disclosure
 │       ├── modelCatalogView.ts           # Cohort grouping for all 16 models, presets, mask blending, table builders
 │       ├── imageDecode.ts                # Local EXIF-aware image decoding, 16 MP guard, composite strip PNG export
 │       └── figures/                      # Reused vector research plots (no third-party dataset photographs)

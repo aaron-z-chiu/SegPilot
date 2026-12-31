@@ -18,7 +18,7 @@ Use a restrained university research page with white or warm-white backgrounds, 
 
 ## Privacy and publication
 
-The site will be public by direct URL at `segpilot.zecqiu.com`. Serve both the robots meta tag and the HTTP `X-Robots-Tag: noindex, nofollow` header. Leave crawling available so compliant crawlers can read the directives. Noindex is a request to crawlers and offers no access control or guarantee of exclusion. The site needs no sitemap, indexing integration, analytics, tracking, advertising, telemetry, authentication, database or paid API.
+The site will be public by direct URL at `segpilot.zecqiu.com`. Serve both the robots meta tag and the HTTP `X-Robots-Tag: noindex, nofollow` header. Leave crawling available so compliant crawlers can read the directives. Noindex is a request to crawlers and offers no access control or guarantee of exclusion. The site needs no sitemap, indexing integration, application-level analytics or tracking scripts, advertising, third-party telemetry, authentication, database or paid API; Cloudflare may collect zone-level traffic and performance metrics at the domain edge.
 
 Process uploaded images locally and keep their pixels and filenames out of network requests. Downloaded visualizations are generated locally. Public examples need provenance and permission before inclusion. Omit student IDs and the PDF report.
 

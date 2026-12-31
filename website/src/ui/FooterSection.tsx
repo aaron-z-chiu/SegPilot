@@ -3,21 +3,20 @@ export function FooterSection() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-col">
-          <p className="footer-heading">Project Attribution</p>
+          <p className="footer-heading">License &amp; Attribution</p>
           <p>
-            <strong>SegPilot:</strong> Confidence and Label Efficiency in Semi-Supervised Semantic
-            Segmentation.
+            The source code is licensed under the{' '}
+            <a
+              href="https://github.com/aaron-z-chiu/SegPilot/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apache License 2.0
+            </a>
+            .
           </p>
           <p>
-            Zecheng Qiu, Qinruo Liu, and Zihan Qu · Computer Vision (CS460) Course Project, Macau
-            University of Science and Technology.
-          </p>
-        </div>
-
-        <div className="footer-col">
-          <p className="footer-heading">Dataset &amp; Privacy</p>
-          <p>
-            Experimental benchmarks use the{' '}
+            Experiments use the{' '}
             <a
               href="https://www.robots.ox.ac.uk/~vgg/data/pets/"
               target="_blank"
@@ -25,12 +24,17 @@ export function FooterSection() {
             >
               Oxford-IIIT Pet Dataset
             </a>{' '}
-            (Parkhi et al., CVPR 2012). Bundled demonstration images use verified public-domain or
-            CC0 sources outside the benchmark dataset.
+            (Parkhi et al., CVPR 2012). Demonstration images are sourced from public-domain or CC0
+            materials.
           </p>
+        </div>
+
+        <div className="footer-col">
+          <p className="footer-heading">Privacy</p>
           <p>
-            Interactive image decoding, segmentation, and PNG generation execute locally in the
-            browser without analytics, telemetry, or external uploads.
+            All image processing and model inference run locally in your browser. Uploaded images
+            never leave your device. Cloudflare may collect traffic and performance metrics for
+            website analytics.
           </p>
         </div>
       </div>
