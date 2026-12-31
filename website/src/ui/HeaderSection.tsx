@@ -1,17 +1,91 @@
-export function HeaderSection() {
+import { useEffect, useRef, useState } from 'react'
+
+type SectionId = 'demo' | 'method' | 'findings'
+
+const NAV_ITEMS: readonly { id: SectionId; label: string }[] = [
+  { id: 'demo', label: 'Interactive Demo' },
+  { id: 'method', label: 'Method Overview' },
+  { id: 'findings', label: 'Experimental Findings' },
+]
+
+export function TopNavBar() {
+  const [activeId, setActiveId] = useState<SectionId>('demo')
+  const barRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let rafId = 0
+
+    const computeActiveSection = () => {
+      rafId = 0
+      const barHeight = barRef.current?.offsetHeight ?? 45
+      const activationLine = barHeight + 72
+
+      const doc = document.documentElement
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
+        setActiveId('findings')
+        return
+      }
+
+      let current: SectionId = 'demo'
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id)
+        if (el && el.getBoundingClientRect().top <= activationLine) {
+          current = item.id
+        }
+      }
+      setActiveId(current)
+    }
+
+    const scheduleUpdate = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(computeActiveSection)
+      }
+    }
+
+    computeActiveSection()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate, { passive: true })
+    window.addEventListener('hashchange', scheduleUpdate)
+
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId)
+      }
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      window.removeEventListener('hashchange', scheduleUpdate)
+    }
+  }, [])
+
   return (
-    <header className="site-header">
-      <div className="header-top-meta">
+    <div ref={barRef} className="sticky-topbar">
+      <div className="topbar-inner">
         <span className="course-designation">
           Computer Vision (CS460) Course Project · Macau University of Science and Technology
         </span>
         <nav className="section-nav" aria-label="Page sections">
-          <a href="#demo">Interactive Demo</a>
-          <a href="#method">Method Overview</a>
-          <a href="#findings">Experimental Findings</a>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={isActive ? 'nav-link-active' : undefined}
+                aria-current={isActive ? 'location' : undefined}
+              >
+                {item.label}
+              </a>
+            )
+          })}
         </nav>
       </div>
+    </div>
+  )
+}
 
+export function HeaderSection() {
+  return (
+    <header className="site-header">
       <div className="header-title-row">
         <div className="header-title-block">
           <h1>

@@ -6,7 +6,7 @@ import { createRealEngine } from '../src/core/real-engine'
 import { createMockEngine } from '../src/mocks/mock-engine'
 import { FindingsSection } from '../src/ui/FindingsSection'
 import { FooterSection } from '../src/ui/FooterSection'
-import { HeaderSection } from '../src/ui/HeaderSection'
+import { HeaderSection, TopNavBar } from '../src/ui/HeaderSection'
 import { buildDownloadFilename, decodeLocalImageFile } from '../src/ui/imageDecode'
 import { InteractiveDemo } from '../src/ui/InteractiveDemo'
 import { MethodSection } from '../src/ui/MethodSection'
@@ -149,12 +149,19 @@ describe('SegPilot academic page sections and markup constraints', () => {
   it('renders project metadata and GitHub link while omitting internal hashes, prohibited links, and student IDs', () => {
     const html = renderToStaticMarkup(
       <div>
+        <TopNavBar />
         <HeaderSection />
         <MethodSection classes={classes} />
         <FindingsSection models={models} />
         <FooterSection />
       </div>,
     )
+
+    expect(html).toContain('sticky-topbar')
+    expect(html).toContain('href="#demo"')
+    expect(html).toContain('href="#method"')
+    expect(html).toContain('href="#findings"')
+    expect(html).toContain('aria-current="location"')
 
     expect(html).toContain(
       'SegPilot: Confidence and Label Efficiency in Semi-Supervised Semantic Segmentation',

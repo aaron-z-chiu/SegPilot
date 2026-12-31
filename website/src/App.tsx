@@ -4,7 +4,7 @@ import { classes as catalogClasses, models as catalogModels } from './core/catal
 import { createEngine } from './core/engine'
 import { FindingsSection } from './ui/FindingsSection'
 import { FooterSection } from './ui/FooterSection'
-import { HeaderSection } from './ui/HeaderSection'
+import { HeaderSection, TopNavBar } from './ui/HeaderSection'
 import { InteractiveDemo } from './ui/InteractiveDemo'
 import { MethodSection } from './ui/MethodSection'
 import './styles/base.css'
@@ -43,6 +43,7 @@ export default function App() {
 
   return (
     <div className="page-shell">
+      <TopNavBar />
       <main className="academic-container">
         <HeaderSection />
 
