@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #292929; background: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+main { width: min(72rem, 100%); margin: auto; padding: 1.5rem; }
+h1 { font: 700 clamp(1.75rem, 3.5vw, 2.5rem)/1.2 Georgia, serif; max-width: 36ch; }
+section { border-top: 1px solid #d2d2d2; margin-top: 2rem; }
+input, select, button, .button { font: inherit; }
+input, select { max-width: 100%; }
+label { display: block; margin: 0.5rem 0; }
+button, .button { padding: 0.32rem 0.65rem; border: 1px solid #888; border-radius: 4px; color: inherit; background: #f6f6f6; }
+.button { display: inline-block; }
+button:not(:disabled) { cursor: pointer; }
+fieldset { border: 1px solid #d2d2d2; min-inline-size: 0; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }
+figure { margin: 0; }
+canvas { max-width: 100%; height: auto; display: block; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.legend span { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.35rem; vertical-align: middle; }
